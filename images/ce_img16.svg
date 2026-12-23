@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 780" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="600" height="780" fill="#ffffff"/>
+  <rect x="14" y="14" width="572" height="752" rx="18" fill="none" stroke="#c62828" stroke-width="10"/>
+  <text x="300" y="100" text-anchor="middle" font-size="56">🚗</text>
+  <text x="300" y="170" text-anchor="middle" font-size="44" font-weight="800" fill="#b71c1c">STATIONNEMENT INTERDIT</text>
+  <line x1="70" y1="200" x2="530" y2="200" stroke="#ef9a9a" stroke-width="4"/>
+  <text x="300" y="290" text-anchor="middle" font-size="34" font-weight="700" fill="#111">devant la sortie de secours</text>
+  <text x="300" y="340" text-anchor="middle" font-size="34" font-weight="700" fill="#111">de 7 h à 18 h</text>
+  <rect x="110" y="400" width="380" height="70" rx="12" fill="#ffebee"/>
+  <text x="300" y="446" text-anchor="middle" font-size="30" font-weight="800" fill="#b71c1c">En dehors de ces heures : autorisé</text>
+  <text x="300" y="540" text-anchor="middle" font-size="30" fill="#111">Les véhicules en infraction</text>
+  <text x="300" y="585" text-anchor="middle" font-size="30" fill="#111">sont enlevés par la fourrière</text>
+  <text x="300" y="700" text-anchor="middle" font-size="28" font-style="italic" fill="#444">Arrêté municipal — Centre-ville</text>
+</svg>

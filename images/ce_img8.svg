@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 780" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="600" height="780" fill="#ffffff"/>
+  <rect x="14" y="14" width="572" height="752" rx="18" fill="none" stroke="#d32f2f" stroke-width="10"/>
+  <circle cx="300" cy="110" r="58" fill="#ffebee"/>
+  <text x="300" y="140" text-anchor="middle" font-size="70">🚭</text>
+  <text x="300" y="240" text-anchor="middle" font-size="44" font-weight="800" fill="#b71c1c">DÉFENSE DE FUMER</text>
+  <line x1="70" y1="268" x2="530" y2="268" stroke="#ef9a9a" stroke-width="4"/>
+  <text x="300" y="350" text-anchor="middle" font-size="34" font-weight="700" fill="#111">dans tout le bâtiment</text>
+  <text x="300" y="420" text-anchor="middle" font-size="32" fill="#111">Espace fumeurs à l'extérieur</text>
+  <text x="300" y="470" text-anchor="middle" font-size="32" fill="#111">près de l'entrée principale</text>
+  <text x="300" y="620" text-anchor="middle" font-size="28" font-style="italic" fill="#444">Merci de votre collaboration</text>
+</svg>

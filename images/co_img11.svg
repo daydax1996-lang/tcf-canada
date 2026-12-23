@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="600" height="520" fill="#ffffff"/>
+  <rect x="12" y="12" width="576" height="496" rx="14" fill="#fafafa" stroke="#bdbdbd" stroke-width="4"/>
+  <!-- ski de fond en forêt enneigée -->
+  <rect x="0" y="360" width="600" height="150" fill="#e3f2fd"/>
+  <g fill="#2e7d32">
+    <polygon points="80,360 120,160 160,360"/><polygon points="150,360 200,120 250,360"/><polygon points="470,360 520,140 570,360"/>
+  </g>
+  <g fill="#fff">
+    <polygon points="120,170 140,260 100,260"/><polygon points="200,130 222,230 178,230"/><polygon points="520,150 542,250 498,250"/>
+  </g>
+  <!-- skieur -->
+  <circle cx="330" cy="220" r="26" fill="#f4c795"/>
+  <rect x="306" y="248" width="48" height="70" rx="14" fill="#e53935"/>
+  <line x1="250" y1="340" x2="400" y2="330" stroke="#6d4c41" stroke-width="6"/>
+  <line x1="265" y1="352" x2="415" y2="342" stroke="#6d4c41" stroke-width="6"/>
+  <line x1="316" y1="318" x2="300" y2="336" stroke="#37474f" stroke-width="5"/>
+  <line x1="344" y1="318" x2="360" y2="336" stroke="#37474f" stroke-width="5"/>
+  <line x1="312" y1="270" x2="270" y2="290" stroke="#e53935" stroke-width="8"/>
+  <line x1="270" y1="290" x2="268" y2="340" stroke="#37474f" stroke-width="3"/>
+  <text x="300" y="470" text-anchor="middle" font-size="20" fill="#555">Un homme fait du ski de fond dans une forêt enneigée</text>
+</svg>

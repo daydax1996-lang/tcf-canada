@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="600" height="520" fill="#ffffff"/>
+  <rect x="12" y="12" width="576" height="496" rx="14" fill="#fafafa" stroke="#bdbdbd" stroke-width="4"/>
+  <!-- gare : tableau des départs + valise -->
+  <rect x="60" y="55" width="480" height="140" rx="10" fill="#263238"/>
+  <rect x="72" y="67" width="456" height="116" rx="6" fill="#37474f"/>
+  <text x="300" y="105" text-anchor="middle" font-size="24" font-weight="700" fill="#ffd54f">TABLEAU DES DÉPARTS</text>
+  <text x="120" y="140" font-size="20" fill="#fff">14 h 30  Montréal  ✓</text>
+  <text x="120" y="168" font-size="20" fill="#fff">15 h 05  Ottawa  ————</text>
+  <text x="400" y="140" font-size="20" fill="#fff">Quai 3</text>
+  <text x="400" y="168" font-size="20" fill="#fff">Quai 7</text>
+  <!-- personne qui regarde le tableau, avec une valise -->
+  <circle cx="200" cy="300" r="24" fill="#f4c795"/>
+  <rect x="176" y="324" width="48" height="80" rx="12" fill="#1565c0"/>
+  <rect x="250" y="350" width="60" height="70" rx="8" fill="#ffb300"/>
+  <rect x="272" y="322" width="16" height="30" fill="#6d4c41"/>
+  <text x="420" y="340" text-anchor="middle" font-size="22" fill="#37474f">👀 la personne lit</text>
+  <text x="420" y="368" text-anchor="middle" font-size="22" fill="#37474f">le tableau des départs</text>
+  <text x="300" y="470" text-anchor="middle" font-size="20" fill="#555">Une personne devant le tableau des départs avec sa valise</text>
+</svg>

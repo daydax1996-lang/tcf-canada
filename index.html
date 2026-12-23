@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f3a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍁</text></svg>">
+<title>TCF Canada - Mon entraînement</title>
+<style>
+/* =========================================================
+   TCF Canada — Design system « D » (mixte A+B)
+   Tokens + composants. Remplace l'ancien CSS de index.html.
+   Le JS existant utilise les mêmes noms de classes.
+   ========================================================= */
+:root{
+  --bg:#f6f7f9; --card:#fff; --line:#e4e7ec;
+  --ink:#0f172a; --ink2:#475467; --ink3:#98a2b3;
+  --accent:#1d4ed8; --accent-dark:#163a9e; --accent-soft:#edf3ff;
+  --navy:#0b1f3a; --navy2:#12305a;
+  --green:#15803d; --green-soft:#ecfdf3;
+  --amber:#b45309; --amber-soft:#fff7ed;
+  --red:#b91c1c; --red-soft:#fef2f2;
+  --r:14px; --r-sm:10px;
+  --shadow:0 1px 2px rgba(16,24,40,.05);
+  --shadow-up:0 6px 18px rgba(16,24,40,.08);
+  /* alias anciens */
+  --bleu:var(--ink); --bleu2:var(--accent); --or:#d97706; --or2:#fbbf24;
+  --vert:var(--green); --rouge:var(--red); --gris:var(--bg); --gris2:var(--line);
+  --texte:var(--ink); --texte2:var(--ink2); --blanc:#fff; --rayon:var(--r);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;min-height:100vh}
+button{font-family:inherit;font-size:inherit}
+svg{display:block}
+a{color:var(--accent)}
+
+/* ---------- En-tête (style B) ---------- */
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20}
+header .bar{max-width:1100px;margin:0 auto;padding:0 22px;display:flex;align-items:center;height:64px;gap:10px}
+header .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16.5px;letter-spacing:-.2px;margin-right:18px}
+header .brand .mk{width:28px;height:28px;border-radius:8px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex:none}
+header .brand .mk svg{width:17px;height:17px}
+header .brand .sub{display:block;font-size:11px;font-weight:500;color:#9fb2cc;letter-spacing:0;margin-top:-2px}
+header .retour{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:9px;padding:8px 13px;font-weight:600;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:38px}
+header .retour:hover{background:rgba(255,255,255,.18)}
+header .spacer{flex:1}
+header .chip-days{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#dbe4f0;border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:6px 13px;white-space:nowrap}
+header .chip-days svg{width:14px;height:14px}
+header .hd-btn{background:var(--accent);color:#fff;border:none;border-radius:9px;padding:8px 14px;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+header .hd-btn:hover{background:var(--accent-dark)}
+
+/* ---------- Onglets du bas (mobile) ---------- */
+nav#onglets{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;background:#fff;border-top:1px solid var(--line);box-shadow:0 -3px 12px rgba(16,24,40,.06);padding-bottom:env(safe-area-inset-bottom)}
+nav#onglets button{flex:1;border:none;background:none;padding:8px 1px 9px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink3);font-size:11px;font-weight:600;min-height:62px;white-space:nowrap}
+nav#onglets button .ic{font-size:22px;line-height:1;filter:grayscale(1);opacity:.6}
+nav#onglets button.actif{color:var(--accent)}
+nav#onglets button.actif .ic{filter:none;opacity:1}
+nav#onglets button:active{background:var(--bg)}
+
+main{max-width:1100px;margin:0 auto;padding:26px 22px 150px}
+
+/* ---------- Cartes ---------- */
+.carte{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin-bottom:14px;box-shadow:var(--shadow)}
+.carte h2{margin:0 0 8px;font-size:18px;font-weight:800;letter-spacing:-.3px;line-height:1.25}
+.carte h3{margin:14px 0 6px;font-size:15.5px;font-weight:700}
+.carte p{margin:6px 0}
+.intro{color:var(--ink2);font-size:14px}
+
+/* ---------- Boutons ---------- */
+.btn{width:100%;text-align:left;border:none;border-radius:var(--r-sm);padding:14px 18px;margin:8px 0;font-weight:700;font-size:15px;cursor:pointer;background:var(--accent);color:#fff;display:flex;align-items:center;gap:12px;min-height:52px;transition:.15s}
+.btn:hover{background:var(--accent-dark)}
+.btn .ic{font-size:20px;line-height:1;width:22px;text-align:center;flex:none}
+.btn small{display:block;font-weight:500;font-size:12.5px;opacity:.85;margin-top:2px}
+.btn.or{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.or:hover{border-color:#c9d4ea;background:#fbfcfe}
+.btn.vert{background:var(--accent)}
+.btn.vert:hover{background:var(--accent-dark)}
+.btn.rouge{background:var(--red)}
+.btn.rouge:hover{background:#991b1b}
+.btn.clair{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.clair:hover{border-color:#c9d4ea;background:#fbfcfe}
+.btn.petit{font-size:13px;padding:9px 14px;min-height:40px;width:auto;display:inline-flex;margin:4px 6px 4px 0;font-weight:700}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* ---------- Grille de tuiles (competences) ---------- */
+.grille2{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.grille5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media(max-width:1000px){.grille5{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.grille5{grid-template-columns:1fr 1fr}}
+.grille5 .tuile{min-height:104px;padding:14px 14px 12px}
+.tuile{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 14px;box-shadow:var(--shadow);cursor:pointer;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:120px;transition:.15s}
+.tuile:hover{transform:translateY(-2px);border-color:#c9d4ea;box-shadow:var(--shadow-up)}
+.tuile .ic{font-size:26px;line-height:1;width:38px;height:38px;border-radius:10px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center}
+.tuile .nom{font-weight:700;font-size:14.5px;letter-spacing:-.1px}
+.tuile .sous{font-size:12.5px;color:var(--ink2);font-weight:500}
+.tuile:active{transform:scale(.99)}
+
+/* ---------- Minuteur flottant ---------- */
+.timer{position:fixed;bottom:76px;right:14px;z-index:25;background:var(--navy);color:#fff;font-weight:800;font-size:18px;border-radius:99px;padding:8px 20px;box-shadow:0 3px 12px rgba(16,24,40,.25);display:none;letter-spacing:.5px;font-variant-numeric:tabular-nums}
+.timer.visible{display:block}
+.timer.urgent{background:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+
+/* ---------- Question ---------- */
+.barre{height:7px;background:#eef0f4;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.barre > i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+.metaq{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:600;color:var(--ink2);margin-bottom:10px;gap:8px}
+.badge{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:3px 10px;font-size:11.5px;font-weight:700;letter-spacing:.2px}
+.badge.or{background:var(--amber-soft);color:var(--amber)}
+
+.consigne{font-weight:600;font-size:14px;color:var(--ink);background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:8px;padding:10px 13px;margin:8px 0 14px}
+.document{background:#fbfaf7;border:1px solid #e7e2d9;border-radius:10px;padding:16px;font-size:15px;line-height:1.6;white-space:pre-wrap;margin-bottom:14px;font-family:Georgia,"Times New Roman",serif}
+.document .objet{font-family:inherit;margin-bottom:8px;white-space:pre-wrap}
+.question{font-weight:700;font-size:17px;letter-spacing:-.2px;margin:14px 0 12px}
+
+.option{width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:var(--r-sm);padding:13px 14px;margin:8px 0;font-size:15px;cursor:pointer;display:flex;align-items:flex-start;gap:12px;min-height:52px;line-height:1.4;transition:.12s}
+.option:hover{border-color:#c9d4ea;background:#fbfcfe}
+.option .lettre{width:30px;min-width:30px;height:30px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;margin-top:-1px;flex:0 0 30px}
+.option:disabled{cursor:default}
+.option:disabled{opacity:.6}
+.option.bonne{opacity:1;border-color:#22c55e;background:var(--green-soft)}
+.option.bonne .lettre{background:var(--green);color:#fff}
+.option.mauvaise{opacity:1;border-color:#ef4444;background:var(--red-soft)}
+.option.mauvaise .lettre{background:var(--red);color:#fff}
+
+.audio-box{background:#f4f6fa;border:1px solid var(--line);border-radius:var(--r-sm);padding:12px;display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.audio-box .ic{font-size:26px}
+.audio-box .btn{background:var(--accent);color:#fff;margin:0;flex:1;min-height:46px;padding:11px 16px}
+.audio-box .btn:hover{background:var(--accent-dark)}
+
+.feedback{border-radius:var(--r-sm);padding:14px 16px;margin-top:14px;font-size:14.5px;border:1px solid}
+.feedback.ok{background:var(--green-soft);border-color:#86efac}
+.feedback.ko{background:var(--red-soft);border-color:#fca5a5}
+.feedback .titre{font-weight:800;font-size:16px;margin-bottom:5px}
+.feedback.ok .titre{color:var(--green)}
+.feedback.ko .titre{color:var(--red)}
+.explication{margin-top:8px;line-height:1.55}
+.explication b{color:var(--ink)}
+.transcription{background:#fff;border:1px dashed #cbd5e1;border-radius:9px;padding:11px 13px;margin-top:10px;font-size:14px;line-height:1.5}
+.bandeaux{background:var(--accent-soft);border-radius:9px;padding:11px 13px;margin:12px 0;font-size:13.5px;color:var(--accent);font-weight:600;line-height:1.45}
+
+/* ---------- Tableaux ---------- */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:center;color:var(--ink3);font-size:11px;text-transform:uppercase;letter-spacing:.7px;font-weight:700;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:11px 6px;text-align:center;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left;font-weight:600}
+.niveau{font-weight:800;font-size:18px;color:var(--accent)}
+.ok-txt{color:var(--green);font-weight:700}
+.ko-txt{color:var(--red);font-weight:700}
+
+/* ---------- Champs ---------- */
+.ligne{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ligne input{flex:1;min-width:160px;font-size:15px;padding:10px 13px;border-radius:9px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-family:inherit}
+.ligne input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(29,78,216,.12)}
+.ligne select{font-size:15px;padding:10px 13px;border-radius:9px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-family:inherit;flex:1;min-width:0;max-width:100%}
+.ligne{min-width:0}
+.ligne textarea{font-size:15px;padding:12px 13px;border-radius:9px;border:1.5px solid var(--line);font-family:inherit;background:#fff;color:var(--ink)}
+.ligne textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(29,78,216,.12)}
+
+/* ---------- Sources / liens ---------- */
+a.source{display:flex;align-items:center;gap:12px;padding:13px 14px;background:#fff;border-radius:var(--r-sm);border:1px solid var(--line);margin:8px 0;text-decoration:none;color:var(--ink);font-weight:600;font-size:14.5px;transition:.12s}
+a.source:hover{border-color:#c9d4ea;background:#fbfcfe}
+a.source span.ic{font-size:22px}
+a.source small{display:block;font-weight:500;color:var(--ink2);font-size:13px;margin-top:1px}
+
+/* ---------- Divers ---------- */
+.petit-texte{font-size:13px;color:var(--ink2);line-height:1.5}
+.etape{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.etape:last-child{border-bottom:none}
+.etape .num{flex:0 0 30px;height:30px;border-radius:9px;background:var(--bg);color:var(--ink2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.etape.fait .num{background:var(--green-soft);color:var(--green)}
+.etape.encours .num{background:var(--accent-soft);color:var(--accent)}
+.centre{text-align:center}
+.sep{height:1px;background:var(--line);margin:16px 0;border:0}
+.masque{display:none !important}
+
+/* Hero de l'accueil (généré par renderAccueil) */
+.hero-acc{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#1a4c8f 100%);color:#fff;position:relative;overflow:hidden;border-radius:0}
+.hero-acc::after{content:"";position:absolute;right:-140px;top:-180px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(83,133,255,.28),transparent 65%);pointer-events:none}
+.hero-acc .in{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:34px 22px 38px;display:grid;grid-template-columns:1.35fr .9fr;gap:44px;align-items:center}
+.hero-acc .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:#93b4ff;margin-bottom:12px}
+.hero-acc .eyebrow::before{content:"";width:18px;height:2px;background:#93b4ff;border-radius:2px}
+.hero-acc h1{margin:0 0 8px;font-size:32px;line-height:1.14;letter-spacing:-.8px;font-weight:800}
+.hero-acc p{margin:0 0 18px;color:#b7c6dc;font-size:14.5px;max-width:520px}
+.hero-acc .cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero-acc .btn{width:auto;margin:0}
+.hero-acc .btn.w{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22)}
+.hero-acc .btn.w:hover{background:rgba(255,255,255,.16)}
+.hc-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px 20px}
+.hc-card .t{font-size:11.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#9fb2cc;margin-bottom:12px}
+.hc-ring{display:flex;align-items:center;gap:16px}
+.hc-big{width:86px;height:86px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.hc-big i{width:67px;height:67px;border-radius:50%;background:#11305e;display:flex;flex-direction:column;align-items:center;justify-content:center;font-style:normal}
+.hc-big b{font-size:21px;font-weight:800;letter-spacing:-.5px;line-height:1}
+.hc-big small{font-size:10px;color:#9fb2cc;margin-top:2px}
+.hc-ring .rt b{display:block;font-size:14px;font-weight:700}
+.hc-ring .rt small{display:block;color:#b7c6dc;font-size:12px;margin-top:2px}
+
+/* ---------- Mon niveau : tableau allégé ---------- */
+.tab-niv{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+.tab-niv th{text-align:left;padding:0 0 10px;font-size:11px;letter-spacing:.7px;text-transform:uppercase;color:var(--ink3);border-bottom:1px solid var(--line);font-weight:700}
+.tab-niv td{padding:14px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.tab-niv tr:last-child td{border-bottom:none}
+.tab-niv td.c1{font-weight:600;white-space:nowrap}
+.tab-niv td.c2{color:var(--ink2);font-weight:600}
+.tab-niv td.c4{color:var(--ink2);font-weight:600;white-space:nowrap}
+.cmp-ic{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-size:13px;margin-right:8px;vertical-align:middle}
+.lvl-note{color:var(--ink3);font-weight:500;font-size:12.5px}
+.st{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.st.ok{background:var(--green-soft);color:var(--green)}
+.st.ko{background:var(--red-soft);color:var(--red)}
+.st.n{background:#f1f5f9;color:var(--ink2)}
+.st.mid{background:var(--amber-soft);color:var(--amber)}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.cols2 .carte{margin:0}
+@media(max-width:700px){
+  .cols2{grid-template-columns:minmax(0,1fr)}
+  .cols2 .carte{min-width:0;overflow:hidden}
+  .tab-niv th:nth-child(2),.tab-niv td:nth-child(2){display:none}
+  .tab-niv th,.tab-niv td{padding:10px 0;font-size:13px}
+  .tab-niv td.c1{white-space:normal}
+  .tab-niv td.c4{font-size:12px}
+  .tab-niv .cmp-ic{width:22px;height:22px;font-size:11px;margin-right:6px}
+  .st{font-size:10.5px;padding:2px 8px}
+}
+
+/* rangées (style D) */
+.rows{display:flex;flex-direction:column;gap:10px}
+.rowd{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:13px 15px;box-shadow:var(--shadow);cursor:pointer;transition:.15s;text-align:left;width:100%}
+.rowd:hover{border-color:#c9d4ea;transform:translateY(-1px)}
+.rowd .ic{width:36px;height:36px;border-radius:9px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+.rowd .tx{flex:1;min-width:0}
+.rowd .tx b{display:block;font-size:14px;font-weight:700}
+.rowd .tx span{font-size:12.5px;color:var(--ink2)}
+.rowd .go{font-size:12.5px;font-weight:700;color:var(--accent);white-space:nowrap}
+
+@media(min-width:821px){
+  nav#onglets{display:none}
+  main{padding-bottom:70px}
+}
+@media(max-width:900px){
+  header .brand .sub{display:none}
+  .hero-acc .in{grid-template-columns:1fr;gap:20px;padding-bottom:30px}
+  .hero-acc h1{font-size:27px}
+  .grille2{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+  .cols-acc{grid-template-columns:1fr !important}
+}
+@media(max-width:480px){
+  main{padding:18px 16px 140px}
+  .grille2{grid-template-columns:1fr 1fr}
+  .carte{padding:16px}
+  .hero-acc h1{font-size:23px}
+  .rowd .go{display:none}
+  .hero-acc .cta .btn{width:100%}
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <button class="retour masque" id="btnRetour" onclick="retour()">← Retour</button>
+    <div class="brand">
+      <span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7l7-4 7 4M5 7v10l7 4 7-4V7"/></svg></span>
+      <div>TCF Canada<span class="sub" id="sousEntete">Mon entraînement personnel</span></div>
+    </div>
+    <div class="spacer"></div>
+    <span class="chip-days" id="chipJours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="chipJoursTxt"></span></span>
+  </div>
+</header>
+
+<div class="timer" id="minuteur">◷ 00:00</div>
+<main id="app"></main>
+
+<nav id="onglets">
+  <button data-onglet="accueil" class="actif" onclick="allerAccueil()"><span class="ic">⌂</span>Accueil</button>
+  <button data-onglet="entrainement" onclick="allerEntrainement()"><span class="ic">◈</span>Entraînement</button>
+  <button data-onglet="examen" onclick="allerExamenBlanc()"><span class="ic">◷</span>Examen blanc</button>
+  <button data-onglet="niveau" onclick="allerNiveau()"><span class="ic">◧</span>Mon niveau</button>
+  <button data-onglet="ressources" onclick="allerRessources()"><span class="ic">☰</span>Ressources</button>
+</nav>
+
+<script src="bank.js"></script>
+<script src="bank_more.js"></script>
+<script src="bank_img.js"></script>
+<script src="config.js"></script>
+<script src="ai_bank.js"></script>
+<script src="history.js"></script>
+<script src="cout.js"></script>
+<script src="sync.js"></script>
+<script src="prononciation.js"></script>
+<script src="oral.js"></script>
+<script src="tuteur.js"></script>
+<script src="authentic.js"></script>
+<script src="guide.js"></script>
+<script>
+/* =========================================================
+   1. DONNÉES : seuils NCLC (source IRCC, à revérifier)
+   ========================================================= */
+const SEUILS = {
+  CO: {5:369, 7:458, 9:523},   // scores sur 699
+  CE: {5:375, 7:453, 9:524},   // scores sur 699
+  EE: {5:6,   7:10,   9:14},   // notes sur 20
+  EO: {5:6,   7:10,   9:14}    // notes sur 20
+};
+
+/* =========================================================
+   2. BANQUE DE QUESTIONS (réelles, style TCF Canada)
+   ========================================================= */
+const QUESTIONS = {
+  CE: [
+    { id:"ce1", niveau:1, theme:"Vie quotidienne",
+      consigne:"Lisez le document et choisissez la bonne réponse.",
+      document:"✉ OBJET : Réunion reportée\n\nBonjour,\n\nSuite à un imprévu, la réunion prévue jeudi à 14 h est reportée au vendredi 10 h. Merci de me confirmer votre présence avant mercredi midi.\n\nCordialement,\nSophie",
+      question:"Quand la réunion aura-t-elle lieu ?",
+      options:["Jeudi à 14 h","Vendredi à 10 h","Mercredi à midi","Jeudi à 10 h"],
+      bonne:1,
+      explication:"Le message dit que la réunion « est reportée au vendredi 10 h ». Jeudi 14 h est l'ancienne date, pas la nouvelle. Mercredi midi est la date limite pour confirmer." },
+
+    { id:"ce2", niveau:1, theme:"Vie quotidienne",
+      consigne:"Lisez le document et choisissez la bonne réponse.",
+      document:"🛒 PROMOTION\n\nParking gratuit ce samedi au centre commercial Les Halles.\nHoraires d'ouverture : 9 h – 20 h.",
+      question:"Quand le parking est-il gratuit ?",
+      options:["Tous les jours","Le dimanche","Le samedi","Le vendredi soir"],
+      bonne:2,
+      explication:"« Parking gratuit ce samedi » : le mot « ce » désigne le samedi en question. Aucune autre journée n'est mentionnée." },
+
+    { id:"ce3", niveau:2, theme:"Travail",
+      consigne:"Lisez le document et choisissez la bonne réponse.",
+      document:"✉ OBJET : Remplacement\n\nBonjour à tous,\n\nJe serai en congé du 3 au 17 août. Pendant cette période, vous pouvez contacter Mehdi (poste 4412) pour toute question urgente. Je répondrai aux courriels non urgents à mon retour.\n\nBonne continuation,\nCamille",
+      question:"Que doit-on faire en cas de problème urgent pendant l'absence de Camille ?",
+      options:["Envoyer un courriel à Camille","Appeler Mehdi au poste 4412","Attendre le retour de Camille","Écrire à toute l'équipe"],
+      bonne:1,
+      explication:"Camille écrit : « vous pouvez contacter Mehdi (poste 4412) pour toute question urgente ». Les courriels non urgents attendront son retour." },
+
+    { id:"ce4", niveau:2, theme:"Services",
+      consigne:"Lisez le document et choisissez la bonne réponse.",
+      document:"🏥 CENTRE MÉDICAL\n\nDu lundi au vendredi, de 8 h à 18 h, sans rendez-vous.\nLe samedi, uniquement avec rendez-vous.",
+      question:"Le samedi, comment faut-il faire pour être reçu ?",
+      options:["Venir sans rendez-vous","Prendre rendez-vous","Appeler avant midi","Venir avant 18 h"],
+      bonne:1,
+      explication:"Le texte précise : « Le samedi, uniquement avec rendez-vous ». Donc il faut prendre rendez-vous, contrairement au reste de la semaine." },
+
+    { id:"ce5", niveau:3, theme:"Travail",
+      consigne:"Lisez le document et choisissez la bonne réponse.",
+      document:"✉ OBJET : Visite médicale\n\nBonjour,\n\nDans le cadre de l'embauche, la visite médicale d'accueil est obligatoire avant votre premier jour. Elle a lieu le mardi à 9 h dans les locaux de la Caisse de santé. Merci d'apporter votre pièce d'identité.\n\nBien cordialement,\nLe service des ressources humaines",
+      question:"Qu'est-ce qui est obligatoire avant le premier jour de travail ?",
+      options:["Apporter la carte bancaire","Une visite médicale d'accueil","Assister à une réunion","Envoyer une pièce d'identité par la poste"],
+      bonne:1,
+      explication:"« La visite médicale d'accueil est obligatoire avant votre premier jour. » La pièce d'identité doit être apportée le jour de la visite, pas envoyée par la poste." },
+
+    { id:"ce6", niveau:3, theme:"Services",
+      consigne:"Lisez le document et choisissez la bonne réponse.",
+      document:"🏢 AVIS À LA CLIENTÈLE\n\nSuite à des travaux, l'ascenseur est momentanément hors service. Les personnes à mobilité réduite sont invitées à se présenter à l'accueil, où un accompagnant pourra les aider à accéder aux bureaux.",
+      question:"Que propose l'établissement aux personnes à mobilité réduite ?",
+      options:["Une aide pour accéder aux bureaux","Un remboursement","Un autre ascenseur rapide","De reporter leur visite"],
+      bonne:0,
+      explication:"« Un accompagnant pourra les aider à accéder aux bureaux » : l'établissement propose une aide. Il ne parle ni de remboursement ni de report." },
+
+    { id:"ce7", niveau:4, theme:"Habitat",
+      consigne:"Lisez le document et choisissez la bonne réponse.",
+      document:" PETITES ANNONCES\n\nAppartement 3 pièces, 2e étage, quartier calme, proche du tramway. Chaudière individuelle. Charges comprises : chauffage et eau. Loyer 820 $. Visite uniquement sur rendez-vous.",
+      question:"Que comprennent les charges ?",
+      options:["Le loyer et l'électricité","Le chauffage et l'eau","L'entretien de l'ascenseur","Le stationnement"],
+      bonne:1,
+      explication:"« Charges comprises : chauffage et eau ». Les charges ne comprennent pas le loyer (le loyer est de 820 $) ni l'ascenseur ou le stationnement." },
+
+    { id:"ce8", niveau:4, theme:"Vie quotidienne",
+      consigne:"Lisez le document et choisissez la bonne réponse.",
+      document:"🚲 AFFICHAGE EN VILLE\n\nLes trottinettes électriques sont autorisées sur les pistes cyclables, mais interdites sur les trottoirs. Elles doivent être garées aux stations prévues à cet effet, sinon elles peuvent être retirées.",
+      question:"Que risquent les trottinettes garées n'importe où ?",
+      options:["Une amende pour le passant","D'être retirées","D'être réparées sur place","De ne plus être autorisées en ville"],
+      bonne:1,
+      explication:"« Elles doivent être garées aux stations prévues à cet effet, sinon elles peuvent être retirées. » Le texte ne parle pas d'amende pour le passant." },
+
+    { id:"ce9", niveau:5, theme:"Travail",
+      consigne:"Lisez le document et choisissez la bonne réponse.",
+      document:"✉ OBJET : Entretien annuel\n\nBonjour,\n\nL'entretien annuel d'évaluation aura lieu les 12 et 13 mars. Merci de remplir au préalable le formulaire d'auto-évaluation disponible sur l'intranet. Votre responsable conviendra directement avec vous d'un créneau.\n\nCordialement,\nLa direction",
+      question:"Qui fixe le créneau de l'entretien ?",
+      options:["Le salarié seul","La direction par courriel","Le responsable du salarié","Le service informatique"],
+      bonne:2,
+      explication:"« Votre responsable conviendra directement avec vous d'un créneau » : c'est le responsable qui fixe l'horaire avec le salarié. La direction n'envoie que l'annonce." },
+
+    { id:"ce10", niveau:5, theme:"Société",
+      consigne:"Lisez le document et choisissez la bonne réponse.",
+      document:" BRÈVE\n\nDepuis janvier, la bibliothèque municipale prête désormais des instruments de musique, sur le modèle des livres. Le prêt dure trois semaines, renouvelable une fois. Les instruments sont réservés aux abonnés et ne peuvent pas être empruntés par des visiteurs.",
+      question:"Quelle information est vraie ?",
+      options:["Les instruments sont prêtés aux visiteurs de passage","Le prêt dure un mois non renouvelable","Les abonnés peuvent prolonger le prêt une fois","Les instruments ne sont prêtés que le week-end"],
+      bonne:2,
+      explication:"Le texte dit : « Le prêt dure trois semaines, renouvelable une fois » et « réservés aux abonnés ». Donc seule la proposition sur le renouvellement par les abonnés est vraie." },
+
+    { id:"ce11", niveau:6, theme:"Société",
+      consigne:"Lisez le document et choisissez la bonne réponse.",
+      document:" COMMUNIQUÉ\n\nLa ville a annoncé la fermeture temporaire de la piscine municipale pour rénovation. Les cours de natation sont transférés vers le centre sportif voisin. Les abonnés seront informés des modalités par courriel.",
+      question:"Que deviennent les cours de natation pendant les travaux ?",
+      options:["Ils sont annulés","Ils ont lieu dans un centre sportif voisin","Ils se tiennent à la piscine municipale","Ils sont remboursés aux abonnés"],
+      bonne:1,
+      explication:"« Les cours de natation sont transférés vers le centre sportif voisin. » Ils ne sont ni annulés ni remboursés." },
+
+    { id:"ce12", niveau:6, theme:"Travail",
+      consigne:"Lisez le document et choisissez la bonne réponse.",
+      document:"✉ OBJET : Modification de votre commande\n\nBonjour,\n\nVotre commande n° 4482 a été expédiée avec un retard de deux jours en raison d'une rupture de stock. Nous vous prions de nous en excuser. Vous recevrez un avis de livraison dès que le colis sera de nouveau disponible.",
+      question:"Pourquoi la commande a-t-elle été expédiée en retard ?",
+      options:["Le paiement n'était pas réglé","Un article était en rupture de stock","L'adresse était incorrecte","Le transporteur a fermé"],
+      bonne:1,
+      explication:"« En raison d'une rupture de stock » : c'est la cause du retard. Le paiement n'est pas mentionné." }
+  ],
+
+  CO: [
+    { id:"co1", audio:"audio/co1.mp3", niveau:1, theme:"Vie quotidienne",
+      consigne:"Écoutez l'annonce et choisissez la bonne réponse.",
+      transcription:"Attention : le train de 14 h 30 à destination de Montréal a dix minutes de retard.",
+      question:"Que se passe-t-il pour le train ?",
+      options:["Il est annulé","Il a un retard de dix minutes","Il part plus tôt","Il change de voie"],
+      bonne:1,
+      explication:"L'annonce dit « dix minutes de retard ». Il n'est pas annulé et ne part pas plus tôt." },
+
+    { id:"co2", audio:"audio/co2.mp3", niveau:1, theme:"Vie quotidienne",
+      consigne:"Écoutez le message et choisissez la bonne réponse.",
+      transcription:"Bonjour, c'est Julie. Le cours de yoga de ce soir est annulé. Il est reporté à demain 18 h.",
+      question:"Quel cours est annulé ?",
+      options:["Le cours de natation","Le cours de yoga","Le cours de danse","Le cours de musique"],
+      bonne:1,
+      explication:"Julie dit : « Le cours de yoga de ce soir est annulé. » Elle précise qu'il est reporté au lendemain." },
+
+    { id:"co3", audio:"audio/co3.mp3", niveau:2, theme:"Vie quotidienne",
+      consigne:"Écoutez le message et choisissez la bonne réponse.",
+      transcription:"Vous pouvez déposer vos déchets recyclables devant la porte, mais notre camion passe désormais le mardi, au lieu du lundi.",
+      question:"Quel jour passe désormais le camion ?",
+      options:["Le lundi","Le mardi","Le mercredi","Le samedi"],
+      bonne:1,
+      explication:"« Désormais le mardi, au lieu du lundi » : le lundi était l'ancien jour. Le nouveau jour est le mardi." },
+
+    { id:"co4", audio:"audio/co4.mp3", niveau:2, theme:"Services",
+      consigne:"Écoutez le message et choisissez la bonne réponse.",
+      transcription:"La pharmacie sera exceptionnellement fermée samedi matin et ouvrira samedi après-midi à 14 h.",
+      question:"Quand la pharmacie ouvre-t-elle le samedi ?",
+      options:["Le matin à 8 h","À 14 h","Elle reste fermée toute la journée","À midi"],
+      bonne:1,
+      explication:"« Fermée samedi matin et ouvrira samedi après-midi à 14 h » : l'ouverture a lieu à 14 h." },
+
+    { id:"co5", audio:"audio/co5.mp3", niveau:3, theme:"Travail",
+      consigne:"Écoutez le message et choisissez la bonne réponse.",
+      transcription:"Bonjour, c'est M. Tremblay. Je vous rappelle que la réunion de vendredi est avancée à 9 h, au lieu de 11 h. Merci de prévenir vos collègues.",
+      question:"Quelle est l'heure de la réunion de vendredi ?",
+      options:["9 h","11 h","8 h","Vendredi à midi"],
+      bonne:0,
+      explication:"« La réunion de vendredi est avancée à 9 h, au lieu de 11 h » : la nouvelle heure est 9 h, 11 h étant l'ancienne." },
+
+    { id:"co6", audio:"audio/co6.mp3", niveau:3, theme:"Transport",
+      consigne:"Écoutez le message et choisissez la bonne réponse.",
+      transcription:"Suite à des travaux, la ligne 22 est déviée jusqu'au 30 juin. Les arrêts situés entre la mairie et la place des Fêtes ne sont plus desservis.",
+      question:"Quelle partie du trajet n'est plus desservie ?",
+      options:["Entre la mairie et la place des Fêtes","Toute la ligne 22","Jusqu'au 30 juin seulement","Le terminus"],
+      bonne:0,
+      explication:"« Les arrêts situés entre la mairie et la place des Fêtes ne sont plus desservis ». Ce n'est pas toute la ligne, seulement cette portion." },
+
+    { id:"co7", audio:"audio/co7.mp3", niveau:4, theme:"Société",
+      consigne:"Écoutez le message et choisissez la bonne réponse.",
+      transcription:"La ville organise une collecte de vêtements usagés dimanche, de 9 h à 16 h, dans le gymnase de l'école. Les objets électroniques ne sont pas acceptés.",
+      question:"Quels objets sont refusés lors de la collecte ?",
+      options:["Les vêtements","Les objets électroniques","Les chaussures","Les sacs en tissu"],
+      bonne:1,
+      explication:"« Les objets électroniques ne sont pas acceptés ». La collecte porte sur les vêtements uniquement." },
+
+    { id:"co8", audio:"audio/co8.mp3", niveau:4, theme:"Habitat",
+      consigne:"Écoutez le message et choisissez la bonne réponse.",
+      transcription:"Bonjour, je vous appelle au sujet de l'alerte incendie de cette nuit. Elle a été déclenchée par erreur. Tout va bien et vous pouvez réintégrer votre logement.",
+      question:"Pourquoi l'alerte a-t-elle été déclenchée ?",
+      options:["Un vrai incendie s'est déclaré","Elle a été déclenchée par erreur","Un exercice était prévu","Un locataire a appelé"],
+      bonne:1,
+      explication:"« Elle a été déclenchée par erreur » : c'était une fausse alerte. Il ne s'agissait pas d'un incendie réel." },
+
+    { id:"co9", audio:"audio/co9.mp3", niveau:5, theme:"Travail",
+      consigne:"Écoutez le message et choisissez la bonne réponse.",
+      transcription:"Pour votre entretien d'embauche, l'entreprise est située en face de la gare. Attention : l'entrée est au deuxième étage, pas au rez-de-chaussée.",
+      question:"Où se trouve l'entrée de l'entreprise ?",
+      options:["Au rez-de-chaussée","Au deuxième étage","En face de la mairie","Derrière la gare"],
+      bonne:1,
+      explication:"« L'entrée est au deuxième étage, pas au rez-de-chaussée ». L'entreprise est en face de la gare, mais l'entrée est au 2e étage." },
+
+    { id:"co10", audio:"audio/co10.mp3", niveau:5, theme:"Société",
+      consigne:"Écoutez le message et choisissez la bonne réponse.",
+      transcription:"Nous vous rappelons que le stationnement sur la rue Principale est gratuit entre 12 h et 13 h, mais que la limite de durée est de 90 minutes dans tous les cas.",
+      question:"Quelle est la limite de durée du stationnement ?",
+      options:["Une heure","90 minutes","Deux heures","Aucune limite"],
+      bonne:1,
+      explication:"« La limite de durée est de 90 minutes dans tous les cas ». Le créneau libre de 12 h à 13 h ne supprime pas cette limite." },
+
+    { id:"co11", audio:"audio/co11.mp3", niveau:6, theme:"Travail",
+      consigne:"Écoutez le message et choisissez la bonne réponse.",
+      transcription:"Je vous informe que le poste que vous convoitez exige un permis de conduire valide. Sans ce document, votre candidature ne pourra pas être retenue.",
+      question:"Quelle condition est exigée pour ce poste ?",
+      options:["Avoir un diplôme universitaire","Un permis de conduire valide","Deux ans d'expérience","Parler trois langues"],
+      bonne:1,
+      explication:"« Le poste exige un permis de conduire valide » et sans ce document la candidature est refusée." },
+
+    { id:"co12", audio:"audio/co12.mp3", niveau:6, theme:"Société",
+      consigne:"Écoutez le message et choisissez la bonne réponse.",
+      transcription:"La bibliothèque vous propose un service de prêt de livres numériques. Contrairement aux livres papier, il n'est pas nécessaire de se déplacer : tout se fait en ligne, après avoir créé votre compte.",
+      question:"Quel est l'avantage du prêt numérisé ?",
+      options:["Il est gratuit pour tous les visiteurs","On n'a pas besoin de se déplacer","Il remplace le prêt de livres papier","Il ne demande aucun compte"],
+      bonne:1,
+      explication:"« Contrairement aux livres papier, il n'est pas nécessaire de se déplacer ». Le compte reste nécessaire, et le prêt papier n'est pas supprimé." }
+  ]
+};
+
+/* Fusion de la banque étendue (bank.js, bank_more.js, ai_bank.js chargés avant ce script) */
+if (typeof window !== "undefined" && window.BANK) {
+  ["CE","CO"].forEach(c => {
+    if (Array.isArray(window.BANK[c])) QUESTIONS[c] = QUESTIONS[c].concat(window.BANK[c]);
+  });
+}
+/* Questions générées par IA (localStorage) ajoutées après la fusion */
+if (typeof pusherGen === "function") pusherGen();
+
+/* =========================================================
+   3. ÉTAT & LOCALSTORAGE
+   ========================================================= */
+const CLE = "tcfperso_v1";
+function etatParDefaut(){
+  return {
+    prenom:"", dateExamen:"", objectif:"NCLC 7",
+    resultats:{CO:[], CE:[], EE:[]},
+    dernierNiveau:{CO:0, CE:0, EE:0},
+    adaptatif:true,
+    erreurs:{},            // carnet d'erreurs : { idQuestion: {id, comp, niveau, theme, question, date, nb} }
+    diagnostic:null,       // { date, CO:{pct,score699,niveau}, CE:{...} }
+    journal:[],            // journal d'activité : { date, type, details }
+    programme:"FSW"        // FSW | CEC | OINP | autre
+  };
+}
+let etat = charger();
+function charger(){
+  try{ const d = JSON.parse(localStorage.getItem(CLE)); if(d) return Object.assign(etatParDefaut(), d); }catch(e){}
+  return etatParDefaut();
+}
+/* champs ajoutés en cours de route (anciens états chargés) */
+if(!Array.isArray(etat.reponses)) etat.reponses = [];
+if(!etat.couts) etat.couts = { total:0, parService:{}, appels:0, maj:null };
+if(!etat.resultats.EO) etat.resultats.EO = [];
+if(typeof etat.dernierNiveau.EO !== "number") etat.dernierNiveau.EO = 0;
+if(typeof etat.dernierNiveau.EE !== "number") etat.dernierNiveau.EE = 0;
+function sauver(){ localStorage.setItem(CLE, JSON.stringify(etat)); }
+
+/* ---------- Carnet d'erreurs ---------- */
+function ajouterErreur(q){
+  if(!q || !q.id) return;
+  const comp = q.comp || (String(q.id).startsWith("co") ? "CO" : "CE");
+  const e = etat.erreurs[q.id] || { id:q.id, comp, niveau:q.niveau, theme:q.theme || "", question:q.question, date:new Date().toISOString().slice(0,10), nb:0 };
+  if(!e.comp) e.comp = comp;
+  e.nb = (e.nb || 0) + 1;
+  e.date = new Date().toISOString().slice(0,10);
+  etat.erreurs[q.id] = e;
+}
+function retirerErreur(id){ delete etat.erreurs[id]; }
+function listeErreurs(){
+  // Répare les entrées anciennes où la compétence manquait (comp = "" ou undefined)
+  const l = Object.values(etat.erreurs || {});
+  l.forEach(e => { if(!e.comp) e.comp = String(e.id || "").startsWith("co") ? "CO" : "CE"; });
+  return l.sort((a,b)=>(b.nb||0)-(a.nb||0));
+}
+function journaliser(type, details){ etat.journal = etat.journal || []; etat.journal.push({ date:new Date().toISOString().slice(0,10), type, details }); if(etat.journal.length > 60) etat.journal = etat.journal.slice(-60); }
+
+/* =========================================================
+   4. NAVIGATION
+   ========================================================= */
+let ecran = "accueil";
+let historique = [];
+let quizModeExamen = false;
+let minuteurRef = null;
+
+/* ---------- Gestion du décompte ---------- */
+function arreterMinuteur(){
+  if(minuteurRef){ clearInterval(minuteurRef); minuteurRef = null; }
+  const el = document.getElementById("minuteur");
+  if(el){ el.classList.remove("visible","urgent"); }
+}
+function formaterTemps(s){
+  if(s < 0) s = 0;
+  const m = Math.floor(s/60), r = s % 60;
+  return String(m).padStart(2,"0") + ":" + String(r).padStart(2,"0");
+}
+function demarrerMinuteur(){
+  arreterMinuteur();
+  const el = document.getElementById("minuteur");
+  if(!session || !session.tempsLimite || session.tempsLimite <= 0) return;
+  el.classList.add("visible");
+  const maj = ()=>{
+    const ecoule = Math.floor((Date.now() - session.debut) / 1000);
+    const reste = session.tempsLimite - ecoule;
+    el.textContent = "◷ " + formaterTemps(reste);
+    el.classList.toggle("urgent", reste <= 60);
+    if(reste <= 0){ arreterMinuteur(); finDuTemps(); }
+  };
+  maj();
+  minuteurRef = setInterval(maj, 500);
+}
+function finDuTemps(){
+  if(!session) return;
+  session.tempsEcoule = true;
+  document.querySelectorAll("#zoneOptions .option").forEach(el=>{ el.disabled = true; });
+  const z = document.getElementById("zoneFeedback");
+  if(z){
+    z.innerHTML = `<div class="feedback ko"><div class="titre">⏰ Temps écoulé</div>
+      <div>La session est terminée. Voici votre résultat.</div>
+      <button class="btn rouge" style="margin-top:12px" onclick="terminerSession(true)"><span class="ic">◧</span><div>Voir mon résultat</div></button></div>`;
+  }
+}
+
+function majOngletActif(nom){
+  document.querySelectorAll("nav#onglets button").forEach(b=>{
+    b.classList.toggle("actif", b.dataset.onglet === nom);
+  });
+}
+function afficher(html, opts={}){
+  const app = document.getElementById("app");
+  app.innerHTML = html;
+  window.scrollTo(0,0);
+  if(opts.minuteur) demarrerMinuteur();
+  else if(opts.arreterMinuteur) arreterMinuteur();
+  // Le bouton Retour est visible dès qu'il existe un parent dans l'historique
+  majBoutonRetour();
+}
+/* Retour : revient TOUJOURS à l'écran parent enregistré dans l'historique.
+   Si l'historique est vide → accueil. */
+function retour(){
+  let parent = historique.pop();
+  if(!parent) parent = "accueil";
+  ecran = parent;
+  afficherEcran(parent, false);
+}
+/* Affiche le bouton Retour si un parent est disponible dans l'historique */
+function majBoutonRetour(){
+  const btn = document.getElementById("btnRetour");
+  if(btn) btn.classList.toggle("masque", historique.length === 0);
+}
+/* go(nom) : mémorise l'écran courant comme parent avant d'aller sur `nom` */
+function go(nom){
+  historique.push(ecran || "accueil");
+  afficherEcran(nom, false);
+}
+function afficherEcran(nom, ajouterHistorique=true){
+  ecran = nom;
+  majOngletActif(nom === "entrainement" ? "entrainement" : nom === "examen" ? "examen" : nom === "niveau" ? "niveau" : nom === "ressources" ? "ressources" : "accueil");
+  if(nom === "accueil") renderAccueil(ajouterHistorique);
+  if(nom === "entrainement") renderEntrainement(ajouterHistorique);
+  if(nom === "choixEntrainement") renderChoixEntrainement(ajouterHistorique);
+  if(nom === "quiz") renderQuiz(ajouterHistorique);
+  if(nom === "resultat") renderResultatQuiz();
+  if(nom === "examen") renderExamenMenu(ajouterHistorique);
+  if(nom === "examenQuiz") renderQuiz(ajouterHistorique);
+  if(nom === "examResultat") renderResultatQuiz();
+  majBoutonRetour();
+  majChipJours();
+  if(["accueil","entrainement","examen","niveau","ressources","resultat","examResultat","choixEntrainement"].includes(nom)) arreterMinuteur();
+  if(nom === "niveau") renderNiveau(ajouterHistorique);
+  if(nom === "ressources") renderRessources(ajouterHistorique);
+  if(nom === "reglages") renderReglages(ajouterHistorique);
+  if(nom === "correction") renderCorrection(ajouterHistorique);
+  if(nom === "carnet") renderCarnet();
+  if(nom === "diagnosticResultat") renderDiagnosticResultat();
+  if(nom === "generation" && typeof renderGeneration === "function") renderGeneration();
+  if(nom === "oral") renderOralMenu();
+  if(nom === "oralTache") renderOralTache();
+  if(nom === "tuteur") renderTuteurMenu();
+  if(nom === "tuteurSession") renderTuteurSession();
+  if(nom === "kpi") { if(typeof renderKpi === "function") renderKpi(); }
+  if(nom === "examens") { if(typeof renderExamens === "function") renderExamens(); }
+  if(nom === "revisions") { if(typeof renderRevisions === "function") renderRevisions(); }
+  if(nom === "criteres" && typeof renderCriteres === "function") renderCriteres();
+  if(nom === "guide") renderGuide();
+  if(nom === "authentiques") renderAuthentiques();
+  if(nom === "authQuiz") renderAuthQuiz();
+  if(nom === "couts") renderCouts();
+  if(nom === "objectif") renderObjectif();
+}
+function aller(nom, onglet, push){
+  if(push) historique.push(ecran);
+  ecran = nom;
+  majOngletActif(onglet);
+  afficherEcran(nom, false);
+}
+function allerAccueil(){ historique=[]; afficherEcran("accueil", false); }
+function allerEntrainement(){ historique=[]; afficherEcran("entrainement", false); }
+function allerExamenBlanc(){ historique=[]; afficherEcran("examen", false); }
+function allerNiveau(){ historique=[]; afficherEcran("niveau", false); }
+function allerRessources(){ historique=[]; afficherEcran("ressources", false); }
+
+/* =========================================================
+   5. OUTILS NCLC
+   ========================================================= */
+function niveauDepuisScore(comp, score){
+  const s = SEUILS[comp];
+  if(score >= s[9]) return 9;
+  if(score >= s[7]) return 7;
+  if(score >= s[5]) return 5;
+  return 4;
+}
+function nclsVersTexte(n){
+  return n>=9 ? "NCLC 9+ (fort)" : n>=7 ? "NCLC 7" : n>=5 ? "NCLC 5" : "sous NCLC 5";
+}
+
+/* =========================================================
+   6. ACCUEIL
+   ========================================================= */
+function joursRestants(){
+  if(!etat.dateExamen) return null;
+  const d = new Date(etat.dateExamen + "T00:00:00");
+  return Math.ceil((d - new Date()) / 86400000);
+}
+/* Met à jour le chip "Il reste X jours" de l'en-tête (sur tous les écrans) */
+function majChipJours(){
+  const el = document.getElementById("chipJoursTxt");
+  if(!el) return;
+  const j = joursRestants();
+  el.textContent = j === null ? "Date à fixer" : j > 1 ? `Il reste ${j} jours` : j === 1 ? "Examen demain" : "Jour d'examen";
+}
+function renderAccueil(ajouterHistorique=true){
+  const j = joursRestants();
+  const kpi = (typeof kpiParCompetence === "function") ? kpiParCompetence() : null;
+  const pret = kpi ? kpi.pret : 0;
+  const col = pret>=70 ? "#22c55e" : pret>=45 ? "#f59e0b" : "#ef4444";
+  const prenom = etat.prenom ? echapper(etat.prenom) : "";
+  const co = etat.dernierNiveau.CO || 0, ce = etat.dernierNiveau.CE || 0, ee = etat.dernierNiveau.EE || 0, eo = etat.dernierNiveau.EO || 0;
+  const lvlTxt = n => n ? nclsVersTexte(n) : "—";
+  const eeNote = (etat.resultats.EE||[]).map(r=>r.note).filter(x=>typeof x==="number" && x>0);
+  const eoNote = (etat.resultats.EO||[]).map(r=>r.note).filter(x=>typeof x==="number" && x>0);
+  const joursTxt = j === null ? "Date à fixer" : j > 1 ? `Il reste ${j} jours` : j === 1 ? "Examen demain" : "Jour d'examen";
+  const chip = document.getElementById("chipJoursTxt"); if(chip) chip.textContent = joursTxt;
+  const html = `
+    <section class="hero-acc">
+      <div class="in">
+        <div>
+          <div class="eyebrow">Objectif Entrée express · ${echapper(etat.objectif)}</div>
+          <h1>${prenom ? "Bonjour " + prenom + ", prête à passer l'examen ?" : "Bienvenue sur votre TCF Canada"}</h1>
+          <p>${j === null ? "Fixez votre date d'examen pour recevoir un plan adapté." :
+            j > 1 ? `Il vous reste ${j} jours avant votre TCF Canada. Votre priorité du jour : ${prioriteTexte().replace(/^[^A-Za-zÀ-ÿ]*/,"").split(" — ")[0]}.` :
+            j === 1 ? "Examen demain — courage !" : "Jour d'examen. Bonne chance !"}</p>
+          <div class="cta">
+            <button class="btn p" onclick="go('entrainement')"><span class="ic">▶</span>Continuer l'entraînement</button>
+            <button class="btn w" onclick="go('examen')"><span class="ic">◷</span>Lancer un examen blanc</button>
+            <button class="btn w" onclick="go('objectif')"><span class="ic">⚙</span>${objectifComplet() ? "Modifier mon objectif" : "Configurer mon objectif"}</button>
+          </div>
+          ${!objectifComplet() ? `<div class="hc-card" style="margin-top:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span style="font-size:13px;color:#dbe4f0">Prénom et date d'examen non renseignés — votre plan et votre KPI seront plus précis.</span><button class="btn p" style="width:auto;margin:0;padding:8px 14px;font-size:13px" onclick="go('objectif')">Configurer →</button></div>` : ""}
+        </div>
+        <div class="hc-card">
+          <div class="t">Prêt à passer</div>
+          <div class="hc-ring">
+            <div class="hc-big" style="background:conic-gradient(${col} 0 ${pret}%, rgba(255,255,255,.14) ${pret}% 100%)"><i><b>${pret}%</b><small>global</small></i></div>
+            <div class="rt">
+              <b>Niveau global</b>
+              <small>Basé sur ${(etat.couts && etat.couts.appels) || 0} appel(s) · ${(etat.resultats.CE||[]).length+(etat.resultats.CO||[]).length} session(s)</small>
+              <small>Objectif : 70 % pour être serein</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grille5" style="margin-bottom:16px">
+      <button class="tuile" onclick="go('entrainement')"><span class="ic">◈</span><span class="nom">Entraînement</span><span class="sous">Sans ou avec chrono · ${QUESTIONS.CE.length + QUESTIONS.CO.length} questions</span></button>
+      <button class="tuile" onclick="go('examen')"><span class="ic">◷</span><span class="nom">Examen blanc</span><span class="sous">Conditions réelles · chronométré</span></button>
+      <button class="tuile" onclick="go('niveau')"><span class="ic">◧</span><span class="nom">Mon niveau</span><span class="sous">NCLC &amp; écart vers l'objectif</span></button>
+      <button class="tuile" onclick="go('objectif')"><span class="ic">⚙</span><span class="nom">Mon objectif</span><span class="sous">Profil, date, programme, niveau</span></button>
+      <button class="tuile" onclick="go('ressources')"><span class="ic">☰</span><span class="nom">Ressources</span><span class="sous">Liens officiels &amp; méthode</span></button>
+    </div>
+
+    <div class="carte">
+      <h2>Votre plan du jour</h2>
+      <p class="intro">${prioriteTexte()}</p>
+      <div class="rows" style="margin-top:12px">
+        ${prioriteBouton2()}
+      </div>
+    </div>
+
+    <div class="carte">
+      <h2>Vos compétences</h2>
+      <div class="grille2">
+        <div class="tuile" style="cursor:default"><span class="ic">◧</span><span class="nom">Compréhension écrite</span><span class="sous">${QUESTIONS.CE.length} questions · niveau ${lvlTxt(ce)}</span></div>
+        <div class="tuile" style="cursor:default"><span class="ic">◉</span><span class="nom">Compréhension orale</span><span class="sous">${QUESTIONS.CO.length} questions · niveau ${lvlTxt(co)}</span></div>
+        <div class="tuile" style="cursor:default"><span class="ic">✎</span><span class="nom">Expression écrite</span><span class="sous">3 tâches · ${eeNote.length ? "dernière note " + eeNote[eeNote.length-1] + "/20" : "à évaluer"}</span></div>
+        <div class="tuile" style="cursor:default"><span class="ic">◍</span><span class="nom">Expression orale</span><span class="sous">3 tâches · ${eoNote.length ? "dernière note " + eoNote[eoNote.length-1] + "/20" : "à évaluer"}</span></div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px" class="cols-acc">
+      <div class="carte" style="margin:0">
+        <h2>Reprendre</h2>
+        <div class="rows">
+          <button class="rowd" onclick="go('examen')"><span class="ic">◷</span><span class="tx"><b>Examen blanc chronométré</b><span>39 questions · 35 ou 60 min</span></span><span class="go">Lancer →</span></button>
+          <button class="rowd" onclick="ouvrirCorrection()"><span class="ic">✎</span><span class="tx"><b>Corriger une rédaction</b><span>3 tâches · correction IA /20</span></span><span class="go">Écrire →</span></button>
+          <button class="rowd" onclick="ouvrirOral()"><span class="ic">◍</span><span class="tx"><b>Expression orale</b><span>Micro + tuteur IA temps réel</span></span><span class="go">Parler →</span></button>
+          <button class="rowd" onclick="ouvrirAuthentiques()"><span class="ic">◎</span><span class="tx"><b>Documents authentiques</b><span>Extraits réels classés par niveau</span></span><span class="go">Écouter →</span></button>
+        </div>
+      </div>
+      <div class="carte" style="margin:0">
+        <h2>Progression</h2>
+        <div class="lv" style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)"><span style="flex:1;font-size:13.5px;font-weight:600">Compréhension écrite</span><span class="petit-texte">${lvlTxt(ce)}</span></div>
+        <div class="lv" style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)"><span style="flex:1;font-size:13.5px;font-weight:600">Compréhension orale</span><span class="petit-texte">${lvlTxt(co)}</span></div>
+        <div class="lv" style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)"><span style="flex:1;font-size:13.5px;font-weight:600">Expression écrite</span><span class="petit-texte">${eeNote.length ? eeNote[eeNote.length-1] + "/20" : "—"}</span></div>
+        <div class="lv" style="display:flex;align-items:center;gap:12px;padding:10px 0"><span style="flex:1;font-size:13.5px;font-weight:600">Expression orale</span><span class="petit-texte">${eoNote.length ? eoNote[eoNote.length-1] + "/20" : "—"}</span></div>
+        <button class="btn clair petit" onclick="go('kpi')" style="margin-top:10px">Voir le détail du KPI →</button>
+      </div>
+    </div>
+
+    <div class="carte" style="margin-top:14px">
+      <h2>Carnet d'erreurs et coûts</h2>
+      <div class="rows">
+        <button class="rowd" onclick="go('carnet')"><span class="ic">⚑</span><span class="tx"><b>Carnet d'erreurs</b><span>${listeErreurs().length ? listeErreurs().length + " question(s) ratée(s) à revoir" : "Aucune erreur enregistrée"}</span></span><span class="go">Ouvrir →</span></button>
+        <button class="rowd" onclick="go('couts')"><span class="ic">€</span><span class="tx"><b>Coût des API</b><span>Cumul estimé : ${(etat.couts && etat.couts.total) ? etat.couts.total.toFixed(3) + " $" : "0 $"} · ${(etat.couts && etat.couts.appels) || 0} appel(s)</span></span><span class="go">Détail →</span></button>
+        ${(typeof syncDisponible === "function" && syncDisponible()) ? `<button class="rowd" onclick="syncEnvoyer(false)"><span class="ic">⇅</span><span class="tx"><b>Synchroniser avec Google Sheet</b><span>${(etat.sync && etat.sync.message) ? echapper(etat.sync.message) : "Envoyer maintenant"}</span></span><span class="go">Envoyer →</span></button>` : ""}
+        <button class="rowd" onclick="go('objectif')"><span class="ic">⚙</span><span class="tx"><b>Mon objectif et mon profil</b><span>Prénom, date d'examen, programme, objectif de niveau</span></span><span class="go">Configurer →</span></button>
+        <button class="rowd" onclick="go('guide')"><span class="ic">?</span><span class="tx"><b>Comment ça marche ?</b><span>Guide du premier utilisateur</span></span><span class="go">Lire →</span></button>
+      </div>
+    </div>
+  `;
+  afficher(html, ajouterHistorique ? {} : {});
+}
+/* Bouton priorité du jour (nouveau style) */
+function prioriteBouton2(){
+  const p = prioriteCompetence();
+  if(!p) return `<button class="rowd" onclick="go('examen')"><span class="ic">✚</span><span class="tx"><b>Passer le diagnostic</b><span>8 questions · ≈ 15 min · pour connaître votre niveau</span></span><span class="go">Commencer →</span></button>`;
+  if(p === "EE") return `<button class="rowd" onclick="ouvrirCorrection()"><span class="ic">✎</span><span class="tx"><b>Corriger une rédaction</b><span>Expression écrite — votre point le plus faible</span></span><span class="go">Écrire →</span></button>`;
+  return `<button class="rowd" onclick="go('entrainement')"><span class="ic">▶</span><span class="tx"><b>S'entraîner sur ma priorité (${p})</b><span>${p === "CO" ? "Compréhension orale" : "Compréhension écrite"} — la compétence la plus utile maintenant</span></span><span class="go">Commencer →</span></button>`;
+}
+function prioriteBouton(){
+  const p = prioriteCompetence();
+  if(!p) return `<button class="btn or" onclick="go('examen')"><span class="ic">✚</span><div>Passer le diagnostic (≈ 15 min)</div></button>`;
+  if(p === "EE") return `<button class="btn or" onclick="ouvrirCorrection()"><span class="ic">✎</span><div>Corriger une rédaction</div></button>`;
+  return `<button class="btn or" onclick="go('entrainement')"><span class="ic">▶</span><div>S'entraîner sur ma priorité (${p})</div></button>`;
+}
+function prioriteCompetence(){
+  const co = etat.dernierNiveau.CO || 0, ce = etat.dernierNiveau.CE || 0, ee = etat.dernierNiveau.EE || 0;
+  const list = [];
+  if(co) list.push({c:"CO", n:co});
+  if(ce) list.push({c:"CE", n:ce});
+  if(ee) list.push({c:"EE", n:ee});
+  if(!list.length) return null;
+  list.sort((a,b)=>a.n-b.n);
+  return list[0].c;
+}
+function prioriteTexte(){
+  const p = prioriteCompetence();
+  if(!p) return "Faites d'abord le diagnostic (onglet Examen blanc) pour que je vous conseille.";
+  const noms = {CO:"◉ Compréhension orale", CE:"◧ Compréhension écrite", EE:"✎ Expression écrite"};
+  const n = etat.dernierNiveau[p];
+  const ecart = p === "EE" ? (10 - n) : (7 - n);
+  if(ecart <= 0) return `${noms[p]} — objectif NCLC 7 atteint (${nclsVersTexte(n)}). Maintenez avec un examen blanc cette semaine, et travaillez les autres compétences.`;
+  return `${noms[p]} — c'est votre niveau le plus bas (${nclsVersTexte(n)}). Il vous manque ${ecart} palier(s) pour NCLC 7. Concentrez-vous dessus cette semaine.`;
+}
+function majPrenom(v){ etat.prenom = v; sauver(); }
+function majDate(v){ etat.dateExamen = v; sauver(); majChipJours(); renderAccueil(); }
+
+/* =========================================================
+   7. ENTRAÎNEMENT
+   ========================================================= */
+function renderEntrainement(){
+  const html = `
+    <div class="carte">
+      <h2>Entraînement</h2>
+      <p class="intro">Choisissez la compétence. Deux modes disponibles : <b>sans chrono</b> (documentation et explication) ou <b>avec chrono</b> (conditions réelles).</p>
+    </div>
+    <div class="grille2">
+      <button class="tuile" onclick="choisirCompetence('CE')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11a2 2 0 0 1 2 2v12H6a2 2 0 0 1-2-2V5z"/><path d="M17 7h3v12H6"/></svg></span><span class="nom">Compréhension écrite</span><span class="sous">${QUESTIONS.CE.length} questions · A1→C2</span></button>
+      <button class="tuile" onclick="choisirCompetence('CO')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2" y="13" width="5" height="7" rx="2"/><rect x="17" y="13" width="5" height="7" rx="2"/></svg></span><span class="nom">Compréhension orale</span><span class="sous">${QUESTIONS.CO.length} questions · A1→C2</span></button>
+      <button class="tuile" onclick="ouvrirCorrection()"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 16l9-9 3 3-9 9H6v-3z"/></svg></span><span class="nom">Expression écrite</span><span class="sous">Correction IA · 3 tâches</span></button>
+      <button class="tuile" onclick="ouvrirOral()"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="nom">Expression orale</span><span class="sous">3 tâches · micro + IA</span></button>
+    </div>
+    <div class="rows" style="margin-top:14px">
+      <button class="rowd" onclick="ouvrirAuthentiques()"><span class="ic">◎</span><span class="tx"><b>Documents authentiques (CO)</b><span>Extraits réels (YouTube, radio, podcast) classés par niveau · transcription incluse</span></span><span class="go">Écouter →</span></button>
+      <button class="rowd" onclick="ouvrirGeneration()"><span class="ic">＋</span><span class="tx"><b>Générer des questions par IA</b><span>Banque : ${QUESTIONS.CE.length} CE · ${QUESTIONS.CO.length} CO — créez-en de nouvelles (thème, niveau)</span></span><span class="go">Générer →</span></button>
+      <button class="rowd" onclick="go('criteres')"><span class="ic">⚑</span><span class="tx"><b>Critères de génération</b><span>Format officiel TCF appliqué au prompt (A1 → C2)</span></span><span class="go">Voir →</span></button>
+    </div>
+
+    <div class="carte" style="margin-top:14px">
+      <h2>Réglages de séance</h2>
+      <div class="rows">
+        <button class="rowd" onclick="toggleAdaptatif()"><span class="ic">↻</span><span class="tx"><b>Mode adaptatif</b><span>La difficulté augmente automatiquement si vous réussissez — ${etat.adaptatif ? "activé" : "désactivé"}</span></span><span class="go">${etat.adaptatif ? "Activé ✓" : "Désactivé"}</span></button>
+        <button class="rowd" onclick="go('carnet')"><span class="ic">⚑</span><span class="tx"><b>Carnet d'erreurs</b><span>Refaire mes erreurs (${listeErreurs().length})</span></span><span class="go">Rejouer →</span></button>
+      </div>
+    </div>
+  `;
+  afficher(html, {retour:false});
+}
+function toggleAdaptatif(){ etat.adaptatif = !etat.adaptatif; sauver(); renderEntrainement(); }
+
+/* =========================================================
+   8. CHOIX DE SESSION (compétence + mode)
+   ========================================================= */
+let session = null;
+
+function choisirCompetence(comp){
+  historique.push(ecran);           // parent = Entraînement
+  ecran = "choixEntrainement";
+  const html = `
+    <div class="carte">
+      <h2>${comp === "CE" ? "Compréhension écrite" : "Compréhension orale"}</h2>
+      <p class="intro">${comp === "CE" ? "Textes de la vie quotidienne et professionnelle." : "Document sonore, écouté une seule fois en mode chrono."}</p>
+      <button class="btn vert" onclick="demarrerSession('${comp}','libre')"><span class="ic">◌</span><div>Mode libre — sans chrono<div><small>Réponse corrigée et expliquée immédiatement</small></div></div></button>
+      <button class="btn" onclick="demarrerSession('${comp}','chrono')"><span class="ic">◷</span><div>Mode chrono — conditions réelles<div><small>${comp === "CE" ? "60 min pour 39 questions" : "35 min pour 39 questions"}</small></div></div></button>
+      <button class="btn clair petit" onclick="retour()">← Retour</button>
+    </div>
+  `;
+  afficher(html, {retour:true});
+}
+
+/* =========================================================
+   9. SESSION : moteur de questions (adaptatif / standard)
+   ========================================================= */
+function demarrerSession(comp, mode, questionsPerso){
+  historique.push(ecran);
+  ecran = "quiz";
+  const banque = QUESTIONS[comp].map(q=>({...q, comp}));
+  let ordre;
+  if(questionsPerso && questionsPerso.length){ ordre = questionsPerso.map(q=>({...q, comp})); }
+  else { ordre = banque.slice().sort((a,b)=>a.niveau-b.niveau); }
+  if(!etat.adaptatif && !(questionsPerso && questionsPerso.length)){ ordre = ordre.slice(0, 8); }
+  session = {
+    comp, mode,
+    questions: ordre,
+    idx: 0,
+    bonnes: 0,
+    reponses: [],
+    debut: Date.now(),
+    tempsLimite: mode === "chrono" ? (comp === "CE" ? 60 : 35) * 60 : 0,
+    niveauCourant: 1,
+    ecoutes: {},          // nb d'écoutes par id de question (mode chrono = 1 max)
+    estDuCarnet: !!(questionsPerso && questionsPerso.length)
+  };
+  renderQuiz();
+}
+
+function renderQuiz(){
+  if(!session){ allerAccueil(); return; }
+  const q = session.questions[session.idx];
+  if(!q){ terminerSession(); return; }
+  const estChrono = session.mode !== "libre";
+  const dejaEcoute = (session.ecoutes[q.id] || 0) >= 1;
+  const verrouAudio = estChrono && dejaEcoute;
+  const num = session.idx + 1;
+  const total = session.questions.length;
+  const pct = Math.round((session.idx / total) * 100);
+  let html = `
+    <div class="metaq"><span><span class="badge">${q.comp} · Niveau ${q.niveau}/6</span> <span class="badge or">${estChrono ? "◷ Chrono" : "◌ Libre"}</span></span><span>Question ${num} / ${total}</span></div>
+    <div class="barre"><i style="width:${pct}%"></i></div>
+    <div class="carte">
+      <div class="consigne">${q.consigne}</div>
+      ${q.comp === "CO" ? `<div class="audio-box"><span class="ic">◉</span><button class="btn" id="btnAudio" ${verrouAudio ? "disabled" : ""} onclick="lireAudio()">${verrouAudio ? "✔ Audio déjà écouté (une seule écoute)" : "▶ Écouter l'audio"}</button></div>` : ""}
+      ${q.document ? `<div class="document"><div class="objet">${echapper(q.document)}</div></div>` : ""}
+      ${q.image ? `<div class="question-image"><img src="${echapper(q.image)}" alt="Document image de la question" style="width:100%; border-radius:12px; border:1px solid var(--gris2); display:block" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block'"><div style="display:none" class="bandeaux">🖼️ Image manquante : ${echapper(q.image)}</div></div>` : ""}
+      <div class="question">${q.question}</div>
+      <div id="zoneOptions">
+        ${q.options.map((o,i)=>`
+          <button class="option" id="opt${i}" onclick="repondre(${i})">
+            <span class="lettre">${"ABCD"[i]}</span><span>${o}</span>
+          </button>`).join("")}
+      </div>
+      <div id="zoneFeedback"></div>
+    </div>
+  `;
+  afficher(html, {retour:true, minuteur: estChrono});
+}
+
+let audioActuel = null;       // SpeechSynthesisUtterance (fallback)
+let audioHtml = null;         // HTMLAudioElement (MP3 ElevenLabs)
+
+/* Lecture audio : priorité au fichier audio/coXX.mp3 si il existe (voix ElevenLabs),
+   sinon repli sur la synthèse vocale du navigateur. */
+function lireAudio(){
+  const q = session.questions[session.idx];
+  if(!q) return;
+  const estChrono = session.mode !== "libre";
+  if(estChrono && (session.ecoutes[q.id] || 0) >= 1) return; // une seule écoute en conditions réelles
+  const btn = document.getElementById("btnAudio");
+  const deja = (session.ecoutes[q.id] || 0);
+  session.ecoutes[q.id] = deja + 1;
+  if(btn){ btn.disabled = true; btn.textContent = "◉ Lecture en cours…"; }
+  // fin de lecture
+  const finLecture = ()=>{
+    if(!btn) return;
+    if(estChrono){ btn.textContent = "✔ Audio écouté (une seule écoute)"; btn.disabled = true; }
+    else { btn.textContent = "↻ Réécouter l'audio"; btn.disabled = false; }
+  };
+
+  // 1) MP3 ElevenLabs si disponible
+  if(q.audio && typeof Audio !== "undefined"){
+    try{
+      if(audioHtml){ try{ audioHtml.pause(); }catch(e){} audioHtml = null; }
+      if(audioActuel){ try{ audioActuel.cancel(); }catch(e){} audioActuel = null; }
+      audioHtml = new Audio(q.audio);
+      audioHtml.onended = finLecture;
+      audioHtml.onerror = ()=>{ /* fichier absent → fallback */ audioHtml = null; lireAudioSynth(q, btn, finLecture, estChrono); };
+      const p = audioHtml.play();
+      if(p && p.catch) p.catch(()=>{ audioHtml = null; lireAudioSynth(q, btn, finLecture, estChrono); });
+      return;
+    }catch(e){}
+  }
+  // 2) sinon : synthèse vocale
+  lireAudioSynth(q, btn, finLecture, estChrono);
+}
+function lireAudioSynth(q, btn, finLecture, estChrono){
+  if(!q.transcription){ if(btn){ btn.disabled=false; btn.textContent="▶ Écouter l'audio"; } return; }
+  if(audioActuel){ try{ audioActuel.cancel(); }catch(e){} audioActuel = null; }
+  if(typeof speechSynthesis === "undefined"){ alert("La synthèse vocale n'est pas disponible sur ce navigateur."); return; }
+  const u = new SpeechSynthesisUtterance(q.transcription);
+  u.lang = "fr-FR"; u.rate = 0.92;
+  audioActuel = u;
+  u.onend = finLecture;
+  speechSynthesis.speak(u);
+}
+
+function repondre(choix){
+  const q = session.questions[session.idx];
+  const estBonne = choix === q.bonne;
+  document.querySelectorAll("#zoneOptions .option").forEach((el,i)=>{
+    el.disabled = true;
+    if(i === q.bonne) el.classList.add("bonne");
+    if(i === choix && !estBonne) el.classList.add("mauvaise");
+  });
+  if(estBonne) session.bonnes++;
+  session.reponses.push({q, choix, estBonne});
+  // Carnet d'erreurs :
+  //  - ratée  -> la question entre (ou reste) dans le carnet
+  //  - réussie et déjà dans le carnet -> elle en sort
+  //  (dans un rejeu du carnet, une erreur n'est retirée que si la réponse est juste)
+  if(!estBonne){ ajouterErreur(q); }
+  else if(etat.erreurs[q.id]){ retirerErreur(q.id); }
+  // Historique des réponses (révisions) + KPI
+  if(typeof enregistrerReponseQuestion === "function"){
+    enregistrerReponseQuestion(q, choix, estBonne, session.mode);
+    sauver();
+  }
+  const fb = document.getElementById("zoneFeedback");
+  fb.innerHTML = `
+    <div class="feedback ${estBonne ? "ok" : "ko"}">
+      <div class="titre">${estBonne ? "✔ Bonne réponse" : "✕ Mauvaise réponse"}</div>
+      ${!estBonne ? `<div>La bonne réponse était : <b>${q.options[q.bonne]}</b></div>` : ""}
+      <div class="explication">${q.explication}</div>
+      ${q.comp === "CO" ? `<div class="transcription"><b>Transcription</b> : ${echapper(q.transcription)}</div>` : ""}
+      <button class="btn ${estBonne ? "vert" : ""}" style="margin-top:14px" onclick="questionSuivante()"><span class="ic">➡️</span><div>Question suivante</div></button>
+      ${session.estDuCarnet && session.idx > 0 ? `<button class="btn clair petit" onclick="questionPrecedenteCarnet()">↩ Revenir à la question précédente</button>` : ""}
+    </div>
+  `;
+}
+
+function questionSuivante(){
+  session.idx++;
+  if(etat.adaptatif && session.mode === "libre" && session.comp !== "DIAG"){
+    const q = session.questions[session.idx-1];
+    const der = session.reponses[session.reponses.length-1];
+    if(der && der.estBonne && q.niveau >= session.niveauCourant){
+      session.niveauCourant = Math.min(6, q.niveau + 1);
+      const suiv = session.questions.find((qq, i)=> i >= session.idx && qq.niveau === session.niveauCourant);
+      if(suiv){
+        const rest = session.questions.slice(session.idx).filter(x=> x !== suiv);
+        session.questions = session.questions.slice(0, session.idx).concat([suiv], rest);
+      }
+    }
+  }
+  if(session.idx >= session.questions.length) return terminerSession();
+  renderQuiz();
+}
+
+function terminerSession(tempsEcoule=false){
+  arreterMinuteur();
+  if(audioActuel){ try{ audioActuel.cancel(); }catch(e){} audioActuel = null; }
+  if(session.mode === "diagnostic"){ finaliserDiagnostic(); return; }
+  const comp = session.comp;
+  const total = session.questions.length;
+  const pct = total ? Math.round((session.bonnes/total)*100) : 0;
+  const niveau = pourcentVersNiveau(comp, pct);
+  if(!session.estDuCarnet){
+    etat.dernierNiveau[comp] = niveau;
+    etat.resultats[comp].push({date: new Date().toISOString().slice(0,10), bonnes:session.bonnes, total, pct, niveau, tempsEcoule: !!tempsEcoule});
+    journaliser(comp, `${session.bonnes}/${total} (${pct}%)`);
+  } else {
+    etat.resultats[comp].push({date: new Date().toISOString().slice(0,10), bonnes:session.bonnes, total, pct, niveau, carnet:true, tempsEcoule: !!tempsEcoule});
+    journaliser("Carnet "+comp, `${session.bonnes}/${total}`);
+  }
+  sauver();
+  const duree = Math.round((Date.now() - session.debut)/1000);
+  if(session.mode === "examen") etat.examenBlancFait = true;
+  session.resume = {
+    comp, mode: session.mode, bonnes: session.bonnes, total, pct, niveau,
+    score699: Math.round((pct/100)*699),
+    tempsEcoule: !!tempsEcoule, duree
+  };
+  ecran = session.mode === "examen" ? "examResultat" : "resultat";
+  renderResultatQuiz();
+}
+function pourcentVersNiveau(comp, pct){
+  if(pct >= 85) return 9;
+  if(pct >= 70) return 7;
+  if(pct >= 50) return 5;
+  return 4;
+}
+
+/* Bouton « question précédente » : permet de revenir sur une question ratée dans le carnet */
+function questionPrecedenteCarnet(){
+  if(!session || !session.estDuCarnet) return;
+  if(session.idx <= 0) return;
+  // retirer la dernière réponse enregistrée pour cette question (sans la perdre du carnet)
+  const der = session.reponses.pop();
+  if(der && der.estBonne){ session.bonnes = Math.max(0, session.bonnes - 1); if(etat.erreurs[der.q.id]) ajouterErreur(der.q); }
+  session.idx--;
+  renderQuiz();
+}
+function renderResultatQuiz(){
+  const r = session.resume;
+  const compNom = r.comp === "CE" ? "Compréhension écrite" : "Compréhension orale";
+  const ratees = (session.reponses || []).filter(x=>!x.estBonne);
+  const listeRatees = ratees.length ? `
+    <div class="carte">
+      <h2>Vos erreurs (${ratees.length})</h2>
+      ${ratees.map(x=>`
+        <div class="feedback ko" style="margin-top:10px; padding:12px 14px">
+          <div style="font-weight:800">${echapper(x.q.question)}</div>
+          <div class="petit-texte" style="margin-top:4px">Vous : ${echapper(x.q.options[x.choix] || "—")} · Bonne réponse : <b>${echapper(x.q.options[x.q.bonne])}</b></div>
+          <div class="petit-texte" style="margin-top:6px"> ${echapper(x.q.explication)}</div>
+        </div>`).join("")}
+      <p class="petit-texte" style="margin-top:12px">Ces questions sont enregistrées dans votre <b>carnet d'erreurs</b> pour être rejouées.</p>
+      <button class="btn or" onclick="rejouerErreurs('${r.comp}')"><span class="ic">↻</span><div>Refaire ces erreurs maintenant</div></button>
+      <button class="btn clair petit" onclick="go('carnet')">⚑ Ouvrir mon carnet d'erreurs</button>
+    </div>` : "";
+  const html = `
+    <div class="carte centre">
+      <h2>${r.mode === "examen" ? "Résultat de l'examen blanc" : session.estDuCarnet ? "Carnet d'erreurs terminé" : "Entraînement terminé"}</h2>
+      <p class="intro">${compNom}</p>
+      <div style="font-size:56px; font-weight:900; color:var(--bleu)">${r.bonnes} / ${r.total}</div>
+      <p style="font-size:20px; font-weight:700">${r.pct}% de réussite</p>
+      ${r.mode !== "libre" ? `<p class="intro">Équivalent indicatif : <b>${r.score699} / 699</b></p>` : ""}
+      <p class="intro">${r.tempsEcoule ? "⏰ Temps écoulé — réponse(s) manquante(s) comptée(s) comme fausse(s)." : "◷ Durée : " + formaterTemps(r.duree)}</p>
+      <div class="bandeaux">Niveau estimé : <span class="niveau">${nclsVersTexte(r.niveau)}</span><br>
+      <span class="petit-texte" style="font-weight:500">Estimation d'entraînement, ne remplace pas un résultat officiel.</span></div>
+      <button class="btn" onclick="allerEntrainement()"><span class="ic">↻</span><div>Refaire un entraînement</div></button>
+      <button class="btn clair" onclick="allerNiveau()"><span class="ic">◧</span><div>Voir mon niveau et mon écart</div></button>
+    </div>
+    ${listeRatees}
+  `;
+  afficher(html, {retour:false});
+}
+
+/* Rejoue uniquement les questions ratées d'une compétence */
+function rejouerErreurs(comp){
+  const errs = listeErreurs().filter(e=>e.comp === comp);
+  const ids = errs.map(e=>e.id);
+  const qs = QUESTIONS[comp].filter(q=>ids.includes(q.id));
+  if(!qs.length){ alert("Aucune erreur enregistrée dans cette compétence. 👏"); return; }
+  demarrerSession(comp, "libre", qs);
+}
+
+/* =========================================================
+   10. EXAMEN BLANC (menu)
+   ========================================================= */
+function renderExamenMenu(){
+  const html = `
+    <div class="carte">
+      <h2>Examen blanc</h2>
+      <p class="intro">Conditions réelles : chronomètre, audio une seule fois. Choisissez l'épreuve.</p>
+      <div class="rows" style="margin-top:14px">
+        <button class="rowd" onclick="demarrerExamen('CE')"><span class="ic">◧</span><span class="tx"><b>Compréhension écrite</b><span>60 min · ${QUESTIONS.CE.length} questions · A1 → C2</span></span><span class="go">Lancer →</span></button>
+        <button class="rowd" onclick="demarrerExamen('CO')"><span class="ic">◉</span><span class="tx"><b>Compréhension orale</b><span>35 min · ${QUESTIONS.CO.length} questions · audio une seule fois</span></span><span class="go">Lancer →</span></button>
+      </div>
+      <p class="petit-texte" style="margin-top:12px">Le test réel compte 39 questions par épreuve. Le calcul du NCLC reste indicatif.</p>
+    </div>
+    <div class="carte">
+      <h3>Diagnostic initial</h3>
+      <p class="intro" style="font-size:13.5px">Un test court (4 questions CE + 4 questions CO, sans chrono) pour estimer votre niveau de départ et définir votre priorité du jour.</p>
+      <div class="rows">
+        <button class="rowd" onclick="demarrerDiagnostic()"><span class="ic">✚</span><span class="tx"><b>Passer le diagnostic</b><span>≈ 15 min · sans chrono</span></span><span class="go">Commencer →</span></button>
+      </div>
+      ${etat.diagnostic ? `<p class="petit-texte" style="margin-top:10px">Dernier diagnostic : ${etat.diagnostic.date}</p>` : ""}
+    </div>
+  `;
+  afficher(html, {retour:false});
+}
+function demarrerExamen(comp){
+  historique.push(ecran);
+  ecran = "examenQuiz";
+  session = {
+    comp, mode:"examen",
+    questions: QUESTIONS[comp].map(q=>({...q, comp})),
+    idx:0, bonnes:0, reponses:[],
+    debut: Date.now(),
+    tempsLimite: comp === "CE" ? 60*60 : 35*60,
+    niveauCourant: 1,
+    ecoutes: {}
+  };
+  renderQuiz();
+}
+
+/* =========================================================
+   11. MON NIVEAU
+   ========================================================= */
+function renderNiveau(){
+  const co = etat.dernierNiveau.CO || 0, ce = etat.dernierNiveau.CE || 0;
+  const ee = etat.dernierNiveau.EE || 0;
+  const eo = etat.dernierNiveau.EO || 0;
+  const eoNotes = (etat.resultats.EO||[]).map(r=>r.note).filter(x=>typeof x==="number" && x>0);
+  const eeNotes = (etat.resultats.EE||[]).map(r=>r.note).filter(x=>typeof x==="number" && x>0);
+  const obj = 7;
+  const ligne = (ic, nom, n, extra) => {
+    const ok = n >= obj;
+    const ecart = obj - n;
+    const st = !n ? '<span class="st n">À évaluer</span>' : ok ? '<span class="st ok">Objectif atteint</span>' : `<span class="st ko">À travailler</span>`;
+    const manque = !n ? "—" : ok ? "—" : `+${ecart} palier${ecart>1?"s":""}`;
+    const lvl = !n ? "—" : nclsVersTexte(n) + (extra ? ` <span class="lvl-note">· ${extra}</span>` : "");
+    return `<tr>
+      <td class="c1"><span class="cmp-ic">${ic}</span> ${nom}</td>
+      <td class="c2">${lvl}</td>
+      <td class="c3">${st}</td>
+      <td class="c4">${manque}</td>
+    </tr>`;
+  };
+  const lignes = [
+    ligne("◧","Compréhension écrite", ce),
+    ligne("◉","Compréhension orale", co),
+    ligne("✎","Expression écrite", ee, eeNotes.length ? eeNotes[eeNotes.length-1]+"/20" : ""),
+    ligne("◍","Expression orale", eo, eoNotes.length ? eoNotes[eoNotes.length-1]+"/20" : "")
+  ].join("");
+  const nbDiag = etat.diagnostic ? `${etat.diagnostic.CE.bonnes}/${etat.diagnostic.CE.total} CE · ${etat.diagnostic.CO.bonnes}/${etat.diagnostic.CO.total} CO` : null;
+  const nbErr = Object.keys(etat.erreurs||{}).length;
+  const html = `
+    <div class="carte">
+      <h2>Mon niveau</h2>
+      <p class="intro">Votre niveau estimé par compétence, comparé à l'objectif <b>NCLC 7</b> pour Entrée express.</p>
+      <table class="tab-niv">
+        <tr><th>Compétence</th><th>Mon niveau</th><th>Objectif NCLC 7</th><th>Il me manque</th></tr>
+        ${lignes}
+      </table>
+      <p class="petit-texte" style="margin-top:12px">
+        ${etat.diagnostic ? `Dernier diagnostic : ${nbDiag}` : "Aucun diagnostic passé — faites-le dans l'onglet Examen blanc."}
+        ${nbErr ? ` · ${nbErr} question(s) en carnet d'erreurs` : ""}
+      </p>
+    </div>
+
+    <div class="cols2">
+      <div class="carte">
+        <h3>Programme visé</h3>
+        <div class="ligne">
+          <select id="selProgramme" onchange="etat.programme=this.value; sauver(); renderNiveau();">
+            <option value="FSW" ${etat.programme==="FSW"?"selected":""}>Entrée express — Travailleurs qualifiés fédéraux</option>
+            <option value="CEC" ${etat.programme==="CEC"?"selected":""}>Entrée express — Expérience canadienne</option>
+            <option value="OINP" ${etat.programme==="OINP"?"selected":""}>PCP Ontario (OINP)</option>
+            <option value="autre" ${etat.programme==="autre"?"selected":""}>Autre / je ne sais pas encore</option>
+          </select>
+        </div>
+        <p class="intro" style="margin-top:10px; font-size:13.5px">${texteProgramme()}</p>
+      </div>
+      <div class="carte">
+        <h3>Convertisseur</h3>
+        <p class="petit-texte" style="margin:0 0 10px">Entrez un score d'entraînement (sur 699) :</p>
+        <div class="ligne">
+          <input id="cptScore" type="number" placeholder="Score / 699" min="0" max="699" oninput="convertirScore('CE')">
+          <button class="btn petit clair" onclick="convertirScore('CE')">Vérifier</button>
+        </div>
+        <div id="zoneConversion" class="bandeaux"></div>
+      </div>
+    </div>
+
+    <div class="carte">
+      <h3>Suivi</h3>
+      <div class="rows">
+        <button class="rowd" onclick="go('kpi')"><span class="ic">◈</span><span class="tx"><b>Mon KPI de préparation</b><span>Indice global et détail par compétence</span></span><span class="go">Ouvrir →</span></button>
+        <button class="rowd" onclick="go('examens')"><span class="ic">↗</span><span class="tx"><b>Mes examens passés</b><span>Sessions, scores, évolution</span></span><span class="go">Voir →</span></button>
+        <button class="rowd" onclick="go('revisions')"><span class="ic">▤</span><span class="tx"><b>Mes réponses</b><span>Revoir ce que vous avez répondu</span></span><span class="go">Voir →</span></button>
+        <button class="rowd" onclick="go('couts')"><span class="ic">€</span><span class="tx"><b>Coût cumulé des API</b><span>Estimation en $ US, $ CA et €</span></span><span class="go">Détail →</span></button>
+      </div>
+    </div>
+
+    <div class="carte">
+      <h3>Objectif d'immigration</h3>
+      <p class="intro" style="font-size:13.5px">Entrée express (fédéral) : NCLC 7 dans les 4 compétences pour l'éligibilité. L'Ontario (OINP) a ses propres seuils selon le volet ; vérifiez toujours sur <a href="https://www.canada.ca" target="_blank">canada.ca</a> / <a href="https://www.ontario.ca" target="_blank">ontario.ca</a>.</p>
+      <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap">
+        <button class="btn clair petit" onclick="go('entrainement')">→ S'entraîner maintenant</button>
+        <button class="btn clair petit" onclick="go('objectif')">⚙ Configurer mon objectif</button>
+        <button class="btn clair petit" onclick="go('guide')">? Comment ça marche ?</button>
+      </div>
+    </div>
+  `;
+  afficher(html, {retour:false});
+}
+function texteProgramme(){
+  const p = etat.programme;
+  if(p === "FSW") return "FSW : il faut NCLC 7 dans les 4 compétences (CO, CE, EE, EO) pour être admissible. Le NCLC pèse fort dans le score global.";
+  if(p === "CEC") return "CEC : même exigence, NCLC 7 dans les 4 compétences, mais l'expérience canadienne entre aussi en jeu. Vérifiez sur canada.ca.";
+  if(p === "OINP") return "OINP : chaque volet a ses seuils (souvent NCLC 5 à 7). Certains volets visent les francophones. Vérifiez le volet précis sur ontario.ca.";
+  return "Programme non précisé : base de référence = NCLC 7 dans les 4 compétences. Vérifiez les exigences exactes sur canada.ca / ontario.ca.";
+}
+function convertirScore(comp){
+  const v = document.getElementById("cptScore").value;
+  const z = document.getElementById("zoneConversion");
+  if(v === ""){ z.innerHTML=""; return; }
+  const n = Number(v);
+  const lvl = niveauDepuisScore(comp, n);
+  z.innerHTML = `Score <b>${n}</b> → <span class="niveau">${nclsVersTexte(lvl)}</span>
+   <div class="petit-texte" style="font-weight:500">Seuil NCLC 7 : ${SEUILS[comp][7]} · Seuil NCLC 9 : ${SEUILS[comp][9]}</div>`;
+}
+
+/* =========================================================
+   12. RESSOURCES
+   ========================================================= */
+function renderRessources(){
+  const sources = [
+    ["FR","France Éducation international · TCF Canada","L'organisme officiel du TCF Canada : format, épreuves, inscriptions","https://www.france-education-international.fr/test/tcf-canada"],
+    ["IRCC","IRCC · Grilles d'équivalence des tests linguistiques","Table officielle de conversion TCF Canada → NCLC","https://www.canada.ca/fr/immigration-refugies-citoyennete/services/immigrer-canada/entree-express/documents/exigences-linguistiques/grilles-equivalence-tests.html"],
+    ["TCF","TCF Canada · Tests gratuits et sujets","Tests de compréhension et banque de sujets d'expression","https://www.tcfca.com/se-preparer/"],
+    ["FT","FreeTCF · Préparation étape par étape","Plan d'étude, tests, correction IA — à consulter","https://freetcf.com/fr/tcf-canada-preparation"],
+    ["TV5","TV5MONDE · En route vers le TCF","Entraînement gratuit à la compréhension orale et écrite","https://www.tv5monde.com/cms/chaine-francophone/enseigner-apprendre-francais/Fiches-pedagogiques/p-2315-lg0-En-route-vers-le-TCF.htm"],
+    ["ON","Ontario · Programme des candidats des provinces (OINP)","Exigences linguistiques par volet — à vérifier","https://www.ontario.ca/fr/page/programme-des-candidats-des-provinces-de-lontario"]
+  ];
+  const html = `
+    <div class="carte">
+      <h2>Ressources utiles</h2>
+      <p class="intro">Liens vers des sources fiables pour compléter votre préparation.</p>
+      <div class="rows" style="margin-top:14px">
+        ${sources.map(([tag,titre,desc,url])=>`<a class="rowd" href="${url}" target="_blank" rel="noopener" style="text-decoration:none"><span class="ic" style="font-size:11px;font-weight:800;letter-spacing:.3px">${tag}</span><span class="tx"><b>${titre}</b><span>${desc}</span></span><span class="go">Ouvrir ↗</span></a>`).join("")}
+      </div>
+    </div>
+    <div class="carte">
+      <h2>Méthode conseillée</h2>
+      <div class="rows">
+        <div class="rowd" style="cursor:default"><span class="ic">1</span><span class="tx"><b>Faites un diagnostic</b><span>chronométré en CO et CE pour connaître votre NCLC par épreuve</span></span></div>
+        <div class="rowd" style="cursor:default"><span class="ic">2</span><span class="tx"><b>Travaillez d'abord la compétence la plus faible</b><span>c'est elle qui bloque le NCLC global</span></span></div>
+        <div class="rowd" style="cursor:default"><span class="ic">3</span><span class="tx"><b>Un examen blanc par semaine</b><span>dans les conditions réelles (chrono, audio une seule fois)</span></span></div>
+        <div class="rowd" style="cursor:default"><span class="ic">4</span><span class="tx"><b>Révisez les erreurs</b><span>relisez l'explication et la transcription de chaque question ratée</span></span></div>
+      </div>
+    </div>
+  `;
+  afficher(html, {retour:false});
+}
+
+/* =========================================================
+   OBJECTIF / PROFIL — tous les réglages utilisateur au même endroit
+   ========================================================= */
+function objectifComplet(){
+  return !!(etat.prenom && etat.dateExamen);
+}
+function renderObjectif(){
+  const j = joursRestants();
+  const obj = etat.objectif || "NCLC 7";
+  const html = `
+    <div class="carte">
+      <h2>Mon objectif</h2>
+      <p class="intro">Tout ce qui personnalise votre préparation. Ces informations servent à calculer le temps restant, la priorité du jour et votre KPI.</p>
+    </div>
+
+    <div class="carte">
+      <h3>Votre profil</h3>
+      <p class="petit-texte" style="margin:0 0 6px">Prénom</p>
+      <div class="ligne"><input id="objPrenom" placeholder="Votre prénom" value="${echapper(etat.prenom)}" oninput="majPrenom(this.value)"></div>
+      <p class="petit-texte" style="margin:14px 0 6px">Date de l'examen</p>
+      <div class="ligne"><input id="objDate" type="date" value="${etat.dateExamen}" onchange="majDateObj(this.value)"></div>
+      <p class="petit-texte" style="margin-top:10px">${j === null ? "Aucune date fixée — vous pouvez la modifier à tout moment." : j > 1 ? `Il reste ${j} jour${j>1?"s":""} avant votre examen.` : j === 1 ? "Examen demain." : "Jour d'examen."}</p>
+    </div>
+
+    <div class="carte">
+      <h3>Programme d'immigration visé</h3>
+      <p class="petit-texte" style="margin:0 0 8px">La cible de niveau dépend du programme.</p>
+      <div class="ligne">
+        <select onchange="etat.programme=this.value; sauver(); renderObjectif();">
+          <option value="FSW" ${etat.programme==="FSW"?"selected":""}>Entrée express — Travailleurs qualifiés fédéraux (FSW)</option>
+          <option value="CEC" ${etat.programme==="CEC"?"selected":""}>Entrée express — Expérience canadienne (CEC)</option>
+          <option value="OINP" ${etat.programme==="OINP"?"selected":""}>PCP Ontario (OINP)</option>
+          <option value="autre" ${etat.programme==="autre"?"selected":""}>Autre / je ne sais pas encore</option>
+        </select>
+      </div>
+      <p class="intro" style="margin-top:10px; font-size:13.5px">${texteProgramme()}</p>
+    </div>
+
+    <div class="carte">
+      <h3>Objectif de niveau</h3>
+      <p class="petit-texte" style="margin:0 0 8px">Votre cible (le seuil de référence pour Entrée express est NCLC 7).</p>
+      <div class="ligne">
+        <select onchange="etat.objectif=this.value; sauver(); renderObjectif();">
+          <option value="NCLC 5" ${obj==="NCLC 5"?"selected":""}>NCLC 5 — minimum</option>
+          <option value="NCLC 7" ${obj==="NCLC 7"?"selected":""}>NCLC 7 — seuil Entrée express</option>
+          <option value="NCLC 9" ${obj==="NCLC 9"?"selected":""}>NCLC 9 — score élevé</option>
+        </select>
+      </div>
+      <p class="petit-texte" style="margin-top:10px">Objectif actuel : <b>${echapper(obj)}</b></p>
+    </div>
+
+    <div class="carte">
+      <h3>Votre niveau actuel</h3>
+      <p class="petit-texte" style="margin:0 0 8px">Estimation, à confirmer par un test. Le diagnostic se lance depuis l'onglet Examen blanc.</p>
+      <div class="rows">
+        <div class="rowd" style="cursor:default"><span class="ic">◧</span><span class="tx"><b>Compréhension écrite</b><span>${etat.dernierNiveau.CE ? nclsVersTexte(etat.dernierNiveau.CE) : "non évaluée"}</span></span></div>
+        <div class="rowd" style="cursor:default"><span class="ic">◉</span><span class="tx"><b>Compréhension orale</b><span>${etat.dernierNiveau.CO ? nclsVersTexte(etat.dernierNiveau.CO) : "non évaluée"}</span></span></div>
+        <div class="rowd" style="cursor:default"><span class="ic">✎</span><span class="tx"><b>Expression écrite</b><span>${etat.dernierNiveau.EE ? nclsVersTexte(etat.dernierNiveau.EE) : "non évaluée"}</span></span></div>
+        <div class="rowd" style="cursor:default"><span class="ic">◍</span><span class="tx"><b>Expression orale</b><span>${etat.dernierNiveau.EO ? nclsVersTexte(etat.dernierNiveau.EO) : "non évaluée"}</span></span></div>
+      </div>
+      <button class="btn clair petit" style="margin-top:12px" onclick="allerExamenBlanc(); demarrerDiagnostic();">✚ Passer le diagnostic</button>
+    </div>
+
+    <div class="carte">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn p" style="width:auto;margin:0" onclick="allerAccueil()">← Retour à l'accueil</button>
+        <button class="btn clair petit" onclick="go('reglages')">Sauvegarde &amp; données</button>
+      </div>
+    </div>
+  `;
+  afficher(html, {retour:true});
+}
+function majDateObj(v){ etat.dateExamen = v; sauver(); majChipJours(); renderObjectif(); }
+
+/* =========================================================
+   13. RÉGLAGES
+   ========================================================= */
+function renderReglages(){
+  const html = `
+    <div class="carte">
+      <h2>Mon profil</h2>
+      <p class="petit-texte" style="margin-bottom:6px">Prénom</p>
+      <div class="ligne"><input value="${echapper(etat.prenom)}" oninput="etat.prenom=this.value; sauver()"></div>
+      <p class="petit-texte" style="margin:14px 0 6px">Date de l'examen</p>
+      <div class="ligne"><input type="date" value="${etat.dateExamen}" onchange="etat.dateExamen=this.value; sauver()"></div>
+    </div>
+    <div class="carte">
+      <h3>Sauvegarde Google Sheet</h3>
+      <p class="intro" style="font-size:13.5px">Les données (profil, résultats, carnet d'erreurs, rédactions, coûts) sont envoyées automatiquement à votre feuille Google toutes les 2 minutes, et dès que l'application passe en arrière-plan.</p>
+      <p class="petit-texte" id="syncStatut">${(etat.sync && etat.sync.message) ? echapper(etat.sync.message) : (syncDisponible() ? "Jamais synchronisé — cliquez sur « Synchroniser »." : "Non configuré : ajoutez SHEET_URL dans config.js (voir google-apps-script.gs).")}</p>
+      <div class="rows" style="margin-top:10px">
+        <button class="rowd" onclick="syncEnvoyer(false)"><span class="ic">⇅</span><span class="tx"><b>Synchroniser maintenant</b><span>Envoyer l'état complet vers la feuille Google</span></span><span class="go">Envoyer →</span></button>
+        <button class="rowd" onclick="syncRelire()"><span class="ic">⇣</span><span class="tx"><b>Reprendre sur cet appareil</b><span>Remplacer les données locales par celles de la feuille</span></span><span class="go">Lire →</span></button>
+      </div>
+    </div>
+    <div class="carte">
+      <h3>Sauvegarde locale</h3>
+      <p class="intro" style="font-size:13.5px">Exportez vos données dans un fichier, ou restaurez-les sur un autre navigateur.</p>
+      <div class="rows">
+        <button class="rowd" onclick="exporterDonnees()"><span class="ic">⇩</span><span class="tx"><b>Exporter mes données</b><span>Fichier JSON — sauvegarde complète</span></span><span class="go">Télécharger →</span></button>
+        <label class="rowd" style="cursor:pointer"><span class="ic">⇧</span><span class="tx"><b>Importer</b><span>Restaurer une sauvegarde sur ce navigateur</span></span><span class="go">Choisir →</span><input type="file" accept="application/json" style="display:none" onchange="importerDonnees(this)"></label>
+      </div>
+      <hr class="sep">
+      <button class="btn rouge" onclick="if(confirm('Effacer toutes mes données ?')){ localStorage.removeItem(CLE); localStorage.removeItem('tcfperso_gen_v1'); location.reload(); }"><span class="ic">✕</span><div>Effacer mon historique</div></button>
+      <p class="petit-texte" style="margin-top:8px">Les données restent dans ce navigateur (localStorage). Rien n'est envoyé à un serveur en dehors des API utilisées pour la correction et la génération.</p>
+    </div>
+  `;
+  afficher(html, {retour:true});
+}
+function exporterDonnees(){
+  const sac = { version:1, date:new Date().toISOString(), etat, gen: (typeof stockGen === "function" ? stockGen() : null) };
+  const blob = new Blob([JSON.stringify(sac, null, 2)], { type:"application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "tcf-canada-sauvegarde-" + new Date().toISOString().slice(0,10) + ".json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function importerDonnees(input){
+  const f = input.files && input.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      const sac = JSON.parse(r.result);
+      if(!sac.etat || !sac.etat.dernierNiveau) throw new Error("Fichier invalide");
+      if(!confirm("Remplacer vos données actuelles par ce fichier ?")) return;
+      etat = Object.assign(etatParDefaut(), sac.etat);
+      if(!Array.isArray(etat.reponses)) etat.reponses = [];
+      if(!etat.resultats.EO) etat.resultats.EO = [];
+      if(!etat.resultats.EE) etat.resultats.EE = [];
+      sauver();
+      if(sac.gen) sauverGen(sac.gen);
+      location.reload();
+    }catch(e){ alert("Import impossible : " + e.message); }
+  };
+  r.readAsText(f);
+}
+
+/* =========================================================
+   14. EXPRESSION ÉCRITE (correction IA)
+   Nécessite une clé DeepSeek : voir config.js (DEEPSEEK_KEY)
+   ========================================================= */
+/* Consignes officielles TCF Canada (Manuel du candidat) :
+   T1 = message 60–120 mots · T2 = article/courrier 120–150 mots · T3 = comparaison de 2 points de vue 120–180 mots */
+const TACHES_EE = {
+  "1": { nom:"Tâche 1 — message (60 à 120 mots)", mots:"60 à 120 mots", consigne:"Rédigez un message pour décrire, raconter et/ou expliquer, adressé à un destinataire précisé dans la consigne." },
+  "2": { nom:"Tâche 2 — article / courrier / note (120 à 150 mots)", mots:"120 à 150 mots", consigne:"Rédigez un article, un courrier ou une note à l'intention de plusieurs destinataires : compte rendu ou récit accompagné de commentaires, d'opinions ou d'arguments." },
+  "3": { nom:"Tâche 3 — comparaison de 2 points de vue (120 à 180 mots)", mots:"120 à 180 mots", consigne:"Rédigez un texte qui compare deux points de vue sur un fait de société, puis donne votre avis sur le thème." }
+};
+const SUJETS_EE = {
+  "1": [
+    "Vous avez déménagé dans une nouvelle ville. Écrivez un courriel à un(e) ami(e) pour lui raconter votre installation et l'inviter à venir vous rendre visite (60 mots minimum).",
+    "Vous ne pouvez pas assister au mariage d'une amie. Écrivez-lui un message pour vous excuser, expliquer la raison et proposer de la voir bientôt.",
+    "Vous avez trouvé un stage dans une entreprise. Écrivez un courriel à votre ancien professeur pour lui annoncer la nouvelle et le remercier.",
+    "Vous avez perdu votre sac dans le bus. Écrivez au service des objets trouvés pour décrire le sac et son contenu, et demander comment le récupérer.",
+    "Votre voisin vous a aidé à déménager. Écrivez-lui un message pour le remercier et l'inviter à dîner."
+  ],
+  "2": [
+    "Vous avez participé à une collecte de bénévolat dans votre quartier. Rédigez un article pour le journal local : racontez votre expérience et donnez votre opinion sur l'importance du bénévolat.",
+    "Vous avez suivi une formation professionnelle. Rédigez une note pour le journal de l'organisme : faites le compte rendu de votre expérience et partagez ce que vous avez appris.",
+    "Votre ville organise un festival. Rédigez un article pour inciter les habitants à y participer et donnez votre avis sur l'intérêt de ce genre d'événement.",
+    "Vous avez loué un logement qui ne correspondait pas à l'annonce. Rédigez une lettre à l'agence pour raconter votre expérience et demander un geste."
+  ],
+  "3": [
+    "« Le télétravail doit-il être généralisé dans toutes les entreprises ? » Comparez les deux points de vue (avantages pour l'employé et l'entreprise / risques d'isolement et de perte du lien social), puis donnez votre avis.",
+    "« Faut-il interdire la voiture en centre-ville ? » Comparez l'argument de la pollution et de la qualité de vie avec celui de la liberté de déplacement et des commerces, puis donnez votre avis.",
+    "« Un téléphone portable à l'école : utile ou interdit ? » Comparez deux points de vue sur les téléphones à l'école, puis exprimez votre position argumentée.",
+    "« Avantages et inconvénients des réseaux sociaux pour les jeunes » : présentez les deux points de vue, puis donnez votre avis en vous appuyant sur des exemples."
+  ]
+};
+let dernierCorrectionHtml = "";
+
+function ouvrirCorrection(){
+  historique.push(ecran);
+  ecran = "correction";
+  renderCorrection();
+}
+function renderCorrection(){
+  const html = `
+    <div class="carte">
+      <h2>Corriger ma rédaction</h2>
+      <p class="intro">Écrivez votre texte (Tâche 1, 2 ou 3) et l'IA vous donnera une correction détaillée : fautes, points forts, niveau CECRL estimé et note sur 20.</p>
+      <p class="intro" style="margin-top:12px"><b>Type de tâche</b></p>
+      <div class="ligne">
+        <select id="selTache" onchange="proposerSujetEE()" style="flex:1; font-size:18px; padding:12px; border-radius:12px; border:2px solid var(--gris2)">
+          <option value="1">Tâche 1 — message (60 à 120 mots)</option>
+          <option value="2">Tâche 2 — article / courrier (120 à 150 mots)</option>
+          <option value="3">Tâche 3 — comparaison de 2 points de vue (120 à 180 mots)</option>
+        </select>
+      </div>
+      <button class="btn clair petit" onclick="proposerSujetEE()">🎲 Tirer un sujet au hasard</button>
+      <p class="intro"><b>Sujet / consigne</b> (pré-rempli, modifiable)</p>
+      <div class="ligne">
+        <input id="inpSujet" placeholder="Ex. : Le télétravail doit-il être généralisé ?" style="width:100%">
+      </div>
+      <p class="petit-texte" id="rappelTache"></p>
+      <p class="intro" style="margin-top:12px"><b>Votre texte</b> <span id="compteurMots" class="petit-texte">0 mot</span></p>
+      <div class="ligne" style="margin-top:6px">
+        <textarea id="txtRedaction" rows="9" oninput="majCompteurMots()" style="flex:1; font-size:18px; padding:12px; border-radius:12px; border:2px solid var(--gris2); font-family:inherit" placeholder="Votre texte ici…"></textarea>
+      </div>
+      <button class="btn or" onclick="lancerCorrection()"><span class="ic">🪄</span><div>Corriger maintenant</div></button>
+      <div id="zoneCorrection"></div>
+      <button class="btn clair petit" onclick="retour()">← Retour</button>
+    </div>
+  `;
+  afficher(html, {retour:false});
+  proposerSujetEE();
+}
+function majCompteurMots(){
+  const el = document.getElementById("txtRedaction");
+  const n = el ? (el.value.trim().match(/\S+/g) || []).length : 0;
+  const c = document.getElementById("compteurMots");
+  if(c) c.textContent = n + " mot" + (n > 1 ? "s" : "");
+}
+function proposerSujetEE(){
+  const sel = document.getElementById("selTache");
+  const t = sel ? sel.value : "1";
+  const l = SUJETS_EE[t] || [];
+  const s = l[Math.floor(Math.random()*l.length)] || "";
+  const inp = document.getElementById("inpSujet");
+  if(inp) inp.value = s;
+  const r = document.getElementById("rappelTache");
+  if(r) r.textContent = (TACHES_EE[t] ? TACHES_EE[t].consigne : "") + " Longueur officielle : " + (TACHES_EE[t] ? TACHES_EE[t].mots : "") + ".";
+}
+
+function lancerCorrection(){
+  const zone = document.getElementById("txtRedaction");
+  const t = zone.value.trim();
+  if(t.length < 20){ alert("Votre texte est trop court."); return; }
+  const tache = document.getElementById("selTache").value;
+  const sujet = (document.getElementById("inpSujet") || {}).value || "";
+  const z = document.getElementById("zoneCorrection");
+  z.innerHTML = `<div class="bandeaux">⏳ Envoi à l'IA et analyse de votre texte…</div>`;
+
+  if(typeof DEEPSEEK_KEY === "undefined" || !DEEPSEEK_KEY){
+    z.innerHTML = `<div class="bandeaux">⚠️ Clé API non configurée.<br><span class="petit-texte" style="font-weight:500">Créez un fichier <b>config.js</b> à côté de index.html contenant :<br><code>const DEEPSEEK_KEY = "votre_cle";</code><br>Voir README.md.</span></div>`;
+    return;
+  }
+  corrigerAvecIA(tache, t, sujet).then(html=>{
+    z.innerHTML = html;
+    dernierCorrectionHtml = html;
+    const n = (t.match(/\S+/g) || []).length;
+    etat.resultats.EE = etat.resultats.EE || [];
+    const note = Number((dernierCorrectionHtml||"").match(/(\d+)(?:\.\d+)?\s*<span/)?.[1] || 0);
+    etat.resultats.EE.push({date:new Date().toISOString().slice(0,10), mots:n, tache, sujet, note, texte:t});
+    if(note > 0){ etat.dernierNiveau.EE = note >= 14 ? 9 : note >= 10 ? 7 : 5; }
+    journaliser("EE", `Tâche ${tache}, ${n} mots`);
+    sauver();
+  }).catch(e=>{
+    z.innerHTML = `<div class="bandeaux">⚠️ Erreur : ${echapper(e.message)}</div>`;
+  });
+}
+
+async function corrigerAvecIA(tache, texte, sujet){
+  const info = TACHES_EE[tache] || TACHES_EE["1"];
+  const systeme = `Tu es un correcteur expérimenté du TCF Canada (Expression écrite), formé au barème officiel.
+Tu évalues une copie de candidat pour la ${info.nom}.
+Consignes de notation :
+- Niveau CECRL estimé (A1, A2, B1, B2, C1, C2) et note sur 20.
+- Barème indicatif : 0-5 = A1-A2 ; 6-9 = B1 ; 10-13 = B2 ; 14-17 = C1 ; 18-20 = C2.
+- Critères : respect de la consigne et du nombre de mots, correction de la langue (orthographe, grammaire, accords, ponctuation), richesse lexicale, cohérence et organisation du texte.
+Réponds STRICTEMENT en JSON, sans texte autour, avec cette forme :
+{"note": 0-20, "cecrl": "A1|A2|B1|B2|C1|C2", "niveau_estime": "phrase courte",
+ "mots": nombre, "points_forts": ["..."], "points_faibles": ["..."],
+ "fautes": [{"extrait": "...", "correction": "...", "regle": "..."}],
+ "version_corrigee": "...texte corrigé complet...",
+ "conseils": ["..."] }
+Maximum 8 fautes. Sois exigeant mais juste. Ne réponds qu'en français.`;
+  const user = `Type de tâche : ${info.nom}\n${sujet ? "Sujet : " + sujet + "\n" : ""}Texte du candidat :\n<texte>\n${texte}\n</texte>`;
+  const rep = await fetch("https://api.deepseek.com/chat/completions", {
+    method:"POST",
+    headers:{ "Content-Type":"application/json", "Authorization":"Bearer " + DEEPSEEK_KEY },
+    body: JSON.stringify({
+      model: "deepseek-flash",
+      messages: [
+        { role:"system", content: "SYSTEME (respecte strictement ce format JSON) :\n" + systeme },
+        { role:"user", content: user }
+      ],
+      temperature: 0.3,
+      max_tokens: 6000,                 // deepseek-flash « pense » avant de répondre : il faut de la marge
+      response_format: { type: "json_object" },
+      stream: false
+    })
+  });
+  if(!rep.ok){
+    let d = ""; try{ d = await rep.text(); }catch(e){}
+    throw new Error("API DeepSeek " + rep.status + " " + d.slice(0,120));
+  }
+  const data = await rep.json();
+  if(typeof coutDeepseek === "function") coutDeepseek(data.usage);
+  const ch = data.choices && data.choices[0];
+  const brut = (ch && ch.message && (ch.message.content || ch.message.reasoning_content)) || "";
+  let j = extraireJson(brut);
+  if(!j) throw new Error("Réponse IA illisible" + (ch && ch.finish_reason === "length" ? " (tronquée : max_tokens atteint)" : "") + ". Brut : " + brut.slice(0,200));
+  return rendreCorrection(j, tache, texte);
+}
+function extraireJson(s){
+  try{ return JSON.parse(s); }catch(e){}
+  const a = s.indexOf("{"), b = s.lastIndexOf("}");
+  if(a >= 0 && b > a){ try{ return JSON.parse(s.slice(a, b+1)); }catch(e){} }
+  return null;
+}
+function rendreCorrection(j, tache, texte){
+  const note = Number(j.note) || 0;
+  const niveau = (j.cecrl || "?").toUpperCase();
+  const okN7 = note >= 10;
+  const fautes = Array.isArray(j.fautes) ? j.fautes : [];
+  return `
+    <div class="carte centre" style="border:3px solid ${okN7 ? "var(--vert)" : "var(--or)"}">
+      <h2>Résultat de la correction</h2>
+      <div style="font-size:56px; font-weight:900; color:var(--bleu)">${note}<span style="font-size:24px; color:var(--texte2)"> / 20</span></div>
+      <p style="font-size:20px; font-weight:800; margin:4px 0">Niveau estimé : ${echapper(niveau)}</p>
+      <div class="bandeaux">${okN7 ? "✔ Tu atteins le seuil d'éligibilité NCLC 7 pour l'EE (10/20)." : "⚠️ En dessous du seuil NCLC 7 (10/20) pour l'EE."}
+      <span class="petit-texte" style="font-weight:500"><br>${echapper(j.niveau_estime || "")}</span></div>
+    </div>
+
+    <div class="carte">
+      <h2>Points forts</h2>
+      <ul>${(j.points_forts || []).slice(0,6).map(x=>`<li>${echapper(x)}</li>`).join("") || "<li>—</li>"}</ul>
+      <h2 style="margin-top:16px">🎯 À améliorer</h2>
+      <ul>${(j.points_faibles || []).slice(0,6).map(x=>`<li>${echapper(x)}</li>`).join("") || "<li>—</li>"}</ul>
+    </div>
+
+    <div class="carte">
+      <h2>Fautes corrigées (${fautes.length})</h2>
+      ${fautes.length ? fautes.map(f=>`
+        <div class="feedback ko" style="margin-top:10px; padding:12px 14px">
+          <div style="font-weight:800">✕ ${echapper(f.extrait || "")}</div>
+          <div style="margin-top:4px">👉 <b>${echapper(f.correction || "")}</b></div>
+          <div class="petit-texte" style="margin-top:4px">Règle : ${echapper(f.regle || "")}</div>
+        </div>`).join("") : `<p class="intro">Aucune faute relevée. 🎉</p>`}
+    </div>
+
+    ${j.version_corrigee ? `
+    <div class="carte">
+      <h2>Version corrigée</h2>
+      <div class="document" style="font-family:inherit">${echapper(j.version_corrigee)}</div>
+    </div>` : ""}
+
+    <div class="carte">
+      <h2>Conseils pour progresser</h2>
+      <ul>${(j.conseils || []).slice(0,6).map(x=>`<li>${echapper(x)}</li>`).join("") || "<li>—</li>"}</ul>
+    </div>
+    <div class="carte">
+      <button class="btn" onclick="renderCorrection()"><span class="ic">↻</span><div>Corriger un autre texte</div></button>
+      <button class="btn clair" onclick="allerNiveau()"><span class="ic">◧</span><div>Voir mon niveau</div></button>
+    </div>
+  `;
+}
+
+/* =========================================================
+   16. DIAGNOSTIC INITIAL
+   ========================================================= */
+let diagnostic = null;
+
+/* Choisit un échantillon représentatif : 2 questions par niveau (1 à 4) */
+function echantillonDiagnostic(comp){
+  const banque = QUESTIONS[comp].map(q=>({...q, comp}));
+  const out = [];
+  for(let n=1; n<=6; n++){
+    const niveauQs = banque.filter(q=>q.niveau===n);
+    if(niveauQs.length) out.push(niveauQs[Math.floor(Math.random()*niveauQs.length)]);
+  }
+  return out;  // 1 question max par niveau = 6 questions, mélangées progressivement
+}
+function demarrerDiagnostic(){
+  historique.push(ecran);
+  ecran = "quiz";
+  const ce = echantillonDiagnostic("CE").slice(0,4);
+  const co = echantillonDiagnostic("CO").slice(0,4);
+  const questions = cuisinerDiagnostic(ce, co);
+  session = {
+    comp:"DIAG", mode:"diagnostic",
+    questions, idx:0, bonnes:0, reponses:[],
+    debut: Date.now(), tempsLimite:0, niveauCourant:1, ecoutes:{},
+    parComp:{CE:{bonnes:0,total:0}, CO:{bonnes:0,total:0}}
+  };
+  renderQuiz();
+}
+/* Mélange en alternant CE/CO et ordre croissant de niveau */
+function cuisinerDiagnostic(ce, co){
+  const out = [];
+  const max = Math.max(ce.length, co.length);
+  for(let i=0; i<max; i++){
+    if(ce[i]) out.push(ce[i]);
+    if(co[i]) out.push(co[i]);
+  }
+  return out.sort((a,b)=>a.niveau-b.niveau || (Math.random()-.5));
+}
+
+/* -----------------------------------------------------------
+   Carnet d'erreurs
+   ----------------------------------------------------------- */
+function renderCarnet(){
+  const errs = listeErreurs();
+  const parComp = c => errs.filter(e=>e.comp===c);
+  const bloc = (comp, ic, nom) => {
+    const l = parComp(comp);
+    if(!l.length) return "";
+    return `<div class="carte">
+      <div class="sec" style="margin-bottom:10px"><h3>${nom} <span class="petit-texte" style="font-weight:500">— ${l.length} à revoir</span></h3><button class="btn p petit" style="margin:0" onclick="rejouerErreurs('${comp}')">↻ Rejouer</button></div>
+      ${l.map(e=>`<div class="rowd" style="cursor:default;margin-top:8px">
+        <span class="ic">${ic}</span>
+        <span class="tx"><b>${echapper(e.question)}</b><span>Niveau ${e.niveau} · ${echapper(e.theme||"")} · ratée ${e.nb||1}×</span></span>
+      </div>`).join("")}
+    </div>`;
+  };
+  const html = `
+    <div class="carte">
+      <h2>Mon carnet d'erreurs</h2>
+      <p class="intro">Chaque question ratée est gardée ici. La rejouer vous fait progresser plus vite qu'en refaire 30 au hasard.</p>
+      <p class="petit-texte">${errs.length ? errs.length + " question(s) enregistrée(s)." : "Aucune erreur enregistrée pour l'instant. Faites un entraînement ou un examen blanc."}</p>
+    </div>
+    ${bloc("CE","◧","Compréhension écrite")}
+    ${bloc("CO","◉","Compréhension orale")}
+    ${errs.length ? `<div class="carte" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn clair petit" onclick="if(confirm('Vider le carnet d\\'erreurs ?')){ etat.erreurs={}; sauver(); renderCarnet(); }">Vider le carnet</button><button class="btn clair petit" onclick="retour()">← Retour</button></div>` : `<div class="carte"><button class="btn clair petit" onclick="retour()">← Retour</button></div>`}
+  `;
+  afficher(html, {retour:true, arreterMinuteur:true});
+}
+
+/* -----------------------------------------------------------
+   Diagnostic : résultat
+   ----------------------------------------------------------- */
+function renderDiagnosticResultat(){
+  const d = etat.diagnostic;
+  if(!d){ allerAccueil(); return; }
+  const html = `
+    <div class="carte">
+      <h2>Votre diagnostic du ${d.date}</h2>
+      <p class="intro">Estimation à partir de ${d.nbQuestions} questions (CE + CO), sans chrono. À confirmer par un examen blanc.</p>
+      <table>
+        <tr><th>Épreuve</th><th>Résultat</th><th>Niveau estimé</th></tr>
+        <tr><td>◧ CE</td><td>${d.CE.bonnes}/${d.CE.total} (${d.CE.pct}%)</td><td class="niveau">${nclsVersTexte(d.CE.niveau)}</td></tr>
+        <tr><td>◉ CO</td><td>${d.CO.bonnes}/${d.CO.total} (${d.CO.pct}%)</td><td class="niveau">${nclsVersTexte(d.CO.niveau)}</td></tr>
+      </table>
+      <div class="bandeaux" style="margin-top:14px">🎯 Priorité : ${echapper(d.priorite)}</div>
+      <p class="intro">${echapper(d.conseil)}</p>
+      <button class="btn or" onclick="allerEntrainement()"><span class="ic">▶</span><div>S'entraîner sur ma priorité</div></button>
+      <button class="btn clair" onclick="allerNiveau()"><span class="ic">◧</span><div>Voir mon écart vers NCLC 7</div></button>
+    </div>
+  `;
+  afficher(html, {retour:false});
+}
+
+/* -----------------------------------------------------------
+   Fin de diagnostic : calcul du résultat
+   ----------------------------------------------------------- */
+function finaliserDiagnostic(){
+  const r = session.reponses;
+  const calc = comp => {
+    const l = r.filter(x=>x.q.comp===comp);
+    const total = l.length || 1;
+    const bonnes = l.filter(x=>x.estBonne).length;
+    const pct = Math.round((bonnes/total)*100);
+    return { bonnes, total, pct, niveau: pourcentVersNiveau(comp, pct) };
+  };
+  const CE = calc("CE"), CO = calc("CO");
+  etat.dernierNiveau.CE = CE.niveau;
+  etat.dernierNiveau.CO = CO.niveau;
+  etat.resultats.CE.push({date:new Date().toISOString().slice(0,10), bonnes:CE.bonnes, total:CE.total, pct:CE.pct, niveau:CE.niveau, diagnostic:true});
+  etat.resultats.CO.push({date:new Date().toISOString().slice(0,10), bonnes:CO.bonnes, total:CO.total, pct:CO.pct, niveau:CO.niveau, diagnostic:true});
+  const plusFaible = CE.niveau <= CO.niveau ? "CE" : "CO";
+  const nomFaible = plusFaible==="CE" ? "la compréhension écrite" : "la compréhension orale";
+  const niveauMin = Math.min(CE.niveau, CO.niveau);
+  const priorite = `${nomFaible} (niveau estimé le plus bas)`;
+  const conseil = niveauMin >= 7
+    ? "Vous êtes au niveau NCLC 7 ou plus sur les deux épreuves de compréhension. Maintenez avec des examens blancs 1×/semaine, et travaillez surtout l'expression écrite et orale, souvent les plus bloquantes."
+    : "Concentrez-vous d'abord sur la compréhension la plus faible, puis visez le seuil NCLC 7 (10/20 en EE et EO, 458 en CO, 453 en CE).";
+  etat.diagnostic = { date:new Date().toISOString().slice(0,10), CE, CO, nbQuestions: r.length, priorite, conseil };
+  journaliser("Diagnostic", `CE ${CE.bonnes}/${CE.total}, CO ${CO.bonnes}/${CO.total}`);
+  sauver();
+  ecran = "diagnosticResultat";
+  renderDiagnosticResultat();
+}
+
+/* -----------------------------------------------------------
+   Prochains pas du diagnostic dans terminerSession
+   ----------------------------------------------------------- */
+function finDeSessionDiagnostic(tempsEcoule){
+  // résumé différent
+  finaliserDiagnostic();
+  return;
+}
+
+/* =========================================================
+   17. OUTILS DIVERS
+   ========================================================= */
+function echapper(s){
+  return String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+afficherEcran("accueil", false);
+if(typeof demarrerSyncAuto === "function") demarrerSyncAuto();
+</script>
+
+</body>
+</html>

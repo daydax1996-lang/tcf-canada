@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 780" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="600" height="780" fill="#ffffff"/>
+  <rect x="14" y="14" width="572" height="752" rx="18" fill="none" stroke="#1565c0" stroke-width="10"/>
+  <text x="300" y="90" text-anchor="middle" font-size="56">📱</text>
+  <text x="300" y="160" text-anchor="middle" font-size="42" font-weight="800" fill="#0d47a1">MESSAGE</text>
+  <line x1="70" y1="185" x2="530" y2="185" stroke="#90caf9" stroke-width="4"/>
+  <text x="90" y="260" font-size="30" fill="#111">De : Karim</text>
+  <text x="90" y="310" font-size="30" fill="#111">À : Nadia</text>
+  <text x="90" y="360" font-size="30" fill="#111">Objet : emprunt d'une échelle</text>
+  <text x="90" y="450" font-size="30" fill="#111">Salut Nadia,</text>
+  <text x="90" y="500" font-size="30" fill="#111">Est-ce que je peux te</text>
+  <text x="90" y="545" font-size="30" fill="#111">emprunter ton échelle</text>
+  <text x="90" y="590" font-size="30" fill="#111">ce week-end ? Je te la</text>
+  <text x="90" y="635" font-size="30" fill="#111">rends dimanche soir.</text>
+  <text x="90" y="700" font-size="30" fill="#111">Merci ! Karim</text>
+</svg>

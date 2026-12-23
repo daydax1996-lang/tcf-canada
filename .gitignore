@@ -1,0 +1,5 @@
+# Fichiers locaux / de test, inutiles au site
+.playwright-mcp/
+design/
+*.log
+node_modules/

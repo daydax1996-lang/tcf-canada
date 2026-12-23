@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="600" height="520" fill="#ffffff"/>
+  <rect x="12" y="12" width="576" height="496" rx="14" fill="#fafafa" stroke="#bdbdbd" stroke-width="4"/>
+  <!-- boîte de quartier : conteneur + personne qui jette un sac -->
+  <rect x="330" y="200" width="200" height="200" rx="14" fill="#43a047"/>
+  <rect x="330" y="185" width="200" height="28" rx="8" fill="#2e7d32"/>
+  <rect x="400" y="240" width="60" height="80" rx="8" fill="#1b5e20"/>
+  <text x="430" y="380" text-anchor="middle" font-size="24" fill="#fff">déchets</text>
+  <!-- personne avec sac -->
+  <circle cx="200" cy="230" r="28" fill="#f4c795"/>
+  <rect x="172" y="260" width="56" height="90" rx="14" fill="#1e88e5"/>
+  <rect x="228" y="280" width="70" height="16" rx="8" fill="#1e88e5"/>
+  <rect x="290" y="250" width="44" height="44" rx="8" fill="#6d4c41"/>
+  <path d="M300 250 Q312 230 324 250" stroke="#6d4c41" stroke-width="5" fill="none"/>
+  <text x="300" y="460" text-anchor="middle" font-size="20" fill="#555">Une personne jette un sac dans la boîte de quartier</text>
+</svg>

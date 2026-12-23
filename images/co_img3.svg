@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="600" height="520" fill="#ffffff"/>
+  <rect x="12" y="12" width="576" height="496" rx="14" fill="#fafafa" stroke="#bdbdbd" stroke-width="4"/>
+  <!-- salle de cinéma : rangées de sièges + grand écran -->
+  <rect x="70" y="60" width="460" height="150" rx="10" fill="#263238"/>
+  <rect x="82" y="70" width="436" height="130" rx="6" fill="#bbdefb"/>
+  <text x="300" y="145" text-anchor="middle" font-size="30" fill="#0d47a1">🎥 ÉCRAN</text>
+  <!-- rangées de sièges -->
+  <g fill="#8d6e63">
+    <rect x="70" y="300" width="60" height="46" rx="10"/><rect x="140" y="300" width="60" height="46" rx="10"/><rect x="210" y="300" width="60" height="46" rx="10"/><rect x="280" y="300" width="60" height="46" rx="10"/><rect x="350" y="300" width="60" height="46" rx="10"/><rect x="420" y="300" width="60" height="46" rx="10"/><rect x="490" y="300" width="60" height="46" rx="10"/>
+  </g>
+  <!-- deux personnes dans l'allée -->
+  <circle cx="210" cy="250" r="20" fill="#f4c795"/>
+  <rect x="190" y="270" width="40" height="50" rx="12" fill="#e53935"/>
+  <circle cx="270" cy="250" r="20" fill="#f4c795"/>
+  <rect x="250" y="270" width="40" height="50" rx="12" fill="#43a047"/>
+  <!-- allée -->
+  <rect x="70" y="390" width="460" height="60" rx="6" fill="#cfd8dc"/>
+  <text x="300" y="430" text-anchor="middle" font-size="22" fill="#37474f">Allée de la salle de cinéma</text>
+  <text x="300" y="490" text-anchor="middle" font-size="20" fill="#555">Deux personnes marchent dans l'allée</text>
+</svg>

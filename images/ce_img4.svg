@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 780" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="600" height="780" fill="#f7f2d0"/>
+  <rect x="40" y="40" width="520" height="700" rx="10" fill="#fffde7" stroke="#e0c97f" stroke-width="4"/>
+  <text x="300" y="120" text-anchor="middle" font-size="40" font-family="Segoe Script, Comic Sans MS, cursive" fill="#1a237e">Salut !</text>
+  <text x="300" y="220" text-anchor="middle" font-size="34" font-family="Segoe Script, Comic Sans MS, cursive" fill="#1a237e">Viens dîner samedi</text>
+  <text x="300" y="275" text-anchor="middle" font-size="34" font-family="Segoe Script, Comic Sans MS, cursive" fill="#1a237e">à 20 h chez moi.</text>
+  <text x="300" y="400" text-anchor="middle" font-size="30" font-family="Segoe Script, Comic Sans MS, cursive" fill="#1a237e">Pense à m'appeler</text>
+  <text x="300" y="450" text-anchor="middle" font-size="30" font-family="Segoe Script, Comic Sans MS, cursive" fill="#1a237e">si tu ne peux pas venir.</text>
+  <text x="470" y="600" text-anchor="middle" font-size="34" font-family="Segoe Script, Comic Sans MS, cursive" fill="#1a237e">À samedi,</text>
+  <text x="470" y="650" text-anchor="middle" font-size="36" font-weight="700" font-family="Segoe Script, Comic Sans MS, cursive" fill="#1a237e">Martine</text>
+  <text x="110" y="650" text-anchor="middle" font-size="40">❤️</text>
+</svg>

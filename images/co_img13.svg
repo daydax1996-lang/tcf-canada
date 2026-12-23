@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="600" height="520" fill="#ffffff"/>
+  <rect x="12" y="12" width="576" height="496" rx="14" fill="#fafafa" stroke="#bdbdbd" stroke-width="4"/>
+  <!-- salle de classe : tableau + professeur + élève qui lève la main -->
+  <rect x="70" y="50" width="460" height="130" rx="8" fill="#1b5e20"/>
+  <rect x="82" y="62" width="436" height="106" rx="4" fill="#2e7d32"/>
+  <text x="300" y="128" text-anchor="middle" font-size="30" fill="#fff">Leçon de français</text>
+  <!-- professeur -->
+  <circle cx="150" cy="270" r="26" fill="#f4c795"/>
+  <rect x="126" y="298" width="48" height="80" rx="14" fill="#6d4c41"/>
+  <rect x="172" y="310" width="60" height="14" rx="7" fill="#6d4c41"/>
+  <!-- élèves avec table -->
+  <rect x="330" y="360" width="200" height="16" rx="6" fill="#8d6e63"/>
+  <rect x="350" y="376" width="10" height="50" fill="#6d4c41"/><rect x="500" y="376" width="10" height="50" fill="#6d4c41"/>
+  <circle cx="380" cy="290" r="24" fill="#f4c795"/>
+  <rect x="358" y="316" width="44" height="50" rx="12" fill="#e53935"/>
+  <line x1="380" y1="320" x2="380" y2="250" stroke="#e53935" stroke-width="10"/>
+  <circle cx="480" cy="290" r="24" fill="#f4c795"/>
+  <rect x="458" y="316" width="44" height="50" rx="12" fill="#1e88e5"/>
+  <text x="300" y="470" text-anchor="middle" font-size="20" fill="#555">Dans une salle de classe, un élève lève la main</text>
+</svg>

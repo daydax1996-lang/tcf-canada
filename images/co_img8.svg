@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="600" height="520" fill="#ffffff"/>
+  <rect x="12" y="12" width="576" height="496" rx="14" fill="#fafafa" stroke="#bdbdbd" stroke-width="4"/>
+  <!-- salle d'attente + horloge 9h30 -->
+  <rect x="60" y="60" width="220" height="120" rx="10" fill="#263238"/>
+  <rect x="70" y="70" width="200" height="100" rx="6" fill="#fff"/>
+  <circle cx="170" cy="120" r="42" fill="#fff" stroke="#263238" stroke-width="5"/>
+  <line x1="170" y1="120" x2="170" y2="88" stroke="#263238" stroke-width="5"/>
+  <line x1="170" y1="120" x2="192" y2="132" stroke="#263238" stroke-width="4"/>
+  <text x="380" y="130" text-anchor="middle" font-size="30" font-weight="700" fill="#263238">9 h 30</text>
+  <!-- rangée de chaises -->
+  <g fill="#90a4ae">
+    <rect x="60" y="300" width="90" height="90" rx="10"/><rect x="170" y="300" width="90" height="90" rx="10"/><rect x="280" y="300" width="90" height="90" rx="10"/><rect x="390" y="300" width="90" height="90" rx="10"/>
+  </g>
+  <!-- homme assis qui regarde l'horloge -->
+  <circle cx="215" cy="260" r="26" fill="#f4c795"/>
+  <rect x="191" y="288" width="48" height="70" rx="14" fill="#43a047"/>
+  <rect x="235" y="300" width="60" height="14" rx="7" fill="#43a047"/>
+  <rect x="286" y="290" width="14" height="26" rx="4" fill="#f4c795"/>
+  <text x="300" y="455" text-anchor="middle" font-size="20" fill="#555">Un homme assis dans une salle d'attente regarde l'horloge (9 h 30)</text>
+</svg>

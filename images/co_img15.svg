@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="600" height="520" fill="#ffffff"/>
+  <rect x="12" y="12" width="576" height="496" rx="14" fill="#fafafa" stroke="#bdbdbd" stroke-width="4"/>
+  <!-- pharmacie : comptoir + pharmacien + cliente -->
+  <rect x="60" y="60" width="480" height="80" rx="10" fill="#2e7d32"/>
+  <text x="300" y="112" text-anchor="middle" font-size="34" font-weight="800" fill="#fff">✚ PHARMACIE</text>
+  <rect x="120" y="300" width="360" height="26" rx="6" fill="#90a4ae"/>
+  <rect x="140" y="326" width="14" height="120" fill="#607d8b"/><rect x="446" y="326" width="14" height="120" fill="#607d8b"/>
+  <!-- pharmacien -->
+  <circle cx="230" cy="220" r="26" fill="#f4c795"/>
+  <rect x="206" y="248" width="48" height="56" rx="12" fill="#fff" stroke="#bdbdbd" stroke-width="2"/>
+  <rect x="222" y="248" width="16" height="14" fill="#2e7d32"/>
+  <!-- cliente -->
+  <circle cx="410" cy="230" r="26" fill="#f4c795"/>
+  <rect x="386" y="258" width="48" height="46" rx="12" fill="#8e24aa"/>
+  <!-- boîte de médicaments -->
+  <rect x="300" y="250" width="70" height="46" rx="6" fill="#e53935"/>
+  <text x="335" y="280" text-anchor="middle" font-size="18" fill="#fff">💊</text>
+  <text x="300" y="480" text-anchor="middle" font-size="20" fill="#555">Une pharmacienne rend un médicament à une cliente</text>
+</svg>

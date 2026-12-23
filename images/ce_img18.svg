@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 780" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="600" height="780" fill="#ffffff"/>
+  <rect x="14" y="14" width="572" height="752" rx="18" fill="none" stroke="#2e7d32" stroke-width="10"/>
+  <text x="300" y="100" text-anchor="middle" font-size="56">🏠</text>
+  <text x="300" y="165" text-anchor="middle" font-size="44" font-weight="800" fill="#1b5e20">COLOCATION</text>
+  <line x1="70" y1="190" x2="530" y2="190" stroke="#a5d6a7" stroke-width="4"/>
+  <text x="300" y="280" text-anchor="middle" font-size="34" font-weight="700" fill="#111">Chambre dans un 4 ½</text>
+  <text x="300" y="330" text-anchor="middle" font-size="34" font-weight="700" fill="#111">Quartier Rosemont</text>
+  <text x="300" y="400" text-anchor="middle" font-size="36" font-weight="800" fill="#2e7d32">550 $ / mois</text>
+  <text x="300" y="450" text-anchor="middle" font-size="30" fill="#111">Internet et électricité compris</text>
+  <rect x="100" y="510" width="400" height="70" rx="12" fill="#e8f5e9"/>
+  <text x="300" y="556" text-anchor="middle" font-size="30" font-weight="800" fill="#1b5e20">Non-fumeurs seulement</text>
+  <text x="300" y="640" text-anchor="middle" font-size="30" fill="#111">Libre à partir du 1er septembre</text>
+  <text x="300" y="690" text-anchor="middle" font-size="30" fill="#111">Écrire : coloc.rosemont@courriel.ca</text>
+</svg>

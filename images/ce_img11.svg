@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 780" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="600" height="780" fill="#ffffff"/>
+  <rect x="14" y="14" width="572" height="752" rx="18" fill="none" stroke="#6a1b9a" stroke-width="10"/>
+  <text x="300" y="90" text-anchor="middle" font-size="56">🎬</text>
+  <text x="300" y="160" text-anchor="middle" font-size="44" font-weight="800" fill="#4a148c">CINÉMA LES ÉTOILES</text>
+  <line x1="70" y1="185" x2="530" y2="185" stroke="#ce93d8" stroke-width="4"/>
+  <text x="300" y="280" text-anchor="middle" font-size="36" font-weight="800" fill="#111">FILM : « LE CHANTIER »</text>
+  <text x="300" y="360" text-anchor="middle" font-size="34" font-weight="700" fill="#111">Séance unique ce soir</text>
+  <text x="300" y="410" text-anchor="middle" font-size="34" font-weight="700" fill="#6a1b9a">à 20 h 30</text>
+  <text x="300" y="490" text-anchor="middle" font-size="30" fill="#111">Le film commence exactement</text>
+  <text x="300" y="535" text-anchor="middle" font-size="30" fill="#111">à 20 h 30, sans publicités</text>
+  <rect x="150" y="590" width="300" height="60" rx="12" fill="#f3e5f5"/>
+  <text x="300" y="630" text-anchor="middle" font-size="30" font-weight="800" fill="#4a148c">Place : 12 $</text>
+</svg>

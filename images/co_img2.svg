@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="600" height="520" fill="#ffffff"/>
+  <rect x="12" y="12" width="576" height="496" rx="14" fill="#fafafa" stroke="#bdbdbd" stroke-width="4"/>
+  <!-- arbre + vélo -->
+  <rect x="70" y="200" width="22" height="150" fill="#6d4c41"/>
+  <circle cx="81" cy="160" r="70" fill="#66bb6a"/>
+  <circle cx="250" cy="300" r="34" fill="none" stroke="#37474f" stroke-width="6"/>
+  <circle cx="340" cy="300" r="34" fill="none" stroke="#37474f" stroke-width="6"/>
+  <path d="M250 300 L290 240 L330 300 M290 240 L335 240" stroke="#37474f" stroke-width="6" fill="none"/>
+  <rect x="280" y="228" width="30" height="8" rx="4" fill="#37474f"/>
+  <!-- banc -->
+  <rect x="180" y="330" width="260" height="18" rx="6" fill="#8d6e63"/>
+  <rect x="200" y="348" width="12" height="50" fill="#6d4c41"/>
+  <rect x="410" y="348" width="12" height="50" fill="#6d4c41"/>
+  <rect x="180" y="268" width="260" height="14" rx="6" fill="#a1887f"/>
+  <!-- femme assise avec un bras tendu vers la place libre -->
+  <circle cx="250" cy="240" r="26" fill="#f4c795"/>
+  <rect x="226" y="264" width="50" height="68" rx="14" fill="#8e24aa"/>
+  <rect x="274" y="278" width="70" height="16" rx="8" fill="#8e24aa"/>
+  <!-- place libre indiquée -->
+  <text x="372" y="262" text-anchor="middle" font-size="40" fill="#43a047">→</text>
+  <text x="372" y="316" text-anchor="middle" font-size="20" fill="#43a047">place libre</text>
+  <!-- homme debout avec sac -->
+  <circle cx="500" cy="250" r="24" fill="#f4c795"/>
+  <rect x="478" y="272" width="44" height="78" rx="14" fill="#1e88e5"/>
+  <rect x="522" y="330" width="34" height="28" rx="6" fill="#fdd835"/>
+  <text x="300" y="450" text-anchor="middle" font-size="22" fill="#555">La femme montre la place libre sur le banc</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 780" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="600" height="780" fill="#ffffff"/>
+  <rect x="14" y="14" width="572" height="752" rx="18" fill="none" stroke="#ef6c00" stroke-width="10"/>
+  <text x="300" y="100" text-anchor="middle" font-size="44" font-weight="800" fill="#e65100">ATELIERS DE CUISINE</text>
+  <text x="300" y="150" text-anchor="middle" font-size="40" font-weight="800" fill="#e65100">POUR ENFANTS</text>
+  <text x="300" y="200" text-anchor="middle" font-size="30" fill="#111">(8 à 12 ans)</text>
+  <line x1="70" y1="230" x2="530" y2="230" stroke="#ffcc80" stroke-width="4"/>
+  <text x="300" y="320" text-anchor="middle" font-size="34" font-weight="700" fill="#111">Mercredi prochain</text>
+  <text x="300" y="370" text-anchor="middle" font-size="34" font-weight="700" fill="#111">de 14 h à 16 h</text>
+  <text x="300" y="430" text-anchor="middle" font-size="32" font-weight="700" fill="#e65100">Gratuit — places limitées</text>
+  <rect x="100" y="500" width="400" height="70" rx="12" fill="#fff3e0"/>
+  <text x="300" y="546" text-anchor="middle" font-size="30" font-weight="800" fill="#e65100">Réserver à l'accueil</text>
+  <text x="300" y="640" text-anchor="middle" font-size="30" fill="#111">Les parents n'ont pas besoin</text>
+  <text x="300" y="685" text-anchor="middle" font-size="30" fill="#111">de rester pendant l'atelier.</text>
+</svg>

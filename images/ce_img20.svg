@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 780" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="600" height="780" fill="#f7f2d0"/>
+  <rect x="40" y="40" width="520" height="700" rx="10" fill="#fffde7" stroke="#e0c97f" stroke-width="4"/>
+  <text x="300" y="130" text-anchor="middle" font-size="34" font-family="Segoe Script, Comic Sans MS, cursive" fill="#1a237e">Chers voisins,</text>
+  <text x="300" y="230" text-anchor="middle" font-size="26" font-family="Segoe Script, Comic Sans MS, cursive" fill="#1a237e">L'eau sera coupée mardi</text>
+  <text x="300" y="275" text-anchor="middle" font-size="26" font-family="Segoe Script, Comic Sans MS, cursive" fill="#1a237e">de 9 h à 15 h pour des réparations.</text>
+  <text x="300" y="370" text-anchor="middle" font-size="26" font-family="Segoe Script, Comic Sans MS, cursive" fill="#1a237e">Merci de ne pas utiliser</text>
+  <text x="300" y="415" text-anchor="middle" font-size="26" font-family="Segoe Script, Comic Sans MS, cursive" fill="#1a237e">le lave-vaisselle pendant ce temps.</text>
+  <text x="300" y="520" text-anchor="middle" font-size="26" font-family="Segoe Script, Comic Sans MS, cursive" fill="#1a237e">La direction de l'immeuble</text>
+  <text x="470" y="640" text-anchor="middle" font-size="34" font-weight="700" font-family="Segoe Script, Comic Sans MS, cursive" fill="#1a237e">Bonne journée !</text>
+</svg>

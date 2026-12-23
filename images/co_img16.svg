@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="600" height="520" fill="#ffffff"/>
+  <rect x="12" y="12" width="576" height="496" rx="14" fill="#fafafa" stroke="#bdbdbd" stroke-width="4"/>
+  <!-- arrêt de bus : panneau + bus + personne qui attend -->
+  <rect x="70" y="90" width="80" height="200" rx="8" fill="#1e88e5"/>
+  <text x="110" y="140" text-anchor="middle" font-size="34">🚌</text>
+  <text x="110" y="190" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">BUS</text>
+  <text x="110" y="230" text-anchor="middle" font-size="16" fill="#fff">Ligne 14</text>
+  <!-- bus -->
+  <rect x="260" y="180" width="280" height="150" rx="20" fill="#fdd835"/>
+  <rect x="285" y="205" width="80" height="50" rx="8" fill="#90caf9"/>
+  <rect x="385" y="205" width="80" height="50" rx="8" fill="#90caf9"/>
+  <rect x="485" y="205" width="40" height="50" rx="8" fill="#90caf9"/>
+  <circle cx="320" cy="335" r="26" fill="#37474f"/><circle cx="480" cy="335" r="26" fill="#37474f"/>
+  <!-- personne qui attend -->
+  <circle cx="200" cy="290" r="26" fill="#f4c795"/>
+  <rect x="176" y="318" width="48" height="80" rx="14" fill="#e53935"/>
+  <text x="300" y="470" text-anchor="middle" font-size="20" fill="#555">Une personne attend le bus à l'arrêt</text>
+</svg>

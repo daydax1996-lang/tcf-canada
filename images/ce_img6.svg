@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 780" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="600" height="780" fill="#ffffff"/>
+  <rect x="14" y="14" width="572" height="752" rx="18" fill="none" stroke="#2e7d32" stroke-width="10"/>
+  <text x="300" y="120" text-anchor="middle" font-size="70">🏥</text>
+  <text x="300" y="200" text-anchor="middle" font-size="44" font-weight="800" fill="#1b5e20">PHARMACIE DU PARC</text>
+  <line x1="70" y1="230" x2="530" y2="230" stroke="#a5d6a7" stroke-width="4"/>
+  <text x="300" y="330" text-anchor="middle" font-size="38" font-weight="800" fill="#111">HORAIRES</text>
+  <text x="300" y="430" text-anchor="middle" font-size="34" font-weight="700" fill="#111">Lundi au vendredi</text>
+  <text x="300" y="480" text-anchor="middle" font-size="34" fill="#2e7d32">8 h – 20 h</text>
+  <text x="300" y="570" text-anchor="middle" font-size="34" font-weight="700" fill="#111">Samedi</text>
+  <text x="300" y="620" text-anchor="middle" font-size="34" fill="#1565c0">9 h – 13 h</text>
+  <text x="300" y="700" text-anchor="middle" font-size="32" font-weight="700" fill="#b71c1c">Dimanche : fermé</text>
+</svg>
