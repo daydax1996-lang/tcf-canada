@@ -249,14 +249,95 @@ a.source small{display:block;font-weight:500;color:var(--ink2);font-size:13px;ma
 }
 @media(max-width:700px){
   .cols-acc{grid-template-columns:1fr !important}
-}
-@media(max-width:480px){
-  main{padding:18px 16px 140px}
-  .grille2{grid-template-columns:1fr 1fr}
-  .carte{padding:16px}
-  .hero-acc h1{font-size:23px}
+  /* --- Interface mobile : plus aérée, plus lisible --- */
+  main{padding:16px 14px 130px}
+  header .bar{padding:0 14px;height:56px;gap:8px;overflow:hidden}
+  header .brand{font-size:15px;margin-right:0;white-space:nowrap;min-width:0;flex:0 0 auto}
+  header .brand > div{white-space:nowrap}
+  header .retour{flex:none;white-space:nowrap}
+  header .spacer{min-width:0;flex:1}
+  header .chip-days{flex:none;max-width:120px;overflow:hidden;text-overflow:ellipsis}
+  header .brand .mk{width:26px;height:26px}
+  header .chip-days{font-size:12px;padding:5px 10px;gap:5px}
+  header .retour{padding:7px 10px;font-size:13px;min-height:34px}
+  .hero-acc .in{padding:22px 14px 26px;gap:16px}
+  .hero-acc h1{font-size:22px;letter-spacing:-.4px;line-height:1.18}
+  .hero-acc p{font-size:13.5px;margin-bottom:14px}
+  .hero-acc .eyebrow{font-size:10px;letter-spacing:.6px;margin-bottom:8px}
+  .hero-acc .cta{gap:8px}
+  .hero-acc .cta .btn{width:100%;padding:12px 14px;font-size:14px;justify-content:center}
+  .hero-acc .btn.p{width:100%}
+  .hc-card{padding:14px 16px;border-radius:14px}
+  .hc-ring{gap:14px}
+  .hc-big{width:74px;height:74px}
+  .hc-big i{width:58px;height:58px}
+  .hc-big b{font-size:18px}
+  .hc-ring .rt b{font-size:13.5px}
+  .hc-ring .rt small{font-size:11.5px}
+  .grille2{grid-template-columns:1fr 1fr;gap:10px}
+  .grille5{grid-template-columns:1fr 1fr;gap:10px}
+  .grille5 .tuile:last-child{grid-column:1 / -1}
+  .tuile{min-height:0;padding:12px 12px 10px;border-radius:12px;gap:4px}
+  .tuile .ic{width:32px;height:32px;font-size:20px;border-radius:8px}
+  .tuile .ic svg{width:17px;height:17px}
+  .tuile .nom{font-size:13.5px}
+  .tuile .sous{font-size:11.5px;line-height:1.35}
+  .carte{padding:15px 14px;border-radius:12px;margin-bottom:12px}
+  .carte h2{font-size:16px}
+  .carte h3{font-size:14px}
+  .intro{font-size:13.5px}
+  .rows{gap:8px}
+  .rowd{padding:11px 12px;gap:11px;border-radius:11px}
+  .rowd .ic{width:32px;height:32px;font-size:16px;border-radius:8px}
+  .rowd .tx b{font-size:13.5px;line-height:1.3}
+  .rowd .tx span{font-size:11.5px;line-height:1.35}
+  .sec{margin-bottom:10px}
+  .sec h2{font-size:15px}
+  .sec a{font-size:12px}
+  .btn{padding:12px 14px;font-size:14px;border-radius:10px;margin:6px 0;min-height:46px}
+  .btn .ic{font-size:17px;width:18px}
+  .btn small{font-size:11.5px}
+  .btn.petit{padding:8px 12px;min-height:36px;font-size:12.5px}
+  .option{padding:11px 12px;font-size:14px;gap:10px;margin:6px 0;min-height:46px}
+  .option .lettre{width:26px;min-width:26px;height:26px;font-size:12px;border-radius:7px}
+  .document{padding:13px 13px;font-size:14.5px;line-height:1.55}
+  .question{font-size:16px;margin:12px 0 10px}
+  .consigne{font-size:13px;padding:9px 11px}
+  .feedback{padding:12px 13px;font-size:13.5px}
+  .feedback .titre{font-size:15px}
+  .barre{height:6px;margin-bottom:10px}
+  .metaq{font-size:11.5px;flex-wrap:wrap;gap:4px}
+  .metaq > span:last-child{white-space:nowrap}
+  .badge{font-size:10.5px;padding:2px 8px}
+  .timer{bottom:80px;right:12px;font-size:15px;padding:7px 14px}
+  .audio-box{padding:10px;gap:10px}
+  .audio-box .ic{font-size:22px}
+  .audio-box .btn{min-height:42px;padding:10px 12px;font-size:13.5px}
+  .tab-niv th{font-size:9.5px;letter-spacing:.4px;white-space:nowrap}
+  .tab-niv th:nth-child(3){display:none}
+  .tab-niv td:nth-child(3){display:none}
+  .tab-niv td{padding:11px 0}
+  .tab-niv td.c1{font-size:13px}
+  .tab-niv td.c4{font-size:11.5px;white-space:nowrap}
+  .ligne input,.ligne select,.ligne textarea{font-size:14px;padding:10px 11px}
+  a.source{padding:11px 12px;font-size:13.5px}
+  nav#onglets button{font-size:10px;min-height:58px;padding:6px 0 8px;gap:1px}
+  nav#onglets button .ic{font-size:19px}
+  nav#onglets button{letter-spacing:-.1px}
+  nav#onglets{box-shadow:0 -4px 16px rgba(16,24,40,.10)}
+  .hero-acc{border-radius:0 0 18px 18px}
+  .hero-acc::after{display:none}
+  .hero-acc{background:linear-gradient(150deg,var(--navy) 0%,#143a72 100%)}
+  .grille5 .tuile:last-child{grid-column:auto}
+  .grille5{grid-template-columns:1fr 1fr}
+  nav#onglets button.actif .ic{filter:none;opacity:1}
   .rowd .go{display:none}
-  .hero-acc .cta .btn{width:100%}
+  .etape{padding:10px 0}
+  .etape .num{flex-basis:26px;height:26px;font-size:12px}
+}
+@media(max-width:360px){
+  .hero-acc h1{font-size:20px}
+  .tuile .nom{font-size:12.5px}
 }
 
 </style>
