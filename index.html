@@ -236,6 +236,13 @@ a.source small{display:block;font-weight:500;color:var(--ink2);font-size:13px;ma
 .rowd .tx b{display:block;font-size:14px;font-weight:700}
 .rowd .tx span{font-size:12.5px;color:var(--ink2)}
 .rowd .go{font-size:12.5px;font-weight:700;color:var(--accent);white-space:nowrap}
+/* bouton Synchroniser Google Sheet : vert pour le distinguer des autres rangées */
+.rowd.sync{border-color:#86efac;background:var(--green-soft)}
+.rowd.sync:hover{border-color:#4ade80;background:#dcfce7}
+.rowd.sync .ic{background:var(--green);color:#fff}
+.rowd.sync .tx b{color:#14532d}
+.rowd.sync .tx span{color:#166534}
+.rowd.sync .go{color:var(--green)}
 
 @media(min-width:821px){
   nav#onglets{display:none}
@@ -896,7 +903,7 @@ function renderAccueil(ajouterHistorique=true){
       <div class="rows">
         <button class="rowd" onclick="go('carnet')"><span class="ic">⚑</span><span class="tx"><b>Carnet d'erreurs</b><span>${listeErreurs().length ? listeErreurs().length + " question(s) ratée(s) à revoir" : "Aucune erreur enregistrée"}</span></span><span class="go">Ouvrir →</span></button>
         <button class="rowd" onclick="go('couts')"><span class="ic">€</span><span class="tx"><b>Coût des API</b><span>Cumul estimé : ${(etat.couts && etat.couts.total) ? etat.couts.total.toFixed(3) + " $" : "0 $"} · ${(etat.couts && etat.couts.appels) || 0} appel(s)</span></span><span class="go">Détail →</span></button>
-        ${(typeof syncDisponible === "function" && syncDisponible()) ? `<button class="rowd" onclick="syncEnvoyer(false)"><span class="ic">⇅</span><span class="tx"><b>Synchroniser avec Google Sheet</b><span>${(etat.sync && etat.sync.message) ? echapper(etat.sync.message) : "Envoyer maintenant"}</span></span><span class="go">Envoyer →</span></button>` : ""}
+        ${(typeof syncDisponible === "function" && syncDisponible()) ? `<button class="rowd sync" onclick="syncEnvoyer(false)"><span class="ic">⇅</span><span class="tx"><b>Synchroniser avec Google Sheet</b><span>${(etat.sync && etat.sync.message) ? echapper(etat.sync.message) : "Envoyer maintenant"}</span></span><span class="go">Envoyer →</span></button>` : ""}
         <button class="rowd" onclick="go('objectif')"><span class="ic">⚙</span><span class="tx"><b>Mon objectif et mon profil</b><span>Prénom, date d'examen, programme, objectif de niveau</span></span><span class="go">Configurer →</span></button>
         <button class="rowd" onclick="go('guide')"><span class="ic">?</span><span class="tx"><b>Comment ça marche ?</b><span>Guide du premier utilisateur</span></span><span class="go">Lire →</span></button>
       </div>
