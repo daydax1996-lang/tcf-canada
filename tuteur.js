@@ -11,7 +11,8 @@ const TUTEUR_MODELES = ["gemini-3.8-live", "gemini-3.1-flash-live-preview", "gem
 let tuteur = null; // état de la session
 
 function geminiDispo(){
-  return (typeof GEMINI_KEY !== "undefined" && GEMINI_KEY);
+  return (typeof GEMINI_TOKEN !== "undefined" && GEMINI_TOKEN && typeof DEEPSEEK_PROXY !== "undefined" && DEEPSEEK_PROXY) ||
+         (typeof GEMINI_KEY !== "undefined" && GEMINI_KEY);
 }
 
 /* ---- Menu du tuteur ---- */
@@ -92,7 +93,10 @@ Tu poses la question au candidat, puis tu l'écoutes et tu le relances : demande
 /* ---- Connexion WebSocket ---- */
 function tuteurConnexion(){
   const t = tuteur;
-  const url = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=" + GEMINI_KEY;
+  const viaProxy = (typeof GEMINI_TOKEN !== "undefined" && GEMINI_TOKEN && typeof DEEPSEEK_PROXY !== "undefined" && DEEPSEEK_PROXY);
+  const url = viaProxy
+    ? DEEPSEEK_PROXY.replace(/^http/, "ws").replace(/\/+$/, "") + "/gemini?t=" + encodeURIComponent(GEMINI_TOKEN)
+    : "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=" + GEMINI_KEY;
   const ws = new WebSocket(url);
   ws.binaryType = "arraybuffer";
   t.ws = ws;

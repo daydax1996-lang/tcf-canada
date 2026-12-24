@@ -28,12 +28,20 @@ function json(status, obj){
   return new Response(JSON.stringify(obj), { status, headers: Object.assign({ "Content-Type": "application/json; charset=utf-8" }, CORS) });
 }
 
+const GEMINI_WS = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent";
+
 export default {
   async fetch(req, env){
+    const path = new URL(req.url).pathname.replace(/\/+$/, "") || "/";
+
+    // Gemini Live (WebSocket) : GET avec Upgrade websocket + jeton secret
+    if(path === "/gemini" && (req.headers.get("Upgrade") || "").toLowerCase() === "websocket") {
+      return proxyGeminiWS(req, env);
+    }
+
     if(req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
     if(req.method !== "POST") return json(405, { error: { message: "POST only" } });
 
-    const path = new URL(req.url).pathname.replace(/\/+$/, "") || "/";
     try {
       if(path === "/groq") return await proxyGroq(req, env);
       if(path === "/azure") return await proxyAzure(req, env);
@@ -44,6 +52,36 @@ export default {
     }
   }
 };
+
+/* ---------------- Gemini Live : relais WebSocket ----------------
+   Le navigateur ouvre wss://<worker>/gemini?t=<jeton>
+   Le Worker vérifie le jeton (secret GEMINI_TOKEN), puis relaie vers Gemini
+   avec la vraie clé (secret GEMINI_KEY) côté Cloudflare. */
+async function proxyGeminiWS(req, env){
+  if(!env.GEMINI_KEY || !env.GEMINI_TOKEN) return json(500, { error: { message: "GEMINI_KEY / GEMINI_TOKEN non configurés sur le Worker" } });
+  const t = new URL(req.url).searchParams.get("t") || "";
+  if(t !== env.GEMINI_TOKEN) return json(403, { error: { message: "jeton invalide" } });
+
+  const cible = new WebSocket(GEMINI_WS + "?key=" + encodeURIComponent(env.GEMINI_KEY));
+  const pair = new WebSocketPair();
+  const [client, serveur] = Object.values(pair);
+  serveur.accept();
+
+  let ouvert = false, file = [], ferme = false;
+  const vider = ()=>{ while(ouvert && file.length){ const m = file.shift(); try{ serveur.send(m); }catch(e){} } };
+  const fermer = (code, raison)=>{ if(ferme) return; ferme = true; try{ serveur.close(code || 1000, raison || ""); }catch(e){} try{ cible.close(); }catch(e){} };
+
+  cible.addEventListener("open", ()=>{ ouvert = true; vider(); });
+  cible.addEventListener("message", (ev)=>{ if(ouvert) { try{ serveur.send(ev.data); }catch(e){} } else file.push(ev.data); });
+  cible.addEventListener("close", (ev)=> fermer(ev.code || 1000, ev.reason || ""));
+  cible.addEventListener("error", ()=> fermer(1011, "Gemini indisponible"));
+
+  serveur.addEventListener("message", (ev)=>{ try{ cible.send(ev.data); }catch(e){} });
+  serveur.addEventListener("close", ()=> fermer());
+  serveur.addEventListener("error", ()=> fermer());
+
+  return new Response(null, { status: 101, webSocket: client });
+}
 
 /* ---------------- DeepSeek ---------------- */
 async function proxyDeepseek(req, env){
