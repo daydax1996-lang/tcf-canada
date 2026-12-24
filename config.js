@@ -2,11 +2,13 @@
 // 1) Créez une clé sur https://platform.deepseek.com  (format sk-...)
 // 2) Collez-la ci-dessous, remplacez les guillemets vides par la clé, enregistrez.
 // 3) Rechargez index.html (F5). La correction IA sera active.
-const DEEPSEEK_KEY = "sk-7f21424b95ba42f9a053d27226e6a5f1";
+// Clé DeepSeek : elle vit maintenant dans le Worker Cloudflare (secret chiffré),
+// plus dans ce fichier. Laisser vide pour le site en ligne.
+const DEEPSEEK_KEY = "";
 
 // Proxy DeepSeek (Cloudflare Worker) — voir cloudflare-worker/README.md
-// Si renseigné, les appels passent par le Worker et la clé ci-dessus peut être vidée.
-const DEEPSEEK_PROXY = "";
+// Tous les appels IA passent par ce Worker, qui ajoute la clé côté Cloudflare.
+const DEEPSEEK_PROXY = "https://tcf-proxy.daydax1996.workers.dev";
 
 // Groq (transcription audio → texte, modèles Whisper) — https://console.groq.com
 const GROQ_KEY = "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";
