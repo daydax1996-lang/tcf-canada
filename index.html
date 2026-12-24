@@ -1660,7 +1660,7 @@ function lancerCorrection(){
   const z = document.getElementById("zoneCorrection");
   z.innerHTML = `<div class="bandeaux">⏳ Envoi à l'IA et analyse de votre texte…</div>`;
 
-  if(typeof DEEPSEEK_KEY === "undefined" || !DEEPSEEK_KEY){
+  if(!deepseekDisponible()){
     z.innerHTML = `<div class="bandeaux">⚠️ Clé API non configurée.<br><span class="petit-texte" style="font-weight:500">Créez un fichier <b>config.js</b> à côté de index.html contenant :<br><code>const DEEPSEEK_KEY = "votre_cle";</code><br>Voir README.md.</span></div>`;
     return;
   }
@@ -1695,10 +1695,7 @@ Réponds STRICTEMENT en JSON, sans texte autour, avec cette forme :
  "conseils": ["..."] }
 Maximum 8 fautes. Sois exigeant mais juste. Ne réponds qu'en français.`;
   const user = `Type de tâche : ${info.nom}\n${sujet ? "Sujet : " + sujet + "\n" : ""}Texte du candidat :\n<texte>\n${texte}\n</texte>`;
-  const rep = await fetch("https://api.deepseek.com/chat/completions", {
-    method:"POST",
-    headers:{ "Content-Type":"application/json", "Authorization":"Bearer " + DEEPSEEK_KEY },
-    body: JSON.stringify({
+  const rep = await deepseekFetch({
       model: "deepseek-flash",
       messages: [
         { role:"system", content: "SYSTEME (respecte strictement ce format JSON) :\n" + systeme },
@@ -1708,7 +1705,6 @@ Maximum 8 fautes. Sois exigeant mais juste. Ne réponds qu'en français.`;
       max_tokens: 6000,                 // deepseek-flash « pense » avant de répondre : il faut de la marge
       response_format: { type: "json_object" },
       stream: false
-    })
   });
   if(!rep.ok){
     let d = ""; try{ d = await rep.text(); }catch(e){}
@@ -1913,6 +1909,27 @@ function finDeSessionDiagnostic(tempsEcoule){
 /* =========================================================
    17. OUTILS DIVERS
    ========================================================= */
+/* Appel DeepSeek : via le proxy Cloudflare Worker si DEEPSEEK_PROXY est défini
+   (aucune clé dans le navigateur), sinon appel direct avec DEEPSEEK_KEY (local hors ligne). */
+function deepseekDisponible(){
+  return (typeof DEEPSEEK_PROXY !== "undefined" && DEEPSEEK_PROXY && DEEPSEEK_PROXY.indexOf("http") === 0) ||
+         (typeof DEEPSEEK_KEY !== "undefined" && DEEPSEEK_KEY);
+}
+function deepseekFetch(corps){
+  const viaProxy = (typeof DEEPSEEK_PROXY !== "undefined" && DEEPSEEK_PROXY && DEEPSEEK_PROXY.indexOf("http") === 0);
+  if(viaProxy){
+    return fetch(DEEPSEEK_PROXY, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(corps)
+    });
+  }
+  return fetch("https://api.deepseek.com/chat/completions", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Authorization": "Bearer " + DEEPSEEK_KEY },
+    body: JSON.stringify(corps)
+  });
+}
 function echapper(s){
   return String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }

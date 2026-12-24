@@ -278,7 +278,7 @@ function eoValiderTexte(){
   if(t.length < 15){ alert("Réponse trop courte : écrivez (ou tapez) ce que vous avez dit."); return; }
   const z = document.getElementById("zoneEoResultat") || (()=>{ const d = document.createElement("div"); d.id = "zoneEoResultat"; document.getElementById("app").appendChild(d); return d; })();
   z.innerHTML = `<div class="bandeaux">⏳ Analyse de votre réponse…</div>`;
-  if(typeof DEEPSEEK_KEY === "undefined" || !DEEPSEEK_KEY){ z.innerHTML = `<div class="bandeaux">⚠️ Clé API non configurée.</div>`; return; }
+  if(!deepseekDisponible()){ z.innerHTML = `<div class="bandeaux">⚠️ Clé API non configurée.</div>`; return; }
   corrigerOral(eoEtat.tache, eoEtat.sujet, t).then(j => {
     z.innerHTML = rendreCorrectionOrale(j, eoEtat.tache);
   }).catch(e => { z.innerHTML = `<div class="bandeaux">⚠️ ${echapper(e.message)}</div>`; });
@@ -343,13 +343,10 @@ Réponds STRICTEMENT en JSON, sans texte autour :
  "exemple_amelioration": "version améliorée de la réponse en 3-4 phrases",
  "conseils": ["..."]}
 Tout en français. Maximum 8 corrections.`;
-  const r = await fetch("https://api.deepseek.com/chat/completions", {
-    method:"POST", headers:{ "Content-Type":"application/json", "Authorization":"Bearer " + DEEPSEEK_KEY },
-    body: JSON.stringify({
+  const r = await deepseekFetch({
       model:"deepseek-flash",
       messages:[ { role:"system", content:"SYSTEME :\n" + prompt }, { role:"user", content:"Évalue cette réponse orale." } ],
       temperature:0.3, max_tokens:6000, response_format:{ type:"json_object" }, stream:false
-    })
   });
   if(!r.ok){ let d=""; try{ d = await r.text(); }catch(e){} throw new Error("API " + r.status + " " + d.slice(0,120)); }
   const data = await r.json();

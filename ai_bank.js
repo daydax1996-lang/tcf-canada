@@ -108,21 +108,17 @@ function renderCriteres(){
 
 /* --- Générer des questions et les ajouter à la banque --- */
 async function genererQuestions(comp, niveau, nb = 5, theme = ""){
-  if(typeof DEEPSEEK_KEY === "undefined" || !DEEPSEEK_KEY)
+  if(!deepseekDisponible())
     throw new Error("Clé API non configurée (config.js).");
   const systeme = promptGeneration(comp, niveau, nb, theme);
   const user = `Génère ${nb} questions ${comp} de niveau ${niveau} (` + ((nomsNiveau[niveau]) || "intermédiaire") + `).`;
-  const r = await fetch("https://api.deepseek.com/chat/completions", {
-    method:"POST",
-    headers:{ "Content-Type":"application/json", "Authorization":"Bearer " + DEEPSEEK_KEY },
-    body: JSON.stringify({
+  const r = await deepseekFetch({
       model:"deepseek-flash",
       messages:[ { role:"system", content: systeme }, { role:"user", content: user } ],
       temperature: 0.9,
       max_tokens: 6000,
       response_format: { type:"json_object" },
       stream:false
-    })
   });
   if(!r.ok){
     let d = ""; try{ d = await r.text(); }catch(e){}

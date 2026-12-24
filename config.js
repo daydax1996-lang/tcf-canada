@@ -4,6 +4,10 @@
 // 3) Rechargez index.html (F5). La correction IA sera active.
 const DEEPSEEK_KEY = "sk-7f21424b95ba42f9a053d27226e6a5f1";
 
+// Proxy DeepSeek (Cloudflare Worker) — voir cloudflare-worker/README.md
+// Si renseigné, les appels passent par le Worker et la clé ci-dessus peut être vidée.
+const DEEPSEEK_PROXY = "";
+
 // Groq (transcription audio → texte, modèles Whisper) — https://console.groq.com
 const GROQ_KEY = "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";
 

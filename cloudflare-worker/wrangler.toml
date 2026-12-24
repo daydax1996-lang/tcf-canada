@@ -1,0 +1,8 @@
+name = "tcf-proxy"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# La clé DeepSeek n'est PAS ici : elle se met avec
+#   npx wrangler secret put DEEPSEEK_KEY
+# (variable secrète chiffrée, invisible dans le code et dans le dashboard).
