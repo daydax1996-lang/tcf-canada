@@ -59,15 +59,20 @@ export default {
       return new Response(null, { status: 204, headers: {
         "Access-Control-Allow-Origin": o, "Vary": "Origin",
         "Access-Control-Allow-Methods": "POST, OPTIONS",
-        "Access-Control-Allow-Headers": "Content-Type, Pronunciation-Assessment, Accept",
+        "Access-Control-Allow-Headers": "Content-Type, Pronunciation-Assessment, Accept, x-tcf-token",
         "Access-Control-Max-Age": "86400"
       }});
     }
     if(req.method !== "POST") return json(405, { error: { message: "POST only" } }, req);
 
-    // Garde : seule l'application est autorisée à appeler le Worker (le navigateur envoie toujours Origin).
+    // Garde : seule l'application est autorisée à appeler le Worker.
+    // - Origin (envoyé par le navigateur) doit être le site ;
+    // - jeton secret (header x-tcf-token) : un client tiers peut falsifier Origin,
+    //   mais pas deviner le jeton (stocké dans le site, pas dans ce Worker).
     const o = origine(req);
     if(!o) return json(403, { error: { message: "origine non autorisée" } }, req);
+    const jeton = req.headers.get("x-tcf-token") || "";
+    if(!env.TCF_TOKEN || jeton !== env.TCF_TOKEN) return json(403, { error: { message: "jeton invalide" } }, req);
 
     try {
       if(path === "/groq") return await proxyGroq(req, env, o);

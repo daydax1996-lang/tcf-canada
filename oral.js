@@ -220,7 +220,7 @@ async function transcrireAudioGroq(blob, model){
   fd.append("prompt", "TCF Canada, expression orale en français : entretien, exercice en interaction, expression d'un point de vue.");
   const viaProxy = (typeof DEEPSEEK_PROXY !== "undefined" && DEEPSEEK_PROXY && DEEPSEEK_PROXY.indexOf("http") === 0);
   const r = await (viaProxy
-    ? fetch(DEEPSEEK_PROXY.replace(/\/+$/, "") + "/groq", { method: "POST", body: fd })
+    ? fetch(DEEPSEEK_PROXY.replace(/\/+$/, "") + "/groq", { method: "POST", headers: proxyEntetes(), body: fd })
     : fetch("https://api.groq.com/openai/v1/audio/transcriptions", {
         method: "POST",
         headers: { "Authorization": "Bearer " + GROQ_KEY },

@@ -60,12 +60,16 @@ async function evaluerPrononciation(audioBlob, texteReference, locale){
   const url = viaProxy
     ? DEEPSEEK_PROXY.replace(/\/+$/, "") + "/azure?language=" + encodeURIComponent(locale || "fr-FR") + "&format=detailed"
     : "https://" + AZURE_SPEECH_REGION + ".stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=" + (locale || "fr-FR") + "&format=detailed";
-  const headers = {
+  const headers = viaProxy ? proxyEntetes({
     "Content-Type": "audio/wav; codecs=audio/pcm; samplerate=16000",
     "Accept": "application/json",
     "Pronunciation-Assessment": b64
+  }) : {
+    "Content-Type": "audio/wav; codecs=audio/pcm; samplerate=16000",
+    "Accept": "application/json",
+    "Pronunciation-Assessment": b64,
+    "Ocp-Apim-Subscription-Key": AZURE_SPEECH_KEY
   };
-  if(!viaProxy) headers["Ocp-Apim-Subscription-Key"] = AZURE_SPEECH_KEY;
   const r = await fetch(url, { method: "POST", headers, body: wav });
   if(!r.ok){ let d=""; try{ d = await r.text(); }catch(e){} throw new Error("Azure " + r.status + " " + d.slice(0,200)); }
   const out = await r.json();

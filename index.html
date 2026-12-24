@@ -1915,12 +1915,17 @@ function deepseekDisponible(){
   return (typeof DEEPSEEK_PROXY !== "undefined" && DEEPSEEK_PROXY && DEEPSEEK_PROXY.indexOf("http") === 0) ||
          (typeof DEEPSEEK_KEY !== "undefined" && DEEPSEEK_KEY);
 }
+function proxyEntetes(extra){
+  const h = Object.assign({}, extra || {});
+  if(typeof TCF_TOKEN !== "undefined" && TCF_TOKEN) h["x-tcf-token"] = TCF_TOKEN;
+  return h;
+}
 function deepseekFetch(corps){
   const viaProxy = (typeof DEEPSEEK_PROXY !== "undefined" && DEEPSEEK_PROXY && DEEPSEEK_PROXY.indexOf("http") === 0);
   if(viaProxy){
     return fetch(DEEPSEEK_PROXY, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: proxyEntetes({ "Content-Type": "application/json" }),
       body: JSON.stringify(corps)
     });
   }
