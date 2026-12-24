@@ -35,8 +35,11 @@ export default {
     const path = new URL(req.url).pathname.replace(/\/+$/, "") || "/";
 
     // Gemini Live (WebSocket) : GET avec Upgrade websocket + jeton secret
-    if(path === "/gemini" && (req.headers.get("Upgrade") || "").toLowerCase() === "websocket") {
-      return proxyGeminiWS(req, env);
+    if(path === "/gemini"){
+      if((req.headers.get("Upgrade") || "").toLowerCase() === "websocket") {
+        return proxyGeminiWS(req, env);
+      }
+      return json(426, { error: { message: "WebSocket requis" } });
     }
 
     if(req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
@@ -62,23 +65,40 @@ async function proxyGeminiWS(req, env){
   const t = new URL(req.url).searchParams.get("t") || "";
   if(t !== env.GEMINI_TOKEN) return json(403, { error: { message: "jeton invalide" } });
 
-  const cible = new WebSocket(GEMINI_WS + "?key=" + encodeURIComponent(env.GEMINI_KEY));
+  // 1) WS côté navigateur (côté serveur Cloudflare)
   const pair = new WebSocketPair();
   const [client, serveur] = Object.values(pair);
   serveur.accept();
 
-  let ouvert = false, file = [], ferme = false;
-  const vider = ()=>{ while(ouvert && file.length){ const m = file.shift(); try{ serveur.send(m); }catch(e){} } };
-  const fermer = (code, raison)=>{ if(ferme) return; ferme = true; try{ serveur.close(code || 1000, raison || ""); }catch(e){} try{ cible.close(); }catch(e){} };
+  let cible = null, ferme = false, fileCible = [];
+  const fermer = (code, raison)=>{ if(ferme) return; ferme = true; try{ serveur.close(code || 1000, raison || ""); }catch(e){} try{ if(cible) cible.close(); }catch(e){} };
 
-  cible.addEventListener("open", ()=>{ ouvert = true; vider(); });
-  cible.addEventListener("message", (ev)=>{ if(ouvert) { try{ serveur.send(ev.data); }catch(e){} } else file.push(ev.data); });
-  cible.addEventListener("close", (ev)=> fermer(ev.code || 1000, ev.reason || ""));
-  cible.addEventListener("error", ()=> fermer(1011, "Gemini indisponible"));
-
-  serveur.addEventListener("message", (ev)=>{ try{ cible.send(ev.data); }catch(e){} });
+  // 2) Envoi vers Gemini : le WS sortant peut refuser send() pendant ~100 ms après création
+  //    → on réessaie toutes les 50 ms jusqu'à acceptation.
+  const envoyer = (donnees)=>{
+    let essais = 0;
+    const t = setInterval(()=>{
+      essais++;
+      try{ cible.send(donnees); clearInterval(t); }
+      catch(e){ if(essais > 100) clearInterval(t); }
+    }, 50);
+  };
+  serveur.addEventListener("message", (ev)=>{
+    if(cible) envoyer(ev.data); else fileCible.push(ev.data);
+  });
   serveur.addEventListener("close", ()=> fermer());
   serveur.addEventListener("error", ()=> fermer());
+
+  // 3) WS sortant vers Gemini, avec la clé secrète côté Cloudflare
+  try {
+    cible = new WebSocket(GEMINI_WS + "?key=" + encodeURIComponent(env.GEMINI_KEY));
+    cible.addEventListener("message", (ev)=>{ try{ serveur.send(ev.data); }catch(e){} });
+    cible.addEventListener("close", (ev)=>{ fermer(ev.code || 1000, ev.reason || ""); });
+    cible.addEventListener("error", ()=>{ fermer(1011, "Gemini indisponible"); });
+    cible.addEventListener("open", ()=>{ while(fileCible.length) envoyer(fileCible.shift()); });
+  } catch(e) {
+    fermer(1011, "Connexion Gemini impossible");
+  }
 
   return new Response(null, { status: 101, webSocket: client });
 }
