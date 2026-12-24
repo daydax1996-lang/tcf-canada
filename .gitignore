@@ -7,3 +7,6 @@ gen_audio_eleven.js
 DEPLOIEMENT.md
 google-apps-script.gs
 cloudflare-worker/.wrangler/
+
+# copie generee par wrangler a la racine
+/worker.js
