@@ -204,8 +204,12 @@ function eoArreter(auto){
    (l'audio WebM est envoyé à l'API Groq ; le texte obtenu est ensuite
    analysé par DeepSeek dans corrigerOral())
    ------------------------------------------------------------------ */
+function groqDisponible(){
+  return (typeof DEEPSEEK_PROXY !== "undefined" && DEEPSEEK_PROXY && DEEPSEEK_PROXY.indexOf("http") === 0) ||
+         (typeof GROQ_KEY !== "undefined" && GROQ_KEY);
+}
 async function transcrireAudioGroq(blob, model){
-  if(typeof GROQ_KEY === "undefined" || !GROQ_KEY)
+  if(!groqDisponible())
     throw new Error("Clé Groq non configurée (config.js → GROQ_KEY).");
   const fd = new FormData();
   fd.append("file", blob, "reponse.webm");
@@ -214,11 +218,14 @@ async function transcrireAudioGroq(blob, model){
   fd.append("response_format", "json");
   fd.append("temperature", "0");
   fd.append("prompt", "TCF Canada, expression orale en français : entretien, exercice en interaction, expression d'un point de vue.");
-  const r = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", {
-    method: "POST",
-    headers: { "Authorization": "Bearer " + GROQ_KEY },
-    body: fd
-  });
+  const viaProxy = (typeof DEEPSEEK_PROXY !== "undefined" && DEEPSEEK_PROXY && DEEPSEEK_PROXY.indexOf("http") === 0);
+  const r = await (viaProxy
+    ? fetch(DEEPSEEK_PROXY.replace(/\/+$/, "") + "/groq", { method: "POST", body: fd })
+    : fetch("https://api.groq.com/openai/v1/audio/transcriptions", {
+        method: "POST",
+        headers: { "Authorization": "Bearer " + GROQ_KEY },
+        body: fd
+      }));
   if(!r.ok){
     let d = ""; try{ d = await r.text(); }catch(e){}
     throw new Error("Groq " + r.status + " " + d.slice(0, 200));

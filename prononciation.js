@@ -6,7 +6,8 @@
    ========================================================= */
 
 function azureDispo(){
-  return (typeof AZURE_SPEECH_KEY !== "undefined" && AZURE_SPEECH_KEY && typeof AZURE_SPEECH_REGION !== "undefined" && AZURE_SPEECH_REGION);
+  const viaProxy = (typeof DEEPSEEK_PROXY !== "undefined" && DEEPSEEK_PROXY && DEEPSEEK_PROXY.indexOf("http") === 0);
+  return viaProxy || (typeof AZURE_SPEECH_KEY !== "undefined" && AZURE_SPEECH_KEY && typeof AZURE_SPEECH_REGION !== "undefined" && AZURE_SPEECH_REGION);
 }
 
 /* Conversion WebM/OPUS (MediaRecorder) → WAV PCM 16 kHz mono via AudioContext */
@@ -55,17 +56,17 @@ async function evaluerPrononciation(audioBlob, texteReference, locale){
     EnableProsodyAssessment: "True"
   };
   const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(params))));
-  const url = "https://" + AZURE_SPEECH_REGION + ".stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=" + (locale || "fr-FR") + "&format=detailed";
-  const r = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Ocp-Apim-Subscription-Key": AZURE_SPEECH_KEY,
-      "Content-Type": "audio/wav; codecs=audio/pcm; samplerate=16000",
-      "Accept": "application/json",
-      "Pronunciation-Assessment": b64
-    },
-    body: wav
-  });
+  const viaProxy = (typeof DEEPSEEK_PROXY !== "undefined" && DEEPSEEK_PROXY && DEEPSEEK_PROXY.indexOf("http") === 0);
+  const url = viaProxy
+    ? DEEPSEEK_PROXY.replace(/\/+$/, "") + "/azure?language=" + encodeURIComponent(locale || "fr-FR") + "&format=detailed"
+    : "https://" + AZURE_SPEECH_REGION + ".stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=" + (locale || "fr-FR") + "&format=detailed";
+  const headers = {
+    "Content-Type": "audio/wav; codecs=audio/pcm; samplerate=16000",
+    "Accept": "application/json",
+    "Pronunciation-Assessment": b64
+  };
+  if(!viaProxy) headers["Ocp-Apim-Subscription-Key"] = AZURE_SPEECH_KEY;
+  const r = await fetch(url, { method: "POST", headers, body: wav });
   if(!r.ok){ let d=""; try{ d = await r.text(); }catch(e){} throw new Error("Azure " + r.status + " " + d.slice(0,200)); }
   const out = await r.json();
   if(typeof coutAzure === "function"){
