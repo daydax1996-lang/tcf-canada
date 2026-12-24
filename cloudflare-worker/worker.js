@@ -17,15 +17,26 @@
 const DEEPSEEK_URL = "https://api.deepseek.com/chat/completions";
 const GROQ_URL = "https://api.groq.com/openai/v1/audio/transcriptions";
 
-const CORS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, Pronunciation-Assessment, Accept",
-  "Access-Control-Max-Age": "86400"
-};
+// Origines autorisées (le site + tests locaux). Tout le reste est refusé.
+const ORIGINES_OK = [
+  "https://tcf-canada-ey3.pages.dev",
+  "http://localhost:8765",
+  "http://127.0.0.1:8765",
+  "http://localhost:8770",
+  "http://localhost:8771",
+  "http://localhost:8772",
+  "http://localhost:8773",
+  "http://localhost:8774"
+];
+const ORIGINE_DEFAUT = ORIGINES_OK[0];
+function origine(req){
+  const o = req.headers.get("Origin") || "";
+  return ORIGINES_OK.includes(o) ? o : null;
+}
 
-function json(status, obj){
-  return new Response(JSON.stringify(obj), { status, headers: Object.assign({ "Content-Type": "application/json; charset=utf-8" }, CORS) });
+function json(status, obj, req){
+  const cors = req && origine(req) ? { "Access-Control-Allow-Origin": origine(req), "Vary": "Origin" } : {};
+  return new Response(JSON.stringify(obj), { status, headers: Object.assign({ "Content-Type": "application/json; charset=utf-8" }, cors) });
 }
 
 const GEMINI_WS = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent";
@@ -39,19 +50,32 @@ export default {
       if((req.headers.get("Upgrade") || "").toLowerCase() === "websocket") {
         return proxyGeminiWS(req, env);
       }
-      return json(426, { error: { message: "WebSocket requis" } });
+      return json(426, { error: { message: "WebSocket requis" } }, req);
     }
 
-    if(req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
-    if(req.method !== "POST") return json(405, { error: { message: "POST only" } });
+    if(req.method === "OPTIONS"){
+      const o = origine(req);
+      if(!o) return new Response(null, { status: 403 });
+      return new Response(null, { status: 204, headers: {
+        "Access-Control-Allow-Origin": o, "Vary": "Origin",
+        "Access-Control-Allow-Methods": "POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type, Pronunciation-Assessment, Accept",
+        "Access-Control-Max-Age": "86400"
+      }});
+    }
+    if(req.method !== "POST") return json(405, { error: { message: "POST only" } }, req);
+
+    // Garde : seule l'application est autorisée à appeler le Worker (le navigateur envoie toujours Origin).
+    const o = origine(req);
+    if(!o) return json(403, { error: { message: "origine non autorisée" } }, req);
 
     try {
-      if(path === "/groq") return await proxyGroq(req, env);
-      if(path === "/azure") return await proxyAzure(req, env);
-      if(path === "/" || path === "/deepseek") return await proxyDeepseek(req, env);
-      return json(404, { error: { message: "route inconnue : " + path } });
+      if(path === "/groq") return await proxyGroq(req, env, o);
+      if(path === "/azure") return await proxyAzure(req, env, o);
+      if(path === "/" || path === "/deepseek") return await proxyDeepseek(req, env, o);
+      return json(404, { error: { message: "route inconnue : " + path } }, req);
     } catch(e) {
-      return json(500, { error: { message: String(e && e.message || e) } });
+      return json(500, { error: { message: String(e && e.message || e) } }, req);
     }
   }
 };
