@@ -6,3 +6,4 @@ node_modules/
 gen_audio_eleven.js
 DEPLOIEMENT.md
 google-apps-script.gs
+cloudflare-worker/.wrangler/
