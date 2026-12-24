@@ -156,18 +156,29 @@ function kpiParCompetence(){
   const notesO = eo.map(r=>r.note).filter(x=>typeof x === "number" && x > 0);
   out.EO = { score: notesO.length ? Math.round(100 * notesO.reduce((s,x)=>s+x,0)/notesO.length/20) : 0, niveau: notesO.length ? (notesO[notesO.length-1] >= 14 ? 9 : notesO[notesO.length-1] >= 10 ? 7 : 5) : 0, nb: notesO.length };
 
-  // Indice global de préparation :
-  // on ne compte que les compétences évaluées (moyenne), pondérées par
-  // le poids du TCF (toutes égales pour l'éligibilité NCLC 7 dans les 4).
-  const evaluees = Object.entries(out).filter(([k,x])=>x.nb>0);
-  const vides = 4 - evaluees.length;
-  const moyenne = evaluees.length ? Math.round(evaluees.reduce((s,[,x])=>s+x.score,0)/evaluees.length) : 0;
-  // la compétence la plus faible tire le résultat vers le bas (logique NCLC : la plus faible bloque)
-  const plusFaible = evaluees.length ? Math.min(...evaluees.map(([,x])=>x.score)) : 0;
+  // Indice global de préparation, relatif au programme choisi :
+  // seules les compétences qui ONT un seuil dans ce programme comptent.
+  const prog = (typeof progInfo === "function") ? progInfo(etat.programme) : null;
+  const seuilsP = (typeof progSeuilsPour === "function") ? progSeuilsPour(etat.programme, etat.variante || "standard") : null;
+  const compsRequises = seuilsP ? Object.keys(seuilsP).filter(c=>seuilsP[c] != null) : ["CE","CO","EE","EO"];
+  // score par compétence relatif à son seuil (100 = seuil atteint)
+  const scoreRel = (c, x) => {
+    if(!seuilsP || seuilsP[c] == null) return null;
+    if(x.nb === 0) return null;
+    // valeur brute vs seuil
+    let val = 0;
+    if(c === "EE" || c === "EO") val = (etat.resultats[c]||[]).map(r=>r.note).filter(n=>typeof n==="number" && n>0).pop() || 0;
+    else val = (typeof dernierScore699 === "function") ? dernierScore699(c) : Math.round((x.pct||0)*6.99);
+    if(!val) return null;
+    return Math.min(100, Math.round(100 * val / seuilsP[c]));
+  };
+  const evaluees = compsRequises.map(c=>({ c, x: out[c], rel: scoreRel(c, out[c]) })).filter(o=>o.rel !== null);
+  const vides = compsRequises.length - evaluees.length;
+  const moyenne = evaluees.length ? Math.round(evaluees.reduce((s,o)=>s+o.rel,0)/evaluees.length) : 0;
+  const plusFaible = evaluees.length ? Math.min(...evaluees.map(o=>o.rel)) : 0;
   let indice = Math.round((moyenne * 0.6 + plusFaible * 0.4));
-  // pénalité modérée pour les compétences non évaluées (on ne peut pas être « prêt » sans elles)
   indice = Math.max(0, Math.round(indice * (1 - vides * 0.12)));
-  out.global = { moyenne, plusFaible, vides };
+  out.global = { moyenne, plusFaible, vides, compsRequises };
   out.pret = Math.min(100, indice);
   return out;
 }
@@ -207,7 +218,7 @@ function renderKpi(){
         <tr><th>Compétence</th><th>Préparation</th><th>Statut</th></tr>
         ${lignes}
       </table>
-      <p class="petit-texte" style="margin-top:10px">Calcul : 60 % de la moyenne des compétences évaluées + 40 % de votre compétence la plus faible (comme pour le NCLC : la plus faible bloque). −12 % par compétence non évaluée.</p>
+      <p class="petit-texte" style="margin-top:10px">Calcul relatif au programme <b>${(typeof progInfo==="function") ? echapper(progInfo(etat.programme).court) : "NCLC 7"}</b> : 60 % de la moyenne + 40 % de la compétence la plus faible, rapporté aux seuils du programme. −12 % par compétence requise non évaluée.</p>
     </div>
     <div class="carte">
       <h3>Historique global</h3>

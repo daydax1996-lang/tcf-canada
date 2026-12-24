@@ -378,6 +378,7 @@ a.source small{display:block;font-weight:500;color:var(--ink2);font-size:13px;ma
 <script src="bank_more.js"></script>
 <script src="bank_img.js"></script>
 <script src="config.js"></script>
+<script src="programmes.js"></script>
 <script src="ai_bank.js"></script>
 <script src="history.js"></script>
 <script src="cout.js"></script>
@@ -621,7 +622,8 @@ function etatParDefaut(){
     erreurs:{},            // carnet d'erreurs : { idQuestion: {id, comp, niveau, theme, question, date, nb} }
     diagnostic:null,       // { date, CO:{pct,score699,niveau}, CE:{...} }
     journal:[],            // journal d'activité : { date, type, details }
-    programme:"FSW"        // FSW | CEC | OINP | autre
+    programme:"FSW",       // FSW | CEC | FSTP | OINP | PSTQ1 | PSTQ2 | PSTQ3 | PEQ | autre
+    variante:"standard"    // "standard" | "bis" (TEER 2-3, métiers, FEER 3-5, travailleurs temporaires)
   };
 }
 let etat = charger();
@@ -826,7 +828,7 @@ function renderAccueil(ajouterHistorique=true){
     <section class="hero-acc">
       <div class="in">
         <div>
-          <div class="eyebrow">Objectif Entrée express · ${echapper(etat.objectif)}</div>
+          <div class="eyebrow">Objectif ${echapper(progInfo(etat.programme).court)} · ${echapper(etat.objectif)}</div>
           <h1>${prenom ? "Bonjour " + prenom + ", prête à passer l'examen ?" : "Bienvenue sur votre TCF Canada"}</h1>
           <p>${j === null ? "Fixez votre date d'examen pour recevoir un plan adapté." :
             j > 1 ? `Il vous reste ${j} jours avant votre TCF Canada. Votre priorité du jour : ${prioriteTexte().replace(/^[^A-Za-zÀ-ÿ]*/,"").split(" — ")[0]}.` :
@@ -925,23 +927,38 @@ function prioriteBouton(){
   return `<button class="btn or" onclick="go('entrainement')"><span class="ic">▶</span><div>S'entraîner sur ma priorité (${p})</div></button>`;
 }
 function prioriteCompetence(){
-  const co = etat.dernierNiveau.CO || 0, ce = etat.dernierNiveau.CE || 0, ee = etat.dernierNiveau.EE || 0;
+  // valeur brute de chaque compétence évaluée
+  const vals = {
+    CO: dernierScore699("CO"), CE: dernierScore699("CE"),
+    EE: derniereNote20("EE"), EO: derniereNote20("EO")
+  };
+  const prog = progInfo(etat.programme);
+  const seuils = progSeuilsPour(etat.programme, etat.variante || "standard");
   const list = [];
-  if(co) list.push({c:"CO", n:co});
-  if(ce) list.push({c:"CE", n:ce});
-  if(ee) list.push({c:"EE", n:ee});
+  ["CO","CE","EE","EO"].forEach(c=>{
+    if(vals[c] <= 0) return;
+    if(seuils[c] == null) return; // pas d'exigence pour cette compétence dans ce programme
+    // écart relatif au seuil (en % du seuil)
+    const ratio = (seuils[c] - vals[c]) / seuils[c];
+    list.push({ c, n: vals[c], seuil: seuils[c], manque: Math.max(0, seuils[c] - vals[c]), ratio });
+  });
   if(!list.length) return null;
-  list.sort((a,b)=>a.n-b.n);
+  // priorité = plus gros déficit relatif ; si tout est atteint, la plus faible
+  list.sort((a,b)=> (b.manque>0) - (a.manque>0) || b.ratio - a.ratio);
   return list[0].c;
 }
 function prioriteTexte(){
   const p = prioriteCompetence();
   if(!p) return "Faites d'abord le diagnostic (onglet Examen blanc) pour que je vous conseille.";
-  const noms = {CO:"◉ Compréhension orale", CE:"◧ Compréhension écrite", EE:"✎ Expression écrite"};
-  const n = etat.dernierNiveau[p];
-  const ecart = p === "EE" ? (10 - n) : (7 - n);
-  if(ecart <= 0) return `${noms[p]} — objectif NCLC 7 atteint (${nclsVersTexte(n)}). Maintenez avec un examen blanc cette semaine, et travaillez les autres compétences.`;
-  return `${noms[p]} — c'est votre niveau le plus bas (${nclsVersTexte(n)}). Il vous manque ${ecart} palier(s) pour NCLC 7. Concentrez-vous dessus cette semaine.`;
+  const prog = progInfo(etat.programme);
+  const seuils = progSeuilsPour(etat.programme, etat.variante || "standard");
+  const vals = { CO: dernierScore699("CO"), CE: dernierScore699("CE"), EE: derniereNote20("EE"), EO: derniereNote20("EO") };
+  const noms = {CO:"◉ Compréhension orale", CE:"◧ Compréhension écrite", EE:"✎ Expression écrite", EO:"◍ Expression orale"};
+  const val = vals[p], seuil = seuils[p];
+  const unite = (p === "EE" || p === "EO") ? "/20" : "";
+  const pal = palierTexte(niveauDepuisValeur(p, val, prog.echelle), prog.echelle);
+  if(val >= seuil) return `${noms[p]} — seuil ${prog.court} atteint (${pal}, ${val}${unite}). Maintenez avec un examen blanc cette semaine, et travaillez les autres compétences.`;
+  return `${noms[p]} — c'est votre plus gros écart (${pal}, ${val}${unite}). Il manque ${Math.round(seuil - val)} point(s) pour le seuil ${prog.court} (${seuil}${unite}). Concentrez-vous dessus cette semaine.`;
 }
 function majPrenom(v){ etat.prenom = v; sauver(); }
 function majDate(v){ etat.dateExamen = v; sauver(); majChipJours(); renderAccueil(); }
@@ -1291,15 +1308,31 @@ function renderNiveau(){
   const co = etat.dernierNiveau.CO || 0, ce = etat.dernierNiveau.CE || 0;
   const ee = etat.dernierNiveau.EE || 0;
   const eo = etat.dernierNiveau.EO || 0;
-  const eoNotes = (etat.resultats.EO||[]).map(r=>r.note).filter(x=>typeof x==="number" && x>0);
-  const eeNotes = (etat.resultats.EE||[]).map(r=>r.note).filter(x=>typeof x==="number" && x>0);
-  const obj = 7;
-  const ligne = (ic, nom, n, extra) => {
-    const ok = n >= obj;
-    const ecart = obj - n;
-    const st = !n ? '<span class="st n">À évaluer</span>' : ok ? '<span class="st ok">Objectif atteint</span>' : `<span class="st ko">À travailler</span>`;
-    const manque = !n ? "—" : ok ? "—" : `+${ecart} palier${ecart>1?"s":""}`;
-    const lvl = !n ? "—" : nclsVersTexte(n) + (extra ? ` <span class="lvl-note">· ${extra}</span>` : "");
+  const prog = progInfo(etat.programme);
+  const variante = etat.variante || "standard";
+  const ech = prog.echelle;
+  // valeur brute : score /699 pour CE/CO, note /20 pour EE/EO
+  const valBrute = {
+    CE: dernierScore699("CE"),
+    CO: dernierScore699("CO"),
+    EE: derniereNote20("EE"),
+    EO: derniereNote20("EO")
+  };
+  // palier atteint sur l'échelle du programme
+  const palier = {
+    CE: niveauDepuisValeur("CE", valBrute.CE, ech),
+    CO: niveauDepuisValeur("CO", valBrute.CO, ech),
+    EE: niveauDepuisValeur("EE", valBrute.EE, ech),
+    EO: niveauDepuisValeur("EO", valBrute.EO, ech)
+  };
+  const ligne = (ic, comp, nom) => {
+    const val = valBrute[comp];
+    const ec = ecartPourComp(etat.programme, comp, val, variante);
+    const n = palier[comp];
+    const st = ec.aucun ? '<span class="st n">Non requis</span>' : ec.nonEvalue ? '<span class="st n">À évaluer</span>' : ec.ok ? '<span class="st ok">Seuil atteint</span>' : '<span class="st ko">À travailler</span>';
+    const unite = (comp === "EE" || comp === "EO") ? "/20" : "";
+    const lvl = !n ? "—" : palierTexte(n, ech) + (val ? ` <span class="lvl-note">· ${val}${unite}</span>` : "");
+    const manque = ec.aucun ? "—" : ec.nonEvalue ? "—" : ec.ok ? "—" : ec.manqueTexte;
     return `<tr>
       <td class="c1"><span class="cmp-ic">${ic}</span> ${nom}</td>
       <td class="c2">${lvl}</td>
@@ -1308,39 +1341,47 @@ function renderNiveau(){
     </tr>`;
   };
   const lignes = [
-    ligne("◧","Compréhension écrite", ce),
-    ligne("◉","Compréhension orale", co),
-    ligne("✎","Expression écrite", ee, eeNotes.length ? eeNotes[eeNotes.length-1]+"/20" : ""),
-    ligne("◍","Expression orale", eo, eoNotes.length ? eoNotes[eoNotes.length-1]+"/20" : "")
+    ligne("◧","CE","Compréhension écrite"),
+    ligne("◉","CO","Compréhension orale"),
+    ligne("✎","EE","Expression écrite"),
+    ligne("◍","EO","Expression orale")
   ].join("");
   const nbDiag = etat.diagnostic ? `${etat.diagnostic.CE.bonnes}/${etat.diagnostic.CE.total} CE · ${etat.diagnostic.CO.bonnes}/${etat.diagnostic.CO.total} CO` : null;
   const nbErr = Object.keys(etat.erreurs||{}).length;
+  const sel = (code) => `<option value="${code}" ${etat.programme===code?"selected":""}>${echapper(progInfo(code).nom)}</option>`;
+  const optionsProg = ["FSW","CEC","FSTP","OINP","PSTQ1","PSTQ2","PSTQ3","PEQ","autre"].map(sel).join("");
+  const selVar = prog.seuilsBis ? `<p class="petit-texte" style="margin:10px 0 6px">Variante</p>
+      <div class="ligne"><select onchange="etat.variante=this.value; sauver(); renderNiveau();">
+        <option value="standard" ${variante==="standard"?"selected":""}>${echapper(prog.resume)}</option>
+        <option value="bis" ${variante==="bis"?"selected":""}>${echapper(prog.seuilsBis.nom)}</option>
+      </select></div>` : "";
   const html = `
     <div class="carte">
       <h2>Mon niveau</h2>
-      <p class="intro">Votre niveau estimé par compétence, comparé à l'objectif <b>NCLC 7</b> pour Entrée express.</p>
+      <p class="intro">Votre niveau estimé par compétence, comparé aux seuils de <b>${echapper(prog.court)}</b>${ech==="quebec" ? " (Échelle québécoise)" : " (NCLC)"}.</p>
       <table class="tab-niv">
-        <tr><th>Compétence</th><th>Mon niveau</th><th>Objectif NCLC 7</th><th>Il me manque</th></tr>
+        <tr><th>Compétence</th><th>Mon niveau</th><th>Statut</th><th>Il me manque</th></tr>
         ${lignes}
       </table>
       <p class="petit-texte" style="margin-top:12px">
         ${etat.diagnostic ? `Dernier diagnostic : ${nbDiag}` : "Aucun diagnostic passé — faites-le dans l'onglet Examen blanc."}
         ${nbErr ? ` · ${nbErr} question(s) en carnet d'erreurs` : ""}
       </p>
+      ${prog.note ? `<p class="petit-texte">⚠️ ${echapper(prog.note)}</p>` : ""}
     </div>
 
     <div class="cols2">
       <div class="carte">
         <h3>Programme visé</h3>
         <div class="ligne">
-          <select id="selProgramme" onchange="etat.programme=this.value; sauver(); renderNiveau();">
-            <option value="FSW" ${etat.programme==="FSW"?"selected":""}>Entrée express — Travailleurs qualifiés fédéraux</option>
-            <option value="CEC" ${etat.programme==="CEC"?"selected":""}>Entrée express — Expérience canadienne</option>
-            <option value="OINP" ${etat.programme==="OINP"?"selected":""}>PCP Ontario (OINP)</option>
-            <option value="autre" ${etat.programme==="autre"?"selected":""}>Autre / je ne sais pas encore</option>
+          <select id="selProgramme" onchange="etat.programme=this.value; etat.variante='standard'; sauver(); renderNiveau();">
+            ${optionsProg}
           </select>
         </div>
-        <p class="intro" style="margin-top:10px; font-size:13.5px">${texteProgramme()}</p>
+        ${selVar}
+        <p class="intro" style="margin-top:10px; font-size:13.5px">${echapper(prog.resume)}</p>
+        <p class="petit-texte">${echapper(prog.detail)}</p>
+        <p class="petit-texte" style="margin-top:6px"><a href="${prog.lien}" target="_blank" rel="noopener">${echapper(prog.lienNom)} ↗</a></p>
       </div>
       <div class="carte">
         <h3>Convertisseur</h3>
@@ -1376,20 +1417,25 @@ function renderNiveau(){
   afficher(html, {retour:false});
 }
 function texteProgramme(){
-  const p = etat.programme;
-  if(p === "FSW") return "FSW : il faut NCLC 7 dans les 4 compétences (CO, CE, EE, EO) pour être admissible. Le NCLC pèse fort dans le score global.";
-  if(p === "CEC") return "CEC : même exigence, NCLC 7 dans les 4 compétences, mais l'expérience canadienne entre aussi en jeu. Vérifiez sur canada.ca.";
-  if(p === "OINP") return "OINP : chaque volet a ses seuils (souvent NCLC 5 à 7). Certains volets visent les francophones. Vérifiez le volet précis sur ontario.ca.";
-  return "Programme non précisé : base de référence = NCLC 7 dans les 4 compétences. Vérifiez les exigences exactes sur canada.ca / ontario.ca.";
+  const p = progInfo(etat.programme);
+  return p.resume + (p.note ? " " + p.note : "");
 }
 function convertirScore(comp){
   const v = document.getElementById("cptScore").value;
   const z = document.getElementById("zoneConversion");
   if(v === ""){ z.innerHTML=""; return; }
   const n = Number(v);
-  const lvl = niveauDepuisScore(comp, n);
-  z.innerHTML = `Score <b>${n}</b> → <span class="niveau">${nclsVersTexte(lvl)}</span>
-   <div class="petit-texte" style="font-weight:500">Seuil NCLC 7 : ${SEUILS[comp][7]} · Seuil NCLC 9 : ${SEUILS[comp][9]}</div>`;
+  const prog = progInfo(etat.programme);
+  const ech = prog.echelle;
+  const lvl = niveauDepuisValeur(comp, n, ech);
+  const seuils = progSeuilsPour(etat.programme, etat.variante || "standard");
+  const cible = seuils[comp];
+  const atteint = (cible == null) ? null : (n >= cible);
+  const msg = cible == null ? `Aucun minimum à l'écrit pour ce volet.`
+    : atteint ? `✔ Seuil ${prog.court} atteint (${cible}).`
+    : `⚠️ Il manque ${cible - n} point(s) pour le seuil ${prog.court} (${cible}).`;
+  z.innerHTML = `Score <b>${n}</b> → <span class="niveau">${palierTexte(lvl, ech)}</span>
+   <div class="petit-texte" style="font-weight:500">${msg}</div>`;
 }
 
 /* =========================================================
@@ -1434,6 +1480,7 @@ function objectifComplet(){
 function renderObjectif(){
   const j = joursRestants();
   const obj = etat.objectif || "NCLC 7";
+  const prog = progInfo(etat.programme);
   const html = `
     <div class="carte">
       <h2>Mon objectif</h2>
@@ -1451,21 +1498,30 @@ function renderObjectif(){
 
     <div class="carte">
       <h3>Programme d'immigration visé</h3>
-      <p class="petit-texte" style="margin:0 0 8px">La cible de niveau dépend du programme.</p>
+      <p class="petit-texte" style="margin:0 0 8px">La cible de niveau et les seuils par compétence dépendent du programme (et du volet / TEER).</p>
       <div class="ligne">
-        <select onchange="etat.programme=this.value; sauver(); renderObjectif();">
-          <option value="FSW" ${etat.programme==="FSW"?"selected":""}>Entrée express — Travailleurs qualifiés fédéraux (FSW)</option>
-          <option value="CEC" ${etat.programme==="CEC"?"selected":""}>Entrée express — Expérience canadienne (CEC)</option>
-          <option value="OINP" ${etat.programme==="OINP"?"selected":""}>PCP Ontario (OINP)</option>
-          <option value="autre" ${etat.programme==="autre"?"selected":""}>Autre / je ne sais pas encore</option>
+        <select onchange="etat.programme=this.value; etat.variante='standard'; sauver(); renderObjectif();">
+          ${["FSW","CEC","FSTP","OINP","PSTQ1","PSTQ2","PSTQ3","PEQ","autre"].map(code=>`<option value="${code}" ${etat.programme===code?"selected":""}>${echapper(progInfo(code).nom)}</option>`).join("")}
         </select>
       </div>
-      <p class="intro" style="margin-top:10px; font-size:13.5px">${texteProgramme()}</p>
+      ${prog.seuilsBis ? `<p class="petit-texte" style="margin:10px 0 6px">Variante (TEER / volet)</p>
+      <div class="ligne"><select onchange="etat.variante=this.value; sauver(); renderObjectif();">
+        <option value="standard" ${(etat.variante||"standard")==="standard"?"selected":""}>${echapper(prog.resume)}</option>
+        <option value="bis" ${etat.variante==="bis"?"selected":""}>${echapper(prog.seuilsBis.nom)}</option>
+      </select></div>` : ""}
+      <p class="intro" style="margin-top:10px; font-size:13.5px">${echapper(prog.detail)}</p>
+      ${prog.note ? `<p class="petit-texte">⚠️ ${echapper(prog.note)}</p>` : ""}
+      <p class="petit-texte" style="margin-top:6px"><a href="${prog.lien}" target="_blank" rel="noopener">${echapper(prog.lienNom)} ↗</a></p>
+      <table class="tab-niv" style="margin-top:12px">
+        <tr><th>Seuils (${prog.echelle==="quebec"?"Échelle québécoise":"NCLC"})</th><th>CE</th><th>CO</th><th>EE</th><th>EO</th></tr>
+        <tr><td class="c1"><b>${echapper(prog.court)}</b></td>${(()=>{ const s=progSeuilsPour(etat.programme, etat.variante||"standard"); return ["CE","CO","EE","EO"].map(c=>`<td>${s[c]==null?"—":(c==="EE"||c==="EO"?s[c]+"/20":s[c])}</td>`).join(""); })()}</tr>
+      </table>
+      <p class="petit-texte" style="margin-top:6px">CO/CE = score sur 699 · EE/EO = note sur 20 · « — » = pas de minimum</p>
     </div>
 
     <div class="carte">
       <h3>Objectif de niveau</h3>
-      <p class="petit-texte" style="margin:0 0 8px">Votre cible (le seuil de référence pour Entrée express est NCLC 7).</p>
+      <p class="petit-texte" style="margin:0 0 8px">Votre cible personnelle (le seuil du programme ci-dessus reste le minimum).</p>
       <div class="ligne">
         <select onchange="etat.objectif=this.value; sauver(); renderObjectif();">
           <option value="NCLC 5" ${obj==="NCLC 5"?"selected":""}>NCLC 5 — minimum</option>
@@ -1480,10 +1536,10 @@ function renderObjectif(){
       <h3>Votre niveau actuel</h3>
       <p class="petit-texte" style="margin:0 0 8px">Estimation, à confirmer par un test. Le diagnostic se lance depuis l'onglet Examen blanc.</p>
       <div class="rows">
-        <div class="rowd" style="cursor:default"><span class="ic">◧</span><span class="tx"><b>Compréhension écrite</b><span>${etat.dernierNiveau.CE ? nclsVersTexte(etat.dernierNiveau.CE) : "non évaluée"}</span></span></div>
-        <div class="rowd" style="cursor:default"><span class="ic">◉</span><span class="tx"><b>Compréhension orale</b><span>${etat.dernierNiveau.CO ? nclsVersTexte(etat.dernierNiveau.CO) : "non évaluée"}</span></span></div>
-        <div class="rowd" style="cursor:default"><span class="ic">✎</span><span class="tx"><b>Expression écrite</b><span>${etat.dernierNiveau.EE ? nclsVersTexte(etat.dernierNiveau.EE) : "non évaluée"}</span></span></div>
-        <div class="rowd" style="cursor:default"><span class="ic">◍</span><span class="tx"><b>Expression orale</b><span>${etat.dernierNiveau.EO ? nclsVersTexte(etat.dernierNiveau.EO) : "non évaluée"}</span></span></div>
+        <div class="rowd" style="cursor:default"><span class="ic">◧</span><span class="tx"><b>Compréhension écrite</b><span>${etat.dernierNiveau.CE ? palierTexte(niveauDepuisValeur("CE", dernierScore699("CE"), prog.echelle), prog.echelle) + (dernierScore699("CE") ? " · " + dernierScore699("CE") + " / 699" : "") : "non évaluée"}</span></span></div>
+        <div class="rowd" style="cursor:default"><span class="ic">◉</span><span class="tx"><b>Compréhension orale</b><span>${etat.dernierNiveau.CO ? palierTexte(niveauDepuisValeur("CO", dernierScore699("CO"), prog.echelle), prog.echelle) + (dernierScore699("CO") ? " · " + dernierScore699("CO") + " / 699" : "") : "non évaluée"}</span></span></div>
+        <div class="rowd" style="cursor:default"><span class="ic">✎</span><span class="tx"><b>Expression écrite</b><span>${etat.dernierNiveau.EE ? palierTexte(niveauDepuisValeur("EE", derniereNote20("EE"), prog.echelle), prog.echelle) + (derniereNote20("EE") ? " · " + derniereNote20("EE") + "/20" : "") : "non évaluée"}</span></span></div>
+        <div class="rowd" style="cursor:default"><span class="ic">◍</span><span class="tx"><b>Expression orale</b><span>${etat.dernierNiveau.EO ? palierTexte(niveauDepuisValeur("EO", derniereNote20("EO"), prog.echelle), prog.echelle) + (derniereNote20("EO") ? " · " + derniereNote20("EO") + "/20" : "") : "non évaluée"}</span></span></div>
       </div>
       <button class="btn clair petit" style="margin-top:12px" onclick="allerExamenBlanc(); demarrerDiagnostic();">✚ Passer le diagnostic</button>
     </div>
@@ -1727,14 +1783,18 @@ function extraireJson(s){
 function rendreCorrection(j, tache, texte){
   const note = Number(j.note) || 0;
   const niveau = (j.cecrl || "?").toUpperCase();
-  const okN7 = note >= 10;
+  const prog = progInfo(etat.programme);
+  const seuilEE = progSeuilsPour(etat.programme, etat.variante || "standard").EE;
+  const okN7 = seuilEE == null ? true : note >= seuilEE;
+  const msgSeuilEE = seuilEE == null ? "Aucun minimum d'expression écrite pour ce volet : l'EE n'est pas bloquante."
+    : okN7 ? `✔ Seuil ${prog.court} atteint pour l'EE (${seuilEE}/20).` : `⚠️ En dessous du seuil ${prog.court} pour l'EE (${seuilEE}/20).`;
   const fautes = Array.isArray(j.fautes) ? j.fautes : [];
   return `
     <div class="carte centre" style="border:3px solid ${okN7 ? "var(--vert)" : "var(--or)"}">
       <h2>Résultat de la correction</h2>
       <div style="font-size:56px; font-weight:900; color:var(--bleu)">${note}<span style="font-size:24px; color:var(--texte2)"> / 20</span></div>
       <p style="font-size:20px; font-weight:800; margin:4px 0">Niveau estimé : ${echapper(niveau)}</p>
-      <div class="bandeaux">${okN7 ? "✔ Tu atteins le seuil d'éligibilité NCLC 7 pour l'EE (10/20)." : "⚠️ En dessous du seuil NCLC 7 (10/20) pour l'EE."}
+      <div class="bandeaux">${msgSeuilEE}
       <span class="petit-texte" style="font-weight:500"><br>${echapper(j.niveau_estime || "")}</span></div>
     </div>
 
@@ -1860,7 +1920,7 @@ function renderDiagnosticResultat(){
       <div class="bandeaux" style="margin-top:14px">🎯 Priorité : ${echapper(d.priorite)}</div>
       <p class="intro">${echapper(d.conseil)}</p>
       <button class="btn or" onclick="allerEntrainement()"><span class="ic">▶</span><div>S'entraîner sur ma priorité</div></button>
-      <button class="btn clair" onclick="allerNiveau()"><span class="ic">◧</span><div>Voir mon écart vers NCLC 7</div></button>
+      <button class="btn clair" onclick="allerNiveau()"><span class="ic">◧</span><div>Voir mon écart vers ${echapper(progInfo(etat.programme).court)}</div></button>
     </div>
   `;
   afficher(html, {retour:false});
@@ -1885,11 +1945,16 @@ function finaliserDiagnostic(){
   etat.resultats.CO.push({date:new Date().toISOString().slice(0,10), bonnes:CO.bonnes, total:CO.total, pct:CO.pct, niveau:CO.niveau, diagnostic:true});
   const plusFaible = CE.niveau <= CO.niveau ? "CE" : "CO";
   const nomFaible = plusFaible==="CE" ? "la compréhension écrite" : "la compréhension orale";
-  const niveauMin = Math.min(CE.niveau, CO.niveau);
+  const prog = progInfo(etat.programme);
+  const seuilsP = progSeuilsPour(etat.programme, etat.variante || "standard");
+  const scoreCE = Math.round((CE.pct/100)*699), scoreCO = Math.round((CO.pct/100)*699);
+  const okCE = seuilsP.CE == null ? true : scoreCE >= seuilsP.CE;
+  const okCO = seuilsP.CO == null ? true : scoreCO >= seuilsP.CO;
   const priorite = `${nomFaible} (niveau estimé le plus bas)`;
-  const conseil = niveauMin >= 7
-    ? "Vous êtes au niveau NCLC 7 ou plus sur les deux épreuves de compréhension. Maintenez avec des examens blancs 1×/semaine, et travaillez surtout l'expression écrite et orale, souvent les plus bloquantes."
-    : "Concentrez-vous d'abord sur la compréhension la plus faible, puis visez le seuil NCLC 7 (10/20 en EE et EO, 458 en CO, 453 en CE).";
+  const seuilTxt = ["CO","CE","EE","EO"].filter(c=>seuilsP[c]!=null).map(c=>`${seuilsP[c]} en ${c}`).join(", ");
+  const conseil = (okCE && okCO)
+    ? `Vous atteignez le seuil ${prog.court} sur les deux épreuves de compréhension. Maintenez avec des examens blancs 1×/semaine, et travaillez surtout l'expression écrite et orale, souvent les plus bloquantes.`
+    : `Concentrez-vous d'abord sur la compréhension la plus faible, puis visez le seuil ${prog.court} (${seuilTxt || "aucun seuil écrit pour ce volet"}).`;
   etat.diagnostic = { date:new Date().toISOString().slice(0,10), CE, CO, nbQuestions: r.length, priorite, conseil };
   journaliser("Diagnostic", `CE ${CE.bonnes}/${CE.total}, CO ${CO.bonnes}/${CO.total}`);
   sauver();

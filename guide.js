@@ -29,9 +29,9 @@ function renderGuide(){
       <h3>🎧 Entraînement</h3>
       <p class="intro">Le cœur de l'app. Quatre compétences : <b>CE</b> (lire), <b>CO</b> (écouter), <b>EE</b> (rédiger), <b>EO</b> (parler). Chaque question a une explication après la réponse. Le bouton « ✨ Générer des questions par IA » crée de nouvelles questions à la demande (thème, niveau) et les ajoute à ta banque.</p>
       <h3>⏱️ Examen blanc</h3>
-      <p class="intro">Conditions réelles : décompte affiché, audio une seule fois en CO, temps écoulé = réponses manquantes comptées fausses. Contient aussi le <b>diagnostic</b> et le <b>programme visé</b> (FSW / CEC / OINP).</p>
+      <p class="intro">Conditions réelles : décompte affiché, audio une seule fois en CO, temps écoulé = réponses manquantes comptées fausses. Contient aussi le <b>diagnostic</b> et le <b>programme visé</b> (FSW / CEC / FSTP / OINP / PSTQ / PEQ).</p>
       <h3>📊 Mon niveau</h3>
-      <p class="intro">Tableau de tes niveaux par compétence vs l'objectif NCLC 7, écart, convertisseur de score /699, et accès au <b>KPI de préparation</b>, à l'historique des examens et à « Mes réponses ».</p>
+      <p class="intro">Tableau de tes niveaux par compétence vs les seuils de ton programme, écart par compétence, convertisseur de score /699, et accès au <b>KPI de préparation</b>, à l'historique des examens et à « Mes réponses ». Le programme choisi dans « Mon objectif » (FSW, CEC, FSTP, OINP, PSTQ volets 1–3, PEQ, autre) détermine les seuils NCLC ou Échelle québécoise par compétence.</p>
       <h3>🎯 KPI de préparation</h3>
       <p class="intro">L'indice « Prêt à passer ? » (0 à 100 %) et le détail par compétence (🟢 Prêt / 🟡 En cours / 🔴 À travailler). Calcul : 60 % moyenne des compétences évaluées + 40 % de la compétence la plus faible, moins 12 % par compétence non évaluée. C'est une estimation d'entraînement, pas une garantie.</p>
       <h3>📈 Mes examens et 🗂️ Mes réponses</h3>
@@ -51,7 +51,8 @@ function renderGuide(){
         <tr><td>✍️ Expression écrite</td><td>3 tâches · 60 min · /20</td></tr>
         <tr><td>🗣️ Expression orale</td><td>3 tâches · 12 min · /20</td></tr>
       </table>
-      <p class="intro" style="margin-top:10px"><b>Objectif Entrée express :</b> NCLC 7 dans les 4 compétences → CO ≥ 458, CE ≥ 453, EE ≥ 10/20, EO ≥ 10/20.</p>
+      <p class="intro" style="margin-top:10px"><b>Objectif Entrée express (FSW) :</b> NCLC 7 dans les 4 compétences → CO ≥ 458, CE ≥ 453, EE ≥ 10/20, EO ≥ 10/20.</p>
+      <p class="petit-texte" style="margin-top:8px">Autres programmes : CEC (NCLC 7 en TEER 0–1, NCLC 5 en TEER 2–3), FSTP (oral NCLC 5), OINP (NCLC 6 en TEER 0–3), PSTQ (oral 7/écrit 5 ou oral 5 selon le volet), PEQ (oral 7 + écrit 5 ou oral 7). Les seuils par compétence s'affichent dans « Mon objectif » et « Mon niveau » selon le programme choisi.</p>
     </div>
 
     <div class="carte">
