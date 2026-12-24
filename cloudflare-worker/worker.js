@@ -128,10 +128,10 @@ async function proxyGeminiWS(req, env){
 }
 
 /* ---------------- DeepSeek ---------------- */
-async function proxyDeepseek(req, env){
-  if(!env.DEEPSEEK_KEY) return json(500, { error: { message: "DEEPSEEK_KEY non configurée sur le Worker" } });
+async function proxyDeepseek(req, env, o){
+  if(!env.DEEPSEEK_KEY) return json(500, { error: { message: "DEEPSEEK_KEY non configurée sur le Worker" } }, req);
   let corps = await req.text();
-  if(corps.length > 200000) return json(413, { error: { message: "requête trop grande" } });
+  if(corps.length > 200000) return json(413, { error: { message: "requête trop grande" } }, req);
   try{
     const j = JSON.parse(corps);
     if(j.model && j.model !== "deepseek-flash") j.model = "deepseek-flash";
@@ -143,31 +143,31 @@ async function proxyDeepseek(req, env){
     headers: { "Content-Type": "application/json", "Authorization": "Bearer " + env.DEEPSEEK_KEY },
     body: corps
   });
-  return new Response(await r.text(), { status: r.status, headers: Object.assign({ "Content-Type": "application/json; charset=utf-8" }, CORS) });
+  return new Response(await r.text(), { status: r.status, headers: Object.assign({ "Content-Type": "application/json; charset=utf-8", "Access-Control-Allow-Origin": o || ORIGINE_DEFAUT, "Vary": "Origin" }) });
 }
 
 /* ---------------- Groq (Whisper transcription) ---------------- */
-async function proxyGroq(req, env){
-  if(!env.GROQ_KEY) return json(500, { error: { message: "GROQ_KEY non configurée sur le Worker" } });
+async function proxyGroq(req, env, o){
+  if(!env.GROQ_KEY) return json(500, { error: { message: "GROQ_KEY non configurée sur le Worker" } }, req);
   const ct = req.headers.get("Content-Type") || "";
   const corps = await req.arrayBuffer();
-  if(corps.byteLength > 25 * 1024 * 1024) return json(413, { error: { message: "audio trop volumineux (25 Mo max)" } });
+  if(corps.byteLength > 25 * 1024 * 1024) return json(413, { error: { message: "audio trop volumineux (25 Mo max)" } }, req);
   const r = await fetch(GROQ_URL, {
     method: "POST",
     headers: { "Authorization": "Bearer " + env.GROQ_KEY, "Content-Type": ct },
     body: corps
   });
-  return new Response(await r.text(), { status: r.status, headers: Object.assign({ "Content-Type": "application/json; charset=utf-8" }, CORS) });
+  return new Response(await r.text(), { status: r.status, headers: Object.assign({ "Content-Type": "application/json; charset=utf-8", "Access-Control-Allow-Origin": o || ORIGINE_DEFAUT, "Vary": "Origin" }) });
 }
 
 /* ---------------- Azure Speech (Pronunciation Assessment) ---------------- */
-async function proxyAzure(req, env){
-  if(!env.AZURE_SPEECH_KEY) return json(500, { error: { message: "AZURE_SPEECH_KEY non configurée sur le Worker" } });
+async function proxyAzure(req, env, o){
+  if(!env.AZURE_SPEECH_KEY) return json(500, { error: { message: "AZURE_SPEECH_KEY non configurée sur le Worker" } }, req);
   const qs = new URL(req.url).searchParams;
   const locale = qs.get("language") || "fr-FR";
   const format = qs.get("format") || "detailed";
   const corps = await req.arrayBuffer();
-  if(corps.byteLength > 5 * 1024 * 1024) return json(413, { error: { message: "audio trop volumineux (5 Mo max)" } });
+  if(corps.byteLength > 5 * 1024 * 1024) return json(413, { error: { message: "audio trop volumineux (5 Mo max)" } }, req);
   const region = env.AZURE_SPEECH_REGION || "canadacentral";
   const url = "https://" + region + ".stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=" + encodeURIComponent(locale) + "&format=" + encodeURIComponent(format);
   const headers = {
@@ -178,5 +178,5 @@ async function proxyAzure(req, env){
   const pa = req.headers.get("Pronunciation-Assessment");
   if(pa) headers["Pronunciation-Assessment"] = pa;
   const r = await fetch(url, { method: "POST", headers, body: corps });
-  return new Response(await r.text(), { status: r.status, headers: Object.assign({ "Content-Type": "application/json; charset=utf-8" }, CORS) });
+  return new Response(await r.text(), { status: r.status, headers: Object.assign({ "Content-Type": "application/json; charset=utf-8", "Access-Control-Allow-Origin": o || ORIGINE_DEFAUT, "Vary": "Origin" }) });
 }
