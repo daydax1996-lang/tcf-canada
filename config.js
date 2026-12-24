@@ -2,7 +2,7 @@
 // 1) Créez une clé sur https://platform.deepseek.com  (format sk-...)
 // 2) Collez-la ci-dessous, remplacez les guillemets vides par la clé, enregistrez.
 // 3) Rechargez index.html (F5). La correction IA sera active.
-const DEEPSEEK_KEY = "sk-a9641c99ff3d48a2a415d39169c2a943";
+const DEEPSEEK_KEY = "sk-7f21424b95ba42f9a053d27226e6a5f1";
 
 // Groq (transcription audio → texte, modèles Whisper) — https://console.groq.com
 const GROQ_KEY = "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";
